@@ -756,7 +756,11 @@ const SP = {
                                    ["第5張｜選擇 B 的結果", "選擇 B 可能帶來的結果。"] ] } },
     daily:     { name: "每日塔羅", labels: ["今日指引"], main: [0] },       // 偉特塔羅的單張牌，每天抽一張
     single:    { name: "單張牌", labels: ["本次指引"], main: [0] },
-    three:     { name: "三張牌陣", labels: ["現況","建議","結果"] }
+    three:     { name: "三張牌陣", labels: ["現況","建議","結果"] },
+    free5:     { name: "五張牌陣", labels: ["第 1 張","第 2 張","第 3 張","第 4 張","第 5 張"], perRow: 3,   // 無固定牌位：5 張牌各自是一則指引（手機一列放不下 5 張，所以 3＋2 排列）
+                 guide: { title: "不設牌位，讓天使自由傳遞訊息",
+                          intro: "請在心中想好問題或此刻的心情，依序抽取 5 張牌。每一張牌都是一則獨立的指引，沒有固定的牌位含義，請依直覺閱讀。",
+                          steps: [] } }
 };
 
 /* --- 牌名 --- */
@@ -796,7 +800,7 @@ const SECTIONS = [
     { title: "天使神諭卡", decks: [{
         id: "archangel", label: "大天使神諭卡", en: "Archangel Oracle Cards", folder: "images/archangel/", ext: ".jpg", start: 1, pad: 2,
         count: 45, names: ARCHANGEL_NAMES, fallbackName: "大天使", reversible: false,
-        spreads: [SP.single] }] }
+        spreads: [SP.single, SP.free5] }] }
 ];
 
 
