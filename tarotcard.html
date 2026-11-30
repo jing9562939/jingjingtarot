@@ -323,6 +323,11 @@ footer .social { margin: 4px 0; }
 .spread-guide li b { font-weight: 500; color: #51423B; }
 .spread { --slot-w: clamp(64px, 21vw, 150px); }
 .spread:has(.spread-grid) { --slot-w: clamp(72px, 24vw, 150px); }
+.spread:has(.spread-row .slot:nth-child(5)) { --slot-w: clamp(56px, 17vw, 150px); }   /* 一列 5 張牌時，牌縮小一點讓手機也放得下 */
+@media (min-width: 801px) {   /* 電腦版：一列 5 張牌時，牌距拉寬（手機版維持原樣） */
+    .spread:has(.spread-row .slot:nth-child(5)) { --slot-w: clamp(56px, 15vw, 150px); }
+    .spread-row:has(.slot:nth-child(5)) { gap: clamp(24px, 6vw - 24px, 56px); }
+}
 .slot { width: var(--slot-w); flex: none; text-align: center; }
 .slot-label { font-size: 14px; letter-spacing: 1px; color: #7A5F6D; margin-bottom: 8px; }
 .slot.main .slot-label { display: inline-block; padding: 0 14px; border: 1px solid #A58A94; border-radius: 6px; background: #F0E7EA; color: #7A5F6D; }
@@ -757,8 +762,8 @@ const SP = {
     daily:     { name: "每日塔羅", labels: ["今日指引"], main: [0] },       // 偉特塔羅的單張牌，每天抽一張
     single:    { name: "單張牌", labels: ["本次指引"], main: [0] },
     three:     { name: "三張牌陣", labels: ["現況","建議","結果"] },
-    free5:     { name: "五張牌陣", labels: ["第 1 張","第 2 張","第 3 張","第 4 張","第 5 張"], perRow: 3,   // 無固定牌位：5 張牌各自是一則指引（手機一列放不下 5 張，所以 3＋2 排列）
-                 guide: { title: "不設牌位，讓天使自由傳遞訊息",
+    free5:     { name: "無牌陣", labels: ["第 1 張","第 2 張","第 3 張","第 4 張","第 5 張"], perRow: 5,   // 無固定牌位：5 張牌各自是一則指引，一列排完
+                 guide: { title: "無牌陣",
                           intro: "請在心中想好問題或此刻的心情，依序抽取 5 張牌。每一張牌都是一則獨立的指引，沒有固定的牌位含義，請依直覺閱讀。",
                           steps: [] } }
 };
@@ -1127,8 +1132,9 @@ function roundPath(ctx, x, y, w, h, r) {
 
 async function buildResultCanvas() {
     const { deck, sp, picks, sec } = cur;
-    const W = 1080, PAD = 60, GAP = 30, FONT = '"Noto Sans TC","Microsoft JhengHei",sans-serif';
+    const W = 1080, PAD = 60, GAP0 = 30, FONT = '"Noto Sans TC","Microsoft JhengHei",sans-serif';
     const rows = layoutRows();
+    const GAP = Math.max(...rows.map(r => r.length)) >= 5 ? 50 : GAP0;   // 一列 5 張牌時牌距拉寬
     const imgs = await Promise.all(picks.map(c => c.blank ? null : loadImgAny(imgCandidates(deck, c.index))));
 
     const GGAP = 90, GROW = 50;      // 格狀牌陣（二擇一）的牌距：左右 90、上下 50
