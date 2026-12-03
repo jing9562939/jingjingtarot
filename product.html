@@ -765,7 +765,7 @@ body.pd-lock { overflow: hidden; }
 
     /* ---------- 水晶商品：左側多選篩選（選項與數量由商品資料自動計算） ---------- */
     var STATUS_CLASS = { "現貨": "stock", "預購": "pre", "已售出": "sold" };
-    var raw = CR_WORKS.length ? CR_WORKS : CR_CATEGORIES.map(function (c) { return { category: c, colors: [], pending: true }; });
+    var raw = CR_WORKS.length ? CR_WORKS : CR_CATEGORIES.map(function (c) { return { category: c, pending: true }; });
     var statusOf = function (w) { return (typeof CR_STATUS !== "undefined" && CR_STATUS.indexOf(w.status) >= 0) ? w.status : ""; };
     // 已售出的作品自動排到最後面（相同狀態維持原本順序）
     var works = raw.map(function (w, i) { return { w: w, i: i }; })
@@ -862,14 +862,13 @@ body.pd-lock { overflow: hidden; }
         $("pdSide").classList.toggle("is-open", open); this.setAttribute("aria-expanded", open ? "true" : "false"); this.textContent = open ? "收合篩選" : "篩選商品";
     };
     function productModal(w) {
-        var colors = (w.colors && w.colors.length) ? w.colors.map(esc).join("、") : TODO;
         var st = statusOf(w);
         openModal('<div class="pd-m-grid"><div class="pd-m-img">' + imgBox("pd-img--45", w.image, w.name || w.category, "商品照片待補充").replace(/<\/div>$/, badge(w) + "</div>") + "</div>" +
             '<div><span class="pd-m-tag">' + esc(w.category) + '</span><h3 id="pdModalTitle">' + (w.name ? esc(w.name) : "商品名稱 " + TODO) + "</h3>" +
             '<div class="pd-m-price">' + (w.price ? esc(w.price) : "價格 " + TODO) + "</div>" +
             (w.info ? '<p class="pd-m-info">' + esc(w.info) + "</p>" : "") +
             '<dl class="pd-m-dl"><div><dt>水晶材質</dt><dd>' + val(w.material) + "</dd></div><div><dt>設計理念</dt><dd>" + val(w.concept) + "</dd></div>" +
-            "<div><dt>商品尺寸</dt><dd>" + val(w.size) + "</dd></div><div><dt>顏色</dt><dd>" + colors + "</dd></div></dl>" +
+            "<div><dt>商品尺寸</dt><dd>" + val(w.size) + "</dd></div></dl>" +
             '<div class="pd-m-actions"><a class="pd-btn pd-btn--main pd-btn--block" href="' + esc(w.orderUrl || CR_LINE) + '" target="_blank" rel="noopener noreferrer">' + orderLabel(w) + "</a>" +
             '<button type="button" class="pd-m-more" id="pdModalNotice">查看購買須知</button></div></div></div>');
         $("pdModalNotice").onclick = function () { closeModal(); var n = $("pdNotice"); n.open = true; n.scrollIntoView({ behavior: "smooth", block: "center" }); };

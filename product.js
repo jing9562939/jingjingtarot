@@ -14,13 +14,8 @@ const CR_IMG  = "images/crystal/";
 /* 頁面主視覺與三個入口的圖片（檔名放在 images/crystal/） */
 const CR_PAGE_IMAGES = { hero: "hero.jpg", shop: "entry-shop.jpg", diy: "entry-diy.jpg", course: "entry-course.jpg", diyMain: "diy-main.jpg" };
 
-/* ---------- 一、水晶商品：五個分類、九種顏色 ---------- */
+/* ---------- 一、水晶商品：五個分類 ---------- */
 const CR_CATEGORIES = ["水晶素串", "水晶設計款", "水晶擺件", "水晶項鍊", "水晶戒指"];
-const CR_COLORS = [
-    ["粉色", "#F2C6D0"], ["紫色", "#B9A3D6"], ["綠色", "#A9C8A3"], ["藍色", "#9DBFE0"], ["黃色", "#F0DC8E"],
-    ["茶棕色", "#A47B5C"], ["白色透明", "#F6F6F2"], ["黑色", "#3A3A3A"], ["紅橘色", "#E5744F"]
-];
-
 /* 商品狀態（status 欄位）：只能填下面三種之一，留空＝不顯示狀態標籤
    "現貨"   → 照片左上角顯示「現貨」，按鈕是「LINE 私訊訂購」
    "預購"   → 顯示「預購」，按鈕是「LINE 私訊預購」
@@ -42,11 +37,10 @@ const CR_CATEGORY_MAP = {
     "水晶擺件": { wear: "桌上擺件" }
 };
 /* 新增商品：複製一組 { } 貼進下面的 [ ]，記得前一組結尾加逗號。範例（請取消註解並改成真實資料）：
-   category 要和上面五個分類之一完全相同；colors 可以填多個顏色（名稱要和上面九種顏色相同）
+   category 要和上面五個分類之一完全相同
 const CR_WORKS = [
     {
         category: "水晶設計款",
-        colors: ["粉色", "白色透明"],
         name: "商品名稱",
         price: "NT$ 0000",
         status: "現貨",                  // 現貨／預購／已售出（可留空）
@@ -62,7 +56,6 @@ const CR_WORKS = [
 const CR_WORKS = [
     {
         category: "水晶素串",
-        colors: ["藍色"],
         name: "島嶼海藍寶 (Aquamarine) 7~10mm",
         price: "NT$ 990~1,590",
         status: "現貨",
@@ -75,7 +68,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["藍色"],
         name: "藍托帕 (Blue Topaz) 7mm",
         price: "NT$ 3,900",
         status: "現貨",
@@ -88,7 +80,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["茶棕色"],
         name: "天然冰曜石鑽切 (Ice-grade Obsidian) 7mm",
         price: "NT$ 990",
         status: "現貨",
@@ -101,7 +92,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["黑色"],
         name: "天然黑曜石 (Black Obsidian) 6mm",
         price: "NT$ 490",
         status: "現貨",
@@ -115,7 +105,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["黑色"],
         name: "天然黑曜石 (Black Obsidian) 8mm",
         price: "NT$ 590",
         status: "現貨",
@@ -129,7 +118,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["黑色"],
         name: "天然黑曜石 (Black Obsidian) 10mm",
         price: "NT$ 790",
         status: "現貨",
@@ -142,7 +130,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["黑色"],
         name: "天然黑曜石 (Black Obsidian) 12mm",
         price: "NT$ 990",
         status: "現貨",
@@ -155,7 +142,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["黑色"],
         name: "天然銀曜石 (Silver Obsidian) 14mm",
         price: "NT$ 1,890",
         status: "現貨",
@@ -169,7 +155,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["黑色"],
         name: "火焰石 (Yooperlite) 8mm",
         price: "NT$ 690",
         status: "現貨",
@@ -182,7 +167,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["黑色"],
         name: "火焰石 (Yooperlite) 12mm",
         price: "NT$ 1,090",
         status: "現貨",
@@ -195,7 +179,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
-        colors: ["紅橘色"],
         name: "精品紅幽靈 8mm",
         price: "NT$ 7,900",
         status: "現貨",
@@ -209,7 +192,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶設計款",
-        colors: ["粉色", "綠色", "白色透明"],
         name: "春日溫柔・紫馬粉 x 葡萄石",
         price: "NT$ 1,680",
         status: "現貨",
@@ -222,7 +204,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶設計款",
-        colors: ["粉色", "紅橘色"],
         name: "熾愛與守護・朱砂 x 紫馬粉",
         price: "NT$ 2,490",
         status: "現貨",
@@ -236,7 +217,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶設計款",
-        colors: ["綠色", "粉色"],
         name: "春日微光・葡萄石 x 紫馬粉",
         price: "NT$ 1,190",
         status: "現貨",
@@ -249,7 +229,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶設計款",
-        colors: ["藍色", "黃色"],
         name: "海漾金魚・海藍寶 x 黃水晶金魚",
         price: "NT$ 1,990",
         status: "現貨",
@@ -262,7 +241,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶設計款",
-        colors: ["藍色", "白色透明"],
         name: "蔚藍微光・海藍寶 x 彩托帕",
         price: "NT$ 1,990",
         status: "現貨",
@@ -275,7 +253,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶設計款",
-        colors: ["藍色", "紅橘色"],
         name: "深海與星辰・青金石 x 海藍寶 x 紅瑪瑙",
         price: "NT$ 1,990",
         status: "現貨",
@@ -289,7 +266,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶設計款",
-        colors: ["藍色", "藍色", "白色透明"],
         name: "深海月光・藍月光貔貅 x 藍晶石 x 海藍寶",
         price: "NT$ 2,990",
         status: "現貨",
@@ -302,7 +278,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶設計款",
-        colors: ["藍色"],
         name: "冰種藍紋瑪瑙 (Ice Blue Lace Agate)",
         price: "NT$ 1,590",
         status: "現貨",
@@ -316,7 +291,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶設計款",
-        colors: ["黑色", "白色透明"],
         name: "月光藏金・灰月光 x 威士忌黃水晶角切",
         price: "NT$ 1,680",
         status: "現貨",
@@ -329,7 +303,6 @@ const CR_WORKS = [
     },
     {
         category: "水晶擺件",
-        colors: ["黑色"],
         name: "銀曜石招財貓 (Silver Obsidian Lucky Cat)",
         price: "NT$ 1,680",
         status: "現貨",
