@@ -499,6 +499,17 @@ body.pd-lock { overflow: hidden; }
 .pd-side-link:hover { color: var(--d-brown); text-decoration: underline; text-underline-offset: 4px; }
 .pd-results { min-width: 0; }
 .pd-count { margin: 0 0 14px; }
+/* 關鍵字搜尋 */
+.pd-search { position: relative; margin: 0 0 16px; }
+.pd-search input { width: 100%; box-sizing: border-box; min-height: 46px; padding: 10px 44px 10px 44px; font-family: inherit; font-size: 15.5px; color: var(--d-brown); background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23A58A94' stroke-width='2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.5-3.5'/></svg>") no-repeat 15px center; border: 1px solid var(--d-line); border-radius: 999px; -webkit-appearance: none; appearance: none; }
+.pd-search input::placeholder { color: var(--d-warm); }
+.pd-search input:focus { outline: 2px solid var(--d-mauve); outline-offset: 1px; border-color: var(--d-mauve); }
+.pd-search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.pd-search-x { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; padding: 0; font-size: 20px; line-height: 1; color: var(--d-soft); background: none; border: 0; border-radius: 50%; cursor: pointer; }
+.pd-search-x:hover { color: var(--d-brown); background: var(--d-milk); }
+.pd-search-x[hidden] { display: none; }
+.pd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pd-chk.is-zero { opacity: .45; }
 
 /* 商品卡：圖為主角，名稱與價格置中，不加邊框 */
 .pd-grid { gap: 22px 14px; }
@@ -637,6 +648,11 @@ body.pd-lock { overflow: hidden; }
                     <div id="pdGroups"></div>
                 </aside>
                 <div class="pd-results" id="pdResults">
+                    <div class="pd-search" role="search">
+                        <label class="pd-sr" for="pdSearch">搜尋商品</label>
+                        <input type="search" id="pdSearch" placeholder="搜尋商品，例如：黑曜石、海藍寶" autocomplete="off" enterkeyhint="search" maxlength="40">
+                        <button type="button" class="pd-search-x" id="pdSearchClear" aria-label="清除搜尋" hidden>×</button>
+                    </div>
                     <p class="pd-count" id="pdCount" aria-live="polite"></p>
                     <div class="pd-grid" id="pdGrid"></div>
                 </div>
@@ -797,8 +813,16 @@ body.pd-lock { overflow: hidden; }
             '<span class="pd-item-name">' + (w.name ? esc(w.name) : "商品名稱 " + TODO) + "</span>" +
             '<span class="pd-item-price">' + (w.price ? esc(w.price) : "價格 " + TODO) + "</span></button>";
     }
-    function matches(w) {   // 同一群組內「或」，不同群組之間「且」
+    var query = "", queryShow = "";   // 關鍵字（空格分開的每個詞都要找得到；搜尋名稱、簡短資訊、水晶材質、分類，不分大小寫）
+    function hay(w) { return [w.name, w.info, w.material, w.category].join(" ").toLowerCase(); }
+    function qMatch(w) {
+        if (!query) return true;
+        var h = hay(w);
+        return query.split(/\s+/).every(function (t) { return h.indexOf(t) >= 0; });
+    }
+    function matches(w) {   // 同一群組內「或」，不同群組之間「且」；再加上關鍵字
         var A = applied;
+        if (!qMatch(w)) return false;
         if (A.type.length && !typesOf(w).some(function (t) { return A.type.indexOf(t) >= 0; })) return false;
         if (A.wear.length && !wearOf(w).some(function (t) { return A.wear.indexOf(t) >= 0; })) return false;
         if (A.status.length && A.status.indexOf(statusOf(w)) < 0) return false;
@@ -814,11 +838,15 @@ body.pd-lock { overflow: hidden; }
         works.forEach(function (w, i) { if (matches(w)) list.push([w, i]); });
         shown = list.length;
         $("pdGrid").innerHTML = list.length ? list.map(function (x) { return tile(x[0], x[1]); }).join("") :
-            '<div class="pd-empty">' + (total(applied) ? "沒有符合條件的商品，" : "") + '作品陸續上架中，歡迎 <a href="' + esc(CR_LINE) + '" target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid #A58A94">LINE 詢問</a>。' +
+            '<div class="pd-empty">' + (query ? "找不到符合「" + esc(queryShow) + "」的商品，可以換個關鍵字，" : (total(applied) ? "沒有符合條件的商品，" : "")) + (query ? "或" : "作品陸續上架中，") + '歡迎 <a href="' + esc(CR_LINE) + '" target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid #A58A94">LINE 詢問</a>。' +
+            (query ? '<br><button type="button" class="pd-clear" id="pdEmptySearch">清除搜尋</button>' : "") +
             (total(applied) ? '<br><button type="button" class="pd-clear" id="pdEmptyClear">清除篩選</button>' : "") + "</div>";
-        $("pdCount").textContent = CR_WORKS.length ? "共 " + list.length + " 件作品" + (total(applied) ? "（已套用 " + total(applied) + " 項篩選）" : "") : "作品陸續上架中";
+        $("pdCount").textContent = CR_WORKS.length ? "共 " + list.length + " 件作品" + (query ? "（搜尋「" + queryShow + "」）" : "") + (total(applied) ? "（已套用 " + total(applied) + " 項篩選）" : "") : "作品陸續上架中";
+        $("pdSearchClear").hidden = !$("pdSearch").value;
+        updateCounts();
         $("pdGrid").querySelectorAll(".pd-item").forEach(function (b) { b.onclick = function () { productModal(works[+b.getAttribute("data-i")]); }; });
         if ($("pdEmptyClear")) $("pdEmptyClear").onclick = clearAll;
+        if ($("pdEmptySearch")) $("pdEmptySearch").onclick = clearSearch;
         updateBar();
     }
     function renderSide() {
@@ -833,6 +861,21 @@ body.pd-lock { overflow: hidden; }
         $("pdGroups").innerHTML = html;
         updateBar();
     }
+    function updateCounts() {   // 左側各選項後面的數量，依關鍵字搜尋結果更新
+        var byKey = {}; GROUPS.forEach(function (g) { byKey[g.key] = g; });
+        $("pdGroups").querySelectorAll("input[type=checkbox]").forEach(function (c) {
+            var g = byKey[c.getAttribute("data-g")], n = works.filter(function (w) { return qMatch(w) && g.of(w).indexOf(c.value) >= 0; }).length;
+            var lab = c.closest(".pd-chk"); lab.querySelector(".pd-chk-n").textContent = "(" + n + ")"; lab.classList.toggle("is-zero", n === 0 && !c.checked);
+        });
+    }
+    function setQuery() { queryShow = $("pdSearch").value.replace(/\s+/g, " ").trim(); query = queryShow.toLowerCase(); renderGrid(); }
+    function clearSearch() { $("pdSearch").value = ""; setQuery(); $("pdSearch").focus(); }
+    var composing = false;
+    $("pdSearch").addEventListener("compositionstart", function () { composing = true; });
+    $("pdSearch").addEventListener("compositionend", function () { composing = false; setQuery(); });   // 注音／拼音輸入完成後才搜尋
+    $("pdSearch").addEventListener("input", function () { if (!composing) setQuery(); });
+    $("pdSearch").addEventListener("keydown", function (e) { if (e.key === "Escape" && this.value) { e.preventDefault(); clearSearch(); } });
+    $("pdSearchClear").onclick = clearSearch;
     function clearAll() {
         pending = { type: [], wear: [], status: [] }; applied = { type: [], wear: [], status: [] };
         $("pdGroups").querySelectorAll("input[type=checkbox]").forEach(function (c) { c.checked = false; });
