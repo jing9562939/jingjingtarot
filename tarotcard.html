@@ -320,11 +320,10 @@ footer .social { margin: 4px 0; }
 .spread-guide li b { font-weight: 500; color: #51423B; }
 .spread { --slot-w: clamp(64px, 21vw, 150px); }
 .spread:has(.spread-grid) { --slot-w: clamp(72px, 24vw, 150px); }
-.spread:has(.spread-row .slot:nth-child(5)) { --slot-w: clamp(56px, 17vw, 150px); }   /* 一列 5 張牌時，牌縮小一點讓手機也放得下 */
-@media (min-width: 801px) {   /* 電腦版：一列 5 張牌時，牌距拉寬（手機版維持原樣） */
-    .spread:has(.spread-row .slot:nth-child(5)) { --slot-w: clamp(56px, 15vw, 150px); }
-    .spread-row:has(.slot:nth-child(5)) { gap: clamp(24px, 6vw - 24px, 56px); }
-}
+/* 天使神諭卡：牌面文字較多，牌放大（約 1.5 倍），一列 3 張；其他牌組維持原大小 */
+.spread[data-deck="archangel"] { --slot-w: clamp(96px, 28vw, 225px); }
+.spread[data-deck="archangel"].one { --slot-w: clamp(120px, 38vw, 240px); }
+@media (min-width: 801px) { .spread[data-deck="archangel"] .spread-row { gap: 40px; } }
 .slot { width: var(--slot-w); flex: none; text-align: center; }
 .slot-label { font-size: 14px; letter-spacing: 1px; color: #7A5F6D; margin-bottom: 8px; }
 .slot.main .slot-label { display: inline-block; padding: 0 14px; border: 1px solid #A58A94; border-radius: 6px; background: #F0E7EA; color: #7A5F6D; }
@@ -360,6 +359,15 @@ button.card-wrap.empty.next { border-color: #A58A94; background: rgba(196,168,10
 .front.blank::after { content: ""; position: absolute; inset: 9px; border: 1px solid #efe8dc; border-radius: 6px; }
 .fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 8px; font-size: 14px; color: #51423B; text-align: center; }
 
+/* 點牌放大 */
+.card.flipped.zoomable { cursor: zoom-in; }
+.card.zoomable:focus-visible { outline: 2px solid #A58A94; outline-offset: 4px; border-radius: 10px; }
+.zoom-ov { position: fixed; inset: 0; z-index: 9999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; background: rgba(40,32,28,0.82); cursor: zoom-out; }
+.zoom-ov.on { display: flex; }
+.zoom-ov img { max-width: min(92vw, 560px); max-height: 80vh; width: auto; height: auto; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.45); background: #fff; }
+.zoom-ov img.rev { transform: rotate(180deg); }
+.zoom-ov .zoom-cap { color: #F5EEE6; font-size: 16px; letter-spacing: 1px; text-align: center; }
+.zoom-ov .zoom-x { position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.12); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; font-family: inherit; }
 .slot-name { margin-top: 10px; min-height: 48px; font-size: 15px; color: #51423B; line-height: 1.5; }
 .pos { display: inline-block; margin-top: 3px; padding: 1px 10px; border-radius: 20px; font-size: 12px; background: #e9e1d7; color: #8d7d6d; }
 .pos.rev { background: #ead9d0; color: #94644d; }
@@ -759,9 +767,9 @@ const SP = {
     daily:     { name: "每日塔羅", labels: ["今日指引"], main: [0] },       // 偉特塔羅的單張牌，每天抽一張
     single:    { name: "單張牌", labels: ["本次指引"], main: [0] },
     three:     { name: "三張牌陣", labels: ["現況","建議","結果"] },
-    free5:     { name: "無牌陣", labels: ["第 1 張","第 2 張","第 3 張","第 4 張","第 5 張"], perRow: 5,   // 無固定牌位：5 張牌各自是一則指引，一列排完
+    free3:     { name: "無牌陣", labels: ["第 1 張","第 2 張","第 3 張"], perRow: 3,   // 無固定牌位：3 張牌各自是一則指引，一列排完
                  guide: { title: "無牌陣",
-                          intro: "請在心中想好問題或此刻的心情，依序抽取 5 張牌。每一張牌都是一則獨立的指引，沒有固定的牌位含義，請依直覺閱讀。",
+                          intro: "請在心中想好問題或此刻的心情，依序抽取 3 張牌。每一張牌都是一則獨立的指引，沒有固定的牌位含義，請依直覺閱讀。",
                           steps: [] } }
 };
 
@@ -802,7 +810,7 @@ const SECTIONS = [
     { title: "天使神諭卡", decks: [{
         id: "archangel", label: "大天使神諭卡", en: "Archangel Oracle Cards", folder: "images/archangel/", ext: ".jpg", start: 1, pad: 2,
         count: 45, names: ARCHANGEL_NAMES, fallbackName: "大天使", reversible: false,
-        spreads: [SP.single, SP.free5] }] }
+        spreads: [SP.single, SP.free3] }] }
 ];
 
 
@@ -974,6 +982,7 @@ function renderSlots(animateIdx) {
     const spread = $("spread");
     spread.innerHTML = "";
     spread.classList.toggle("one", slotCount(sp) === 1);
+    spread.dataset.deck = deck.id;
     const next = nextEmpty();
 
     // 建立單一牌位（牌框＋標籤＋牌名）
@@ -996,6 +1005,15 @@ function renderSlots(animateIdx) {
             slot.insertBefore(wrap, nameEl);
             nameEl.innerHTML = nameHtml(deck, picks[i]);
             if (i === animateIdx) requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add("flipped")));
+            if (!picks[i].blank) {          // 點牌放大看（翻牌動畫結束後才可點）
+                const ready = () => {
+                    card.classList.add("zoomable"); card.tabIndex = 0; card.setAttribute("role", "button");
+                    card.setAttribute("aria-label", "放大查看：" + picks[i].name);
+                    card.onclick = () => zoomCard(picks[i]);
+                    card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); zoomCard(picks[i]); } };
+                };
+                if (i === animateIdx) setTimeout(ready, 850); else ready();
+            }
         } else {
             // 空的牌框：點一下就抽牌
             const btn = document.createElement("button");
@@ -1029,6 +1047,27 @@ function renderSlots(animateIdx) {
         row.forEach(i => rowEl.appendChild(buildSlot(i)));
         spread.appendChild(rowEl);
     });
+}
+
+/* 點牌放大 */
+function zoomCard(card) {
+    const src = (cur && cur.deck) ? imgCandidates(cur.deck, card.index) : [];
+    let ov = $("zoomOv");
+    if (!ov) {
+        ov = document.createElement("div"); ov.id = "zoomOv"; ov.className = "zoom-ov";
+        ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+        ov.innerHTML = '<button type="button" class="zoom-x" aria-label="關閉">×</button><img alt=""><div class="zoom-cap"></div>';
+        ov.onclick = () => ov.classList.remove("on");
+        document.body.appendChild(ov);
+        document.addEventListener("keydown", e => { if (e.key === "Escape") ov.classList.remove("on"); });
+    }
+    const big = ov.querySelector("img"); let k = 0;
+    big.className = card.reversed ? "rev" : "";
+    big.alt = card.name;
+    big.onerror = () => { k++; if (k < src.length) big.src = src[k]; };
+    big.src = src[0] || "";
+    ov.querySelector(".zoom-cap").textContent = card.name + (cur.deck.reversible ? "（" + (card.reversed ? "逆位" : "正位") + "）" : "");
+    ov.classList.add("on");
 }
 
 function updateProgress() {
@@ -1131,7 +1170,7 @@ async function buildResultCanvas() {
     const { deck, sp, picks, sec } = cur;
     const W = 1080, PAD = 60, GAP0 = 30, FONT = '"Noto Sans TC","Microsoft JhengHei",sans-serif';
     const rows = layoutRows();
-    const GAP = Math.max(...rows.map(r => r.length)) >= 5 ? 50 : GAP0;   // 一列 5 張牌時牌距拉寬
+    const GAP = GAP0;
     const imgs = await Promise.all(picks.map(c => c.blank ? null : loadImgAny(imgCandidates(deck, c.index))));
 
     const GGAP = 90, GROW = 50;      // 格狀牌陣（二擇一）的牌距：左右 90、上下 50
