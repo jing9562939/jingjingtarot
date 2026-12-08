@@ -401,6 +401,32 @@ a.about-card:hover .about-card-go { background: var(--a-mauve-dark); color: #fff
 .about-hero .about-exp li { font-size: 13.5px; line-height: 1.7; padding-top: 3px; padding-bottom: 3px; }
 @media (max-width: 899px) { .about-hero .about-photo { width: 200px; height: 200px; } }
 .about-hero .about-eyebrow { display: block; margin: 0; font-size: 13px; line-height: 1.8; letter-spacing: 3px; }
+
+/* ===== 簡約版：無卡片、無色塊，以細線與留白分段 ===== */
+.about-story, .about-tarot, .about-services, .about-cta { background: var(--a-cream); }
+.about-story, .about-tarot, .about-services { border-top: 1px solid var(--a-line); }
+.about-head h2, .about-story h3, .about-story .about-belief-title { font-weight: 400; letter-spacing: 4px; }
+.about-belief-list li { display: block; padding: 18px 0; }
+.about-belief-list b { display: inline-block; min-width: 3.5em; margin-right: 14px; font-weight: 400; letter-spacing: 3px; }
+.about-belief-list span.t { display: inline; }
+.about-belief-list div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.about-quote { background: none; border: 0; box-shadow: none; padding: 26px 0 0; font-weight: 400; }
+.about-list { max-width: 820px; margin: 0 auto; border-top: 1px solid var(--a-line); }
+.about-row { display: grid; grid-template-columns: 1fr; gap: 4px 20px; align-items: baseline; padding: 24px 4px; border-bottom: 1px solid var(--a-line); color: inherit; text-decoration: none; transition: padding-left 0.35s ease; }
+a.about-row:hover { padding-left: 12px; }
+.about-row h3 { font-size: 18px; font-weight: 400; letter-spacing: 3px; transition: color 0.3s; }
+a.about-row:hover h3 { color: var(--a-mauve-dark); }
+.about-row p { font-size: 14.5px; line-height: 1.9; color: var(--a-soft); }
+.about-row-go { justify-self: start; font-size: 13.5px; letter-spacing: 2px; color: var(--a-mauve-dark); border-bottom: 1px solid transparent; }
+a.about-row:hover .about-row-go { border-bottom-color: var(--a-mauve-dark); }
+@media (min-width: 720px) { .about-row { grid-template-columns: 180px 1fr 90px; padding: 28px 6px; } .about-row-go { justify-self: end; } }
+.about-cta { border-top: 1px solid var(--a-line); }
+.about-cta h2 { color: var(--a-brown); font-weight: 400; }
+.about-cta p { color: var(--a-soft); }
+.about-cta .about-btn { background: var(--a-brown); color: #fff; }
+.about-cta .about-btn:hover { background: var(--a-mauve-dark); box-shadow: none; transform: none; }
+.about-cta .about-btn:focus-visible { outline-color: var(--a-mauve-dark); }
+.about-exp li { text-indent: 0; padding-left: 0; }
 </style>
 </head>
 
@@ -428,9 +454,8 @@ a.about-card:hover .about-card-go { background: var(--a-mauve-dark); color: #fff
     <section class="about-hero" aria-labelledby="about-hero-title">
         <div class="about-wrap">
             <div class="about-hero-text">
-                <span class="about-eyebrow">關於我 About Me</span>
+                <span class="about-eyebrow">關於我</span>
                 <h1 id="about-hero-title"><span class="about-nb">每一段迷惘，</span><span class="about-nb">都是重新認識自己的開始。</span></h1>
-                <p>認識靖靖，也認識這段與自己重新相遇的旅程。</p>
             </div>
             <div class="about-profile">
                 <!-- 形象照：images/jingjing.jpg（圓形裁切，臉置於上方；沒有照片時顯示剪影，不會破圖） -->
@@ -441,9 +466,8 @@ a.about-card:hover .about-card-go { background: var(--a-mauve-dark); color: #fff
                 </div>
                 <!-- 三行經歷：直接把下面三行文字換成你的經歷即可（要增減行數，複製或刪除一個 <li>） -->
                 <ul class="about-exp">
-                    <li>🌟 樂居市集：水晶教學講師</li>
-                    <li>🌟 樂居市集：塔羅占卜</li>
-                    <li>🌟 專長：萊德偉特塔羅、大天使神諭卡、希臘生命靈數、解夢、開悟卡、靈氣、元辰宮</li>
+                    <li>樂居市集：塔羅占卜、水晶教學講師</li>
+                    <li>專長：萊德偉特塔羅、大天使神諭卡、希臘生命靈數、解夢、開悟卡、靈氣、元辰宮</li>
                 </ul>
             </div>
         </div>
@@ -458,17 +482,15 @@ a.about-card:hover .about-card-go { background: var(--a-mauve-dark); color: #fff
                     <p>My Story</p>
                 </div>
                 <h3>嗨，我是靖靖</h3>
-                <p>曾經的我，也在生活裡忙碌著，努力完成每一件該做的事，卻漸漸忘了聽見自己的聲音。</p>
-                <p>一次人生的轉折，讓我開始接觸塔羅、生命靈數與身心靈療癒，也開始重新認識自己。</p>
-                <p>我發現，占卜不是替我們決定答案，而是一面鏡子，陪我們看見內心真正的想法。</p>
-                <p>於是，我走上這條探索自己的路，也希望將這份溫柔與陪伴，分享給每一個正在尋找方向的你。</p>
+                <p>曾經的我，忙著完成每一件該做的事，卻漸漸忘了聽見自己的聲音。</p>
+                <p>一次人生的轉折，讓我遇見塔羅、生命靈數與身心靈療癒。我發現，占卜不是替我們決定答案，而是一面鏡子，陪我們看見內心真正的想法。</p>
             </div>
             <hr class="about-rule" style="margin:34px 0 0">
             <h3 class="about-belief-title">我的理念<small>What I Believe</small></h3>
             <ul class="about-belief-list">
-                <li><span class="about-belief-ic" aria-hidden="true">🌿</span><div><b>陪伴</b><span class="t">不急著替你找到答案，而是陪你慢慢整理，聽見自己的聲音。</span></div></li>
-                <li><span class="about-belief-ic" aria-hidden="true">✨</span><div><b>覺察</b><span class="t">透過牌卡與對話，看見當下的自己，找到新的思考角度。</span></div></li>
-                <li><span class="about-belief-ic" aria-hidden="true">🤍</span><div><b>尊重</b><span class="t">每個人的人生都有自己的步調，我尊重你的選擇，也相信你擁有自己的答案。</span></div></li>
+                <li><div><b>陪伴</b><span class="t">陪你慢慢整理，聽見自己的聲音。</span></div></li>
+                <li><div><b>覺察</b><span class="t">看見當下的自己，找到新的角度。</span></div></li>
+                <li><div><b>尊重</b><span class="t">每個人都有自己的步調，也有自己的答案。</span></div></li>
             </ul>
         </div>
     </section>
@@ -481,9 +503,8 @@ a.about-card:hover .about-card-go { background: var(--a-mauve-dark); color: #fff
                 <p>My Journey with Tarot</p>
             </div>
             <div class="about-tarot-body">
-                <p>對我來說，塔羅並不是預言未來的工具，而是一個可以讓我們停下來，好好看看自己的方式。</p>
-                <p>當生活裡有些事情讓人迷惘，我們有時候並不是沒有答案，而是被太多聲音包圍，暫時聽不見自己真正的想法。</p>
-                <p>透過牌卡與對話，我希望陪你整理現在的心情，看見不同的角度，也重新找回屬於自己的方向。</p>
+                <p>塔羅不是預言未來，而是讓我們停下來，好好看看自己。</p>
+                <p>透過牌卡與對話，陪你整理心情，找回屬於自己的方向。</p>
                 <blockquote class="about-quote">「牌卡不是替你決定，而是陪你看見。」</blockquote>
             </div>
         </div>
@@ -496,39 +517,19 @@ a.about-card:hover .about-card-go { background: var(--a-mauve-dark); color: #fff
                 <h2 id="about-services-title">我能陪你做什麼</h2>
                 <p>How I Can Support You</p>
             </div>
-            <div class="about-services-grid">
-                <a class="about-card" href="service.html">
-                    <span class="about-card-icon" aria-hidden="true">🔮</span>
-                    <h3>塔羅占卜</h3>
-                    <p>當你對工作、感情、人際關係或生活方向感到迷惘時，透過牌卡整理當下的想法與可能性。</p>
-                    <span class="about-card-go">了解更多</span>
-                </a>
-                <a class="about-card" href="tarotcard.html">
-                    <span class="about-card-icon" aria-hidden="true">✨</span>
-                    <h3>生命靈數</h3>
-                    <p>從數字的角度認識自己，看見個人特質、生命課題與不同的可能。</p>
-                    <span class="about-card-go">線上試算</span>
-                </a>
-                <div class="about-card">
-                    <span class="about-card-icon" aria-hidden="true">🌙</span>
-                    <h3>身心靈探索</h3>
-                    <p>給自己一點時間與空間，在忙碌的生活裡重新整理內在的聲音。</p>
-                </div>
-                <a class="about-card" href="crystal.html">
-                    <span class="about-card-icon" aria-hidden="true">💎</span>
-                    <h3>身心靈產品</h3>
-                    <p>挑選自己喜歡的身心靈產品與設計，讓一份小小的日常陪伴，成為生活中的溫柔提醒。</p>
-                    <span class="about-card-go">了解更多</span>
-                </a>
+            <div class="about-list">
+                <a class="about-row" href="service.html"><h3>塔羅占卜</h3><p>整理工作、感情與生活方向的迷惘。</p><span class="about-row-go">了解更多</span></a>
+                <a class="about-row" href="tarotcard.html"><h3>生命靈數</h3><p>從數字認識自己的特質與課題。</p><span class="about-row-go">線上試算</span></a>
+                <div class="about-row"><h3>身心靈探索</h3><p>給自己一點時間，聽見內在的聲音。</p></div>
+                <a class="about-row" href="crystal.html"><h3>身心靈產品</h3><p>生活裡的一份溫柔陪伴。</p><span class="about-row-go">了解更多</span></a>
             </div>
         </div>
     </section>
 
     <!-- F. 預約引導 -->
     <section class="about-cta" aria-labelledby="about-cta-title">
-        <span class="about-mark" aria-hidden="true">✦</span>
         <h2 id="about-cta-title">想和自己聊聊嗎？</h2>
-        <p>如果你正處在人生的一個轉折點，歡迎來找靖靖聊聊。</p>
+        <p>歡迎來找靖靖聊聊。</p>
         <a class="about-btn" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">立即線上預約</a>
     </section>
 
