@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>課程訊息・行程公告｜靖靖塔羅 JingJing Tarot</title>
-    <meta name="description" content="靖靖塔羅近期行程公告：擺攤、進修、教學與員工旅遊日期，其他時間歡迎線上預約。">
+    <title>課程訊息・近期行程｜靖靖塔羅 JingJing Tarot</title>
+    <meta name="description" content="靖靖塔羅近期行程：擺攤、課程與員工旅遊，其他時間歡迎線上預約。">
     <meta name="theme-color" content="#f7f3ed">
     <link rel="canonical" href="https://jing9562939.github.io/jingjingtarot/class.html">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,16 +14,16 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="靖靖塔羅 JingJing Tarot">
     <meta property="og:locale" content="zh_TW">
-    <meta property="og:title" content="課程訊息・行程公告｜靖靖塔羅 JingJing Tarot">
-    <meta property="og:description" content="近期行程公告：擺攤、進修、教學與員工旅遊日期，其他時間歡迎線上預約。">
+    <meta property="og:title" content="課程訊息・近期行程｜靖靖塔羅 JingJing Tarot">
+    <meta property="og:description" content="近期行程：擺攤、課程與員工旅遊，其他時間歡迎線上預約。">
     <meta property="og:url" content="https://jing9562939.github.io/jingjingtarot/class.html">
     <meta property="og:image" content="https://jing9562939.github.io/jingjingtarot/images/og-cover.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="靖靖塔羅 JingJing Tarot｜找到答案，也找回自己的方向">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="課程訊息・行程公告｜靖靖塔羅 JingJing Tarot">
-    <meta name="twitter:description" content="近期行程公告：擺攤、進修、教學與員工旅遊日期，其他時間歡迎線上預約。">
+    <meta name="twitter:title" content="課程訊息・近期行程｜靖靖塔羅 JingJing Tarot">
+    <meta name="twitter:description" content="近期行程：擺攤、課程與員工旅遊，其他時間歡迎線上預約。">
     <meta name="twitter:image" content="https://jing9562939.github.io/jingjingtarot/images/og-cover.png">
     <style>
 /* ===== 全站共用樣式（已內嵌在此頁，不需要另外上傳 style.css） ===== */
@@ -238,173 +238,110 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 </style>
 
     <style>
-        /* ===== 版型與首頁相同（左：文字　右：公告），再加兩個月的月曆總覽 ===== */
-        body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-        main { flex: 1; display: flex; flex-direction: column; }
-        footer { padding: 16px 20px; }
-        footer .brand { font-size: 16px; margin-bottom: 0; }
-        footer .social { margin: 4px 0; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; display: flex; flex-direction: column; }
+footer { padding: 16px 20px; }
+footer .brand { font-size: 16px; margin-bottom: 0; }
+footer .social { margin: 4px 0; }
 
-        /* ---------- 上半部：文字＋行程公告 ---------- */
-        .home-hero {
-            width: 100%; max-width: var(--max-width); margin: 0 auto;
-            padding: 30px 25px 12px;
-            display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center;
-        }
-        .hero-text .symbol { font-size: 26px; color: #A58A94; line-height: 1; margin-bottom: 14px; }
-        .hero-text h1 { margin: 0; font-size: 46px; font-weight: 400; letter-spacing: 5px; color: #51423B; line-height: 1.3; }
-        .hero-text .english { margin-top: 2px; font-size: 15px; letter-spacing: 4px; color: #7A5F6D; }
-        .hero-text .line { width: 56px; height: 1px; background: #A58A94; margin: 18px 0; }
-        .hero-text h2 { margin: 0 0 10px; font-size: 22px; font-weight: 400; color: #746d65; }
-        .hero-text p { margin: 0 0 22px; font-size: 15px; color: #7A6A62; max-width: 420px; }
-        .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-        .btn-main, .btn-sub {
-            display: inline-block; padding: 11px 28px; border-radius: 30px; font-size: 14px;
-            transition: background 0.3s, transform 0.3s, border-color 0.3s;
-        }
-        .btn-main { background: #51423B; color: #fff; border: 1px solid #51423B; }
-        .btn-main:hover { background: #3d322c; border-color: #3d322c; transform: translateY(-2px); }
-        .btn-sub { border: 1px solid #A58A94; color: #51423B; background: rgba(255,255,255,0.55); }
-        .btn-sub:hover { background: #EEE5DC; }
+.cl-page { background: #FAF7F2; color: #51423B; }
+.cl-page h1, .cl-page h2, .cl-page h3 { margin: 0; color: #51423B; font-weight: 400; }
+.cl-page p { margin: 0; }
+.cl-page a:focus-visible, .cl-page button:focus-visible { outline: 3px solid #7A5F6D; outline-offset: 3px; border-radius: 6px; }
+.cl-wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
-        /* 行程公告清單 */
-        .board-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
-        .board-head h2 {
-            margin: 0; font-size: 17px; font-weight: 500; color: #51423B; letter-spacing: 2px;
-            border-left: 3px solid #A58A94; padding-left: 10px;
-        }
-        .board-head span { font-size: 13px; color: #7A6A62; }
-        .ev-list { max-height: 380px; overflow-y: auto; padding: 2px 4px 4px 0; }
-        .ev {
-            display: flex; gap: 14px; align-items: flex-start; padding: 12px 16px; margin-bottom: 10px;
-            background: #fff; border: 1px solid #E6DBD0; border-radius: 14px;
-            scroll-margin: 8px; transition: box-shadow 0.3s, border-color 0.3s;
-        }
-        .ev.hl { border-color: #A58A94; box-shadow: 0 6px 18px rgba(100,90,80,0.14); }
-        .ev-date { min-width: 52px; text-align: center; border-right: 1px solid #E6DBD0; padding-right: 14px; }
-        .ev-date b { display: block; font-size: 22px; font-weight: 500; color: #51423B; line-height: 1.2; }
-        .ev-date small { font-size: 11px; color: #7A6A62; white-space: nowrap; }
-        .ev-body { min-width: 0; font-size: 13px; color: #7A6A62; line-height: 1.65; }
-        .ev-body h3 { margin: 0 0 2px; font-size: 15px; font-weight: 500; color: #51423B; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-        .ev-body p { margin: 0; }
-        .ev-link { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; margin-top: 8px; padding: 6px 20px; font-size: 13.5px; letter-spacing: 1px; color: #7A5F6D; border: 1px solid #7A5F6D; border-radius: 999px; transition: background 0.3s, color 0.3s; }
-        .ev-link:hover { background: #7A5F6D; color: #fff; }
-        .ev-empty {
-            padding: 22px 18px; text-align: center; font-size: 14px; color: #7A6A62;
-            background: #fff; border: 1px dashed #E6DBD0; border-radius: 14px;
-        }
-        .ev-empty a { border-bottom: 1px solid #A58A94; }
+/* ---------- 標題區 ---------- */
+.cl-hero { background: linear-gradient(160deg, #FAF7F2 0%, #EEE5DC 100%); padding: 44px 0 48px; }
+.cl-eyebrow { display: block; font-size: 14.5px; letter-spacing: 3px; color: #7A5F6D; }
+.cl-hero h1 { margin: 10px 0 14px; font-size: 30px; font-weight: 500; letter-spacing: 2px; line-height: 1.6; }
+.cl-hero p { font-size: 17px; line-height: 2; color: #7A6A62; max-width: 520px; }
+.cl-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.cl-btn-main, .cl-btn-sub { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 30px; border-radius: 999px; font-size: 16px; letter-spacing: 1px; transition: background .3s, color .3s; }
+.cl-btn-main { background: #51423B; color: #fff; border: 1px solid #51423B; }
+.cl-btn-main:hover { background: #7A5F6D; border-color: #7A5F6D; }
+.cl-btn-sub { color: #51423B; border: 1px solid #A58A94; }
+.cl-btn-sub:hover { background: #EEE5DC; }
 
-        /* ---------- 下半部：兩個月月曆 ---------- */
-        .cal-area { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 8px 25px 26px; }
-        .cal-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-        .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: #7A6A62; }
-        .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-        .dot-market { background: #d9a273; } .dot-study { background: #8d9bcb; }
-        .dot-teach { background: #8fb086; }  .dot-trip { background: #d796a0; }
-        .dot-book { background: transparent; border: 1.5px solid #A58A94; }
-        .cal-nav { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #51423B; letter-spacing: 1px; }
-        .cal-btn {
-            width: 34px; height: 32px; border-radius: 30px; font-size: 16px; font-family: inherit; cursor: pointer;
-            border: 1px solid #A58A94; background: rgba(255,255,255,0.55); color: #51423B; transition: 0.3s;
-        }
-        .cal-btn:hover { background: #EEE5DC; }
+/* ---------- 月曆 ---------- */
+.cl-cal { padding: 52px 0 28px; }
+.cl-cal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.cl-month { font-size: 27px; letter-spacing: 3px; }
+.cl-nav { display: flex; align-items: center; gap: 6px; }
+.cl-nav button { min-width: 40px; height: 40px; padding: 0 12px; border: 0; background: none; font-family: inherit; font-size: 17px; letter-spacing: 2px; color: #7A5F6D; cursor: pointer; border-bottom: 1px solid transparent; }
+.cl-nav button:hover { border-bottom-color: #7A5F6D; }
+.cl-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; font-size: 15px; color: #7A6A62; }
+.cl-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.t-market { --c: #B98F6A; --bg: #F3E6D8; --tx: #8A5A3A; }
+.t-course { --c: #8A6E7C; --bg: #E9DFE4; --tx: #6B4F5E; }
+.t-trip   { --c: #8FA08A; --bg: #E1E8DC; --tx: #55694F; }
+.cl-legend i { background: var(--c); }
 
-        .cal-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-        .month-title { margin: 0 0 6px; font-size: 16px; font-weight: 400; letter-spacing: 2px; color: #51423B; }
-        .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
-        .dow { text-align: center; font-size: 12px; color: #7A6A62; padding: 2px 0; }
-        .dow:first-child, .dow:last-child { color: #b08d7a; }
-        .mday {
-            min-height: 44px; padding: 3px 4px; border-radius: 9px; border: 1px solid #E6DBD0;
-            background: #fff; font-size: 12px; color: #7A6A62; display: flex; flex-direction: column; gap: 1px;
-        }
-        .mday.empty { visibility: hidden; }
-        a.mday { text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; }
-        a.mday:hover, a.mday:focus-visible { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(81,66,59,.18); outline: none; }
-        a.mday .t { text-decoration: underline; text-underline-offset: 2px; }
-        .mday.past { opacity: 0.55; }
-        .mday.today { border-color: #51423B; }
-        .mday .t { font-size: 10.5px; line-height: 1.3; border-radius: 4px; padding: 0 3px; text-align: center; white-space: nowrap; overflow: hidden; }
-        .mday.market { background: #f0dccb; border-color: #e6c9b0; color: #8a5a3a; }
-        .mday.study  { background: #dfe3f0; border-color: #c9d0e6; color: #56608a; }
-        .mday.teach  { background: #dbe6d8; border-color: #c3d4be; color: #4f6b4a; }
-        .mday.trip   { background: #f2dde0; border-color: #e6c4c9; color: #94505a; }
+.cl-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid #E6DBD0; border-left: 1px solid #E6DBD0; }
+.cl-dow { padding: 8px 0; text-align: center; font-size: 15px; letter-spacing: 2px; color: #7A5F6D; border-right: 1px solid #E6DBD0; border-bottom: 1px solid #E6DBD0; }
+.cl-day { position: relative; min-height: 116px; padding: 6px 0 8px; border-right: 1px solid #E6DBD0; border-bottom: 1px solid #E6DBD0; font-size: 14px; color: #7A6A62; }
+.cl-day.out { background: rgba(238,229,220,.35); }
+.cl-day.out .cl-num { opacity: .4; }
+.cl-day.past .cl-num { opacity: .55; }
+.cl-num { display: block; padding: 0 8px 4px; text-align: right; font-size: 14.5px; }
+.cl-day.today .cl-num b { display: inline-block; min-width: 24px; padding: 1px 4px; border-radius: 999px; background: #51423B; color: #fff; font-weight: 400; text-align: center; }
+.cl-chip { display: block; margin: 2px 0; padding: 3px 7px; background: var(--bg); color: var(--tx); font-size: 13.5px; line-height: 1.45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-left: 2px solid var(--c); text-decoration: none; }
+.cl-chip.cont { color: transparent; user-select: none; border-left-color: transparent; }
+.cl-chip.has-link { text-decoration: underline; text-underline-offset: 2px; }
+a.cl-chip:hover { filter: brightness(.96); }
+.cl-chip.ended { opacity: .55; }
+.cl-dots { display: none; }
 
-        /* ---------- 手機版 ---------- */
-        @media (max-width: 800px) {
-            .home-hero { grid-template-columns: 1fr; gap: 24px; padding: 24px 20px 6px; text-align: center; }
-            .hero-text h1 { font-size: 34px; letter-spacing: 3px; }
-            .hero-text .english { font-size: 13px; }
-            .hero-text .line { margin: 16px auto; }
-            .hero-text h2 { font-size: 19px; }
-            .hero-text p { margin-left: auto; margin-right: auto; }
-            .hero-buttons { justify-content: center; }
-            .ev-list { max-height: none; }
-            .ev { text-align: left; }
-            .cal-area { padding: 10px 20px 24px; }
-            .cal-pair { grid-template-columns: 1fr; gap: 22px; }
-            .mday { min-height: 40px; }
-        }
-    
-/* ===== 全站統一版型（與首頁、關於我、服務項目相同的配色與元件） ===== */
-.pg-page { background: #FAF7F2; color: #51423B; }
-.pg-hero { background: linear-gradient(160deg, #FAF7F2 0%, #EEE5DC 100%); }
-.pg-page h1, .pg-page h2, .pg-page h3 { color: #51423B; }
-.pg-page a:focus-visible, .pg-page button:focus-visible { outline: 3px solid #7A5F6D; outline-offset: 3px; }
-.pg-cta { background: #51423B; text-align: center; padding: 60px 20px; }
-.pg-cta h2 { margin: 0; font-size: 26px; font-weight: 500; letter-spacing: 3px; color: #FAF7F2; }
-.pg-cta p { margin: 12px auto 26px; max-width: 460px; font-size: 15px; line-height: 1.95; color: #E6DBD0; }
-.pg-cta-actions { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
-.pg-cta-btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 32px; border-radius: 999px;
-    font-size: 15px; letter-spacing: 1px; background: #FAF7F2; color: #51423B; border: 1px solid #FAF7F2;
-    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+/* ---------- 課程列表 ---------- */
+.cl-list-area { padding: 36px 0 64px; }
+.cl-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.cl-list-head h2 { font-size: 26px; letter-spacing: 3px; }
+.cl-list-head span { font-size: 15.5px; letter-spacing: 1px; color: #7A5F6D; }
+.cl-list { border-top: 1px solid #E6DBD0; }
+.cl-item { display: grid; grid-template-columns: 1fr; gap: 6px 28px; padding: 24px 4px; border-bottom: 1px solid #E6DBD0; scroll-margin-top: 90px; transition: background .4s; }
+.cl-item.hl { background: rgba(165,138,148,.12); }
+.cl-item.ended .cl-date, .cl-item.ended .cl-main { opacity: .55; }
+.cl-date b { display: block; font-size: 26px; font-weight: 500; letter-spacing: 1px; line-height: 1.3; color: #51423B; }
+.cl-date small { display: block; margin-top: 2px; font-size: 15px; letter-spacing: 1px; color: #7A6A62; }
+.cl-title { font-size: 21px; letter-spacing: 2px; line-height: 1.6; }
+.cl-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.cl-tag, .cl-status { display: inline-block; padding: 1px 11px; font-size: 14.5px; letter-spacing: 1px; line-height: 1.7; }
+.cl-tag { background: var(--bg); color: var(--tx); }
+.cl-status { border: 1px solid #A58A94; color: #7A5F6D; }
+.cl-meta { font-size: 16px; line-height: 1.9; color: #7A6A62; }
+.cl-go { align-self: center; justify-self: start; font-size: 16px; letter-spacing: 2px; color: #7A5F6D; border-bottom: 1px solid #A58A94; padding-bottom: 2px; }
+.cl-go:hover { color: #51423B; border-bottom-color: #51423B; }
+.cl-empty { padding: 32px 4px; border-bottom: 1px solid #E6DBD0; font-size: 16.5px; color: #7A6A62; text-align: center; }
+.cl-empty a { color: #7A5F6D; border-bottom: 1px solid #A58A94; }
+
+/* ---------- 預約區 ---------- */
+.cl-cta { border-top: 1px solid #E6DBD0; padding: 60px 20px; text-align: center; }
+.cl-cta h2 { font-size: 27px; letter-spacing: 3px; }
+.cl-cta p { margin: 10px auto 24px; font-size: 16.5px; line-height: 1.95; color: #7A6A62; }
+.cl-cta .cl-btns { justify-content: center; margin-top: 0; }
+
+@media (min-width: 720px) {
+    .cl-item { grid-template-columns: 190px 1fr auto; align-items: start; padding: 28px 6px; }
+    .cl-go { justify-self: end; align-self: center; }
 }
-.pg-cta-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
-.pg-cta-btn--ghost { background: transparent; color: #FAF7F2; border-color: #A58A94; }
-.pg-cta-btn--ghost:hover { background: rgba(250,247,242,0.12); box-shadow: none; }
-.pg-cta a:focus-visible { outline-color: #fff; }
-@media (min-width: 900px) { .pg-cta { padding: 76px 25px; } .pg-cta h2 { font-size: 30px; } }
-
-/* 課程訊息：標題區與預約區 */
-.pg-hero .home-hero { padding: 36px 25px 40px; }
-.hero-text h1 { font-weight: 500 !important; }
-.cal-area { padding-top: 40px; }
-.pg-cal { background: #FAF7F2; }
-.pg-cal .cal-area { padding-bottom: 56px; }
-@media (max-width: 800px) { .pg-hero .home-hero { padding: 28px 20px 32px; } .cal-area { padding-top: 28px; } .pg-cal .cal-area { padding-bottom: 40px; } }
-
-/* ===== 全站統一字級（手機 → 桌機）：頁面大標 28→40、區塊標題 26→30、內文 15.5～16、卡片文字 14.5 ===== */
-.hero-text h1 { font-size: 40px; letter-spacing: 2px; }
-.hero-text > p { font-size: 15.5px; }
-@media (max-width: 800px) { .hero-text h1 { font-size: 28px; letter-spacing: 2px; } }
-
-/* ===== 全站統一：頁面標題區（與首頁、關於我相同）=====
-   小標 13px／字距 3px／#7A5F6D　大標 手機 28px → 桌機 40px／#51423B　副標 15.5px／#7A6A62 */
-.pg-hero .hero-text .pg-eyebrow { display: block; font-size: 13px; letter-spacing: 3px; color: #7A5F6D; }
-.pg-hero .hero-text h1 { margin: 10px 0 14px; font-size: 28px; font-weight: 500; letter-spacing: 0; line-height: 1.6; color: #51423B; }
-.pg-hero .hero-text p { margin: 0; text-wrap: pretty; font-size: 15.5px; line-height: 2; color: #7A6A62; max-width: 520px; }
-.pg-hero .hero-text .hero-buttons { margin-top: 26px; }
-.pg-hero .hero-text { text-align: left; }
-.pg-hero .hero-text .hero-buttons { justify-content: flex-start; }
-.pg-hero .home-hero { padding: 44px 20px 52px; gap: 34px; }
 @media (min-width: 900px) {
-    .pg-hero .hero-text h1 { font-size: 40px; letter-spacing: 2px; }
-    .pg-hero .home-hero { padding: 64px 25px 72px; gap: 56px; grid-template-columns: 1.15fr 0.85fr; }
+    .cl-wrap { padding: 0 25px; }
+    .cl-hero { padding: 64px 0 68px; }
+    .cl-hero h1 { font-size: 42px; }
+    .cl-cal { padding: 72px 0 36px; }
+    .cl-list-area { padding: 48px 0 84px; }
+    .cl-cta { padding: 76px 25px; }
 }
-
-
-/* ===== 全站統一：頁面標題區（高度、位置、字級一致，以服務項目為基準）===== */
-@media (min-width: 900px) {
-    .pg-hero { box-sizing: border-box; min-height: 450px; padding: 56px 0 64px; display: flex; align-items: stretch; }
-    .pg-hero .home-hero { box-sizing: border-box; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 25px; min-height: 330px;
-        display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: start; }
-    .pg-hero .board { align-self: center; }
+/* 手機版：月曆格子只顯示彩色小點，點下去跳到下方列表 */
+@media (max-width: 719px) {
+    .cl-month { font-size: 22px; letter-spacing: 2px; }
+    .cl-day { min-height: 54px; padding: 4px 0; cursor: default; }
+    .cl-day.has-ev { cursor: pointer; }
+    .cl-num { padding: 0 4px 2px; text-align: center; font-size: 14px; }
+    .cl-chip { display: none; }
+    .cl-dots { display: flex; justify-content: center; gap: 3px; flex-wrap: wrap; padding: 0 2px; }
+    .cl-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+    .cl-dow { font-size: 13.5px; letter-spacing: 0; }
 }
-
-@media (min-width: 900px) { .pg-hero .ev-list { max-height: 270px; } }
-.pg-hero .hero-text .pg-eyebrow { display: block; margin: 0; font-size: 13px; line-height: 1.8; letter-spacing: 3px; }
 </style>
 </head>
 
@@ -426,56 +363,57 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
     </div>
 </header>
 
-<main id="main" class="pg-page">
+<main id="main" class="cl-page">
 
-    <section class="pg-hero">
-    <div class="home-hero">
-        <div class="hero-text">
-            <span class="pg-eyebrow">課程訊息 Schedule</span>
-            <h1>近期行程公告</h1>
-            <p>擺攤、進修、教學、員工旅遊的日期都在這裡。沒有安排的日子，歡迎線上預約。</p>
-            <div class="hero-buttons">
-                <a href="https://cal.com/jing9562939/15min?user=jing9562939" class="btn-main" target="_blank" rel="noopener noreferrer">線上預約</a>
-                <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" class="btn-sub" target="_blank" rel="noopener noreferrer">LINE 詢問</a>
+    <section class="cl-hero">
+        <div class="cl-wrap">
+            <span class="cl-eyebrow">課程訊息</span>
+            <h1>近期行程</h1>
+            <p>擺攤、課程與員工旅遊的日期都在這裡。其他時間，歡迎線上預約。</p>
+            <div class="cl-btns">
+                <a class="cl-btn-main" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">線上預約</a>
+                <a class="cl-btn-sub" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer">LINE 詢問</a>
             </div>
         </div>
-
-        <div class="board">
-            <div class="board-head">
-                <h2>行程公告</h2>
-                <span id="rangeText"></span>
-            </div>
-            <div class="ev-list" id="evList" aria-live="polite"></div>
-        </div>
-    </div>
     </section>
 
-    <div class="pg-cal">
-    <section class="cal-area" aria-label="月曆總覽">
-        <div class="cal-top">
-            <div class="legend">
-                <span><i class="dot-market"></i>擺攤</span>
-                <span><i class="dot-study"></i>進修</span>
-                <span><i class="dot-teach"></i>教學</span>
-                <span><i class="dot-trip"></i>員工旅遊</span>
-                <span><i class="dot-book"></i>其他日期：可線上預約</span>
+    <section class="cl-cal" aria-label="月曆">
+        <div class="cl-wrap">
+            <div class="cl-cal-top">
+                <h2 class="cl-month" id="clMonth" aria-live="polite"></h2>
+                <div class="cl-nav">
+                    <button type="button" id="clPrev" aria-label="上個月">‹</button>
+                    <button type="button" id="clToday">本月</button>
+                    <button type="button" id="clNext" aria-label="下個月">›</button>
+                </div>
             </div>
-            <div class="cal-nav">
-                <button class="cal-btn" id="prevBtn" aria-label="上個月">‹</button>
-                <button class="cal-btn" id="nextBtn" aria-label="下個月">›</button>
+            <div class="cl-legend" aria-hidden="true">
+                <span class="t-market"><i></i>擺攤</span>
+                <span class="t-course"><i></i>課程</span>
+                <span class="t-trip"><i></i>員工旅遊</span>
+                <span>其他日期可線上預約</span>
             </div>
+            <div class="cl-grid" id="clGrid" role="grid"></div>
         </div>
-        <div class="cal-pair" id="calPair"></div>
     </section>
-    </div>
 
-    <section class="pg-cta" aria-labelledby="cls-cta-title">
-        <h2 id="cls-cta-title">其他時間，歡迎線上預約</h2>
+    <section class="cl-list-area" aria-labelledby="clListTitle">
+        <div class="cl-wrap">
+            <div class="cl-list-head">
+                <h2 id="clListTitle">課程列表</h2>
+                <span id="clCount"></span>
+            </div>
+            <div class="cl-list" id="clList" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <section class="cl-cta" aria-labelledby="clCtaTitle">
+        <h2 id="clCtaTitle">其他時間，歡迎線上預約</h2>
         <p>沒有排行程的日子都可以預約，一起聊聊吧。</p>
-        <div class="pg-cta-actions">
-            <a class="pg-cta-btn" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">立即線上預約</a>
-            <a class="pg-cta-btn pg-cta-btn--ghost" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer">LINE 詢問</a>
-            <a class="pg-cta-btn pg-cta-btn--ghost" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer">IG 私訊</a>
+        <div class="cl-btns">
+            <a class="cl-btn-main" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">立即線上預約</a>
+            <a class="cl-btn-sub" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer">LINE 詢問</a>
+            <a class="cl-btn-sub" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer">IG 私訊</a>
         </div>
     </section>
 
@@ -503,103 +441,110 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 <!-- 行程資料在 events.js（首頁「最新公告」也使用同一份） -->
 <script src="events.js"></script>
 <script>
-/* 若 events.js 沒有上傳，在頁面上提示 */
-window.addEventListener("DOMContentLoaded", function () {
-    if (typeof EVENTS === "undefined") {
-        document.getElementById("evList").innerHTML = '<div style="padding:16px;text-align:center;font-size:14px;color:#938a81;border:1px dashed #d9cfc3;border-radius:14px">找不到 events.js，請確認它已和網頁放在同一個資料夾並上傳。</div>';
-    }
-});
-</script>
-
-<script>
 const $ = id => document.getElementById(id);
 const BOOK_URL = "https://cal.com/jing9562939/15min?user=jing9562939";
+const DOW = ["一", "二", "三", "四", "五", "六", "日"];   // 週一開頭
 
-let viewY, viewM, hashKey = null;
-(function init() {
-    const now = new Date();
-    viewY = now.getFullYear(); viewM = now.getMonth();
-    if (START_MONTH) { const [y, m] = START_MONTH.split("-").map(Number); viewY = y; viewM = m - 1; }
+if (typeof EVENTS === "undefined") {
+    $("clList").innerHTML = '<div class="cl-empty">找不到 events.js，請確認它已和網頁放在同一個資料夾並上傳。</div>';
+} else {
+    let viewY, viewM, hashKey = null;
+    (function init() {
+        const now = new Date();
+        viewY = now.getFullYear(); viewM = now.getMonth();
+        if (typeof START_MONTH === "string" && START_MONTH) { const p = START_MONTH.split("-").map(Number); viewY = p[0]; viewM = p[1] - 1; }
+        // 從首頁點進來時，網址會帶日期，例如 class.html#2026-12-19
+        const h = location.hash.slice(1);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(h)) { hashKey = h; const d = parseDate(h); viewY = d.getFullYear(); viewM = d.getMonth(); }
+    })();
 
-    // 從首頁「最新公告」點進來時，網址會帶日期，例如 class.html#2026-11-21
-    const h = location.hash.slice(1);
-    if (/^\d{4}-\d{2}-\d{2}$/.test(h)) {
-        hashKey = h;
-        const d = parseDate(h);
-        const diff = (d.getFullYear() - viewY) * 12 + d.getMonth() - viewM;
-        if (diff < 0 || diff > 1) { viewY = d.getFullYear(); viewM = d.getMonth(); }
+    const sorted = EVENTS.slice().sort((a, b) => a.start.localeCompare(b.start));
+    const endOf = ev => ev.end || ev.start;
+    const isEnded = ev => endOf(ev) < todayKey;
+    const hasLink = ev => !!ev.link;
+
+    function goTo(ev) {
+        const el = document.getElementById("ev-" + ev.start);
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("hl"); setTimeout(() => el.classList.remove("hl"), 1800);
     }
-})();
 
-function buildMap() {
-    const map = {};
-    EVENTS.forEach(ev => {
-        const s = parseDate(ev.start), e = parseDate(ev.end || ev.start);
-        for (let d = new Date(s); d <= e; d.setDate(d.getDate() + 1)) {
-            const k = keyOf(d.getFullYear(), d.getMonth(), d.getDate());
-            (map[k] = map[k] || []).push(ev);
+    function dayHtml(y, m, d, outMonth, mondayFirst) {
+        const k = keyOf(y, m, d);
+        const list = sorted.filter(ev => ev.start <= k && endOf(ev) >= k);
+        const dow = (new Date(y, m, d).getDay() + 6) % 7;     // 0 = 週一
+        let cls = "cl-day" + (outMonth ? " out" : "") + (k === todayKey ? " today" : "") + (k < todayKey ? " past" : "") + (list.length ? " has-ev" : "");
+        let chips = "", dots = "";
+        list.forEach(ev => {
+            const first = k === ev.start || dow === 0;          // 起始日或每週一才顯示文字
+            const label = first ? esc(headline(ev)) : "&nbsp;";
+            const c = "cl-chip t-" + ev.type + (first ? "" : " cont") + (isEnded(ev) ? " ended" : "") + (hasLink(ev) && first ? " has-link" : "");
+            const tip = esc(headline(ev) + (ev.time ? "　" + ev.time : "") + (ev.place ? "　" + ev.place : ""));
+            if (hasLink(ev)) chips += '<a class="' + c + '" href="' + esc(ev.link) + '" target="_blank" rel="noopener noreferrer" title="' + tip + '" aria-label="' + tip + '（開啟連結）">' + label + "</a>";
+            else chips += '<a class="' + c + '" href="#ev-' + ev.start + '" data-ev="' + ev.start + '" title="' + tip + '">' + label + "</a>";
+            dots += '<i class="t-' + ev.type + '"></i>';
+        });
+        return '<div class="' + cls + '" role="gridcell" data-k="' + k + '"><span class="cl-num"><b>' + d + "</b></span>" + chips + '<div class="cl-dots">' + dots + "</div></div>";
+    }
+
+    function itemHtml(ev) {
+        const s = parseDate(ev.start), e = parseDate(endOf(ev)), range = ev.start !== endOf(ev);
+        const big = (s.getMonth() + 1) + "/" + s.getDate() + (range ? "–" + (e.getMonth() === s.getMonth() ? "" : (e.getMonth() + 1) + "/") + e.getDate() : "");
+        const wd = "週" + WEEK[s.getDay()] + (range ? "–週" + WEEK[e.getDay()] : "");
+        const head = headline(ev);
+        const status = ev.status || (isEnded(ev) ? "已結束" : "");
+        const meta = [ev.time, ev.place && ev.place !== head ? ev.place : ""].filter(Boolean).map(esc).join("・");
+        return '<article class="cl-item t-' + ev.type + (isEnded(ev) ? " ended" : "") + '" id="ev-' + ev.start + '">' +
+            '<div class="cl-date"><b>' + big + "</b><small>" + wd + "</small></div>" +
+            '<div class="cl-main"><h3 class="cl-title">' + esc(head) + "</h3>" +
+            '<div class="cl-badges"><span class="cl-tag">' + TYPE_NAME[ev.type] + "</span>" + (status ? '<span class="cl-status">' + esc(status) + "</span>" : "") + "</div>" +
+            (meta ? '<p class="cl-meta">' + meta + "</p>" : "") +
+            (ev.note ? '<p class="cl-meta">' + esc(ev.note) + "</p>" : "") + "</div>" +
+            (ev.link && !isEnded(ev) ? '<a class="cl-go" href="' + esc(ev.link) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.linkText || "了解詳情") + "</a>" : "") +
+            "</article>";
+    }
+
+    function render() {
+        $("clMonth").textContent = viewY + " 年 " + (viewM + 1) + " 月";
+        const first = new Date(viewY, viewM, 1), lead = (first.getDay() + 6) % 7, days = new Date(viewY, viewM + 1, 0).getDate();
+        const total = Math.ceil((lead + days) / 7) * 7;
+        let html = DOW.map(w => '<div class="cl-dow" role="columnheader">' + w + "</div>").join("");
+        for (let i = 0; i < total; i++) {
+            const dt = new Date(viewY, viewM, 1 - lead + i);
+            html += dayHtml(dt.getFullYear(), dt.getMonth(), dt.getDate(), dt.getMonth() !== viewM);
+        }
+        $("clGrid").innerHTML = html;
+
+        const ms = keyOf(viewY, viewM, 1), me = keyOf(viewY, viewM, days);
+        const list = sorted.filter(ev => ev.start <= me && endOf(ev) >= ms);
+                $("clCount").textContent = (viewM + 1) + " 月" + (list.length ? "・共 " + list.length + " 筆" : "");
+        $("clList").innerHTML = list.length ? list.map(itemHtml).join("")
+            : '<div class="cl-empty">這個月沒有排行程，歡迎<a href="' + BOOK_URL + '" target="_blank" rel="noopener noreferrer">線上預約</a>。</div>';
+
+        if (hashKey) {
+            const ev = list.find(e => e.start <= hashKey && endOf(e) >= hashKey);
+            if (ev) goTo(ev);
+            hashKey = null;
+        }
+    }
+
+    const step = n => { viewM += n; if (viewM < 0) { viewM = 11; viewY--; } if (viewM > 11) { viewM = 0; viewY++; } render(); };
+    $("clPrev").onclick = () => step(-1);
+    $("clNext").onclick = () => step(1);
+    $("clToday").onclick = () => { const n = new Date(); viewY = n.getFullYear(); viewM = n.getMonth(); render(); };
+
+    // 沒有連結的行程：點月曆上的標題，跳到下方對應列表；手機版點日期格子也一樣
+    $("clGrid").addEventListener("click", function (e) {
+        const a = e.target.closest("a[data-ev]");
+        if (a) { e.preventDefault(); const ev = sorted.find(x => x.start === a.dataset.ev); if (ev) goTo(ev); return; }
+        if (window.matchMedia("(max-width: 719px)").matches) {
+            const cell = e.target.closest(".cl-day.has-ev");
+            if (cell) { const k = cell.dataset.k, ev = sorted.find(x => x.start <= k && endOf(x) >= k); if (ev) goTo(ev); }
         }
     });
-    return map;
+    render();
 }
-
-function monthHtml(y, m, map) {
-    let html = '<div><h3 class="month-title">' + y + " 年 " + (m + 1) + " 月</h3>" +
-               '<div class="cal-grid">' + WEEK.map(w => '<div class="dow">' + w + "</div>").join("");
-    const first = new Date(y, m, 1).getDay();
-    const days = new Date(y, m + 1, 0).getDate();
-    for (let i = 0; i < first; i++) html += '<div class="mday empty"></div>';
-    for (let d = 1; d <= days; d++) {
-        const k = keyOf(y, m, d), list = map[k] || [];
-        const cls = "mday" + (list.length ? " " + list[0].type : "") + (k === todayKey ? " today" : "") + (k < todayKey ? " past" : "");
-        const names = list.map(e => TYPE_NAME[e.type]).join("、");
-        const sign = list.find(e => e.link && e.linkText);   // 有填 linkText 的行程：日曆格子也可以直接點選報名
-        const inner = "<span>" + d + "</span>" +
-                (list.length ? '<span class="t">' + esc(TYPE_NAME[list[0].type]) + (list.length > 1 ? " +" + (list.length - 1) : "") + "</span>" : "");
-        html += sign
-            ? '<a class="' + cls + '" href="' + esc(sign.link) + '" target="_blank" rel="noopener noreferrer" title="' + esc(sign.linkText) + '" aria-label="' + (m + 1) + "/" + d + " " + esc(sign.linkText) + '">' + inner + "</a>"
-            : '<div class="' + cls + '" title="' + (names || "可線上預約") + '">' + inner + "</div>";
-    }
-    return html + "</div></div>";
-}
-
-function eventHtml(ev) {
-    const s = parseDate(ev.start), head = headline(ev);
-    const when = [ev.time, ev.place && ev.place !== head ? ev.place : ""].filter(Boolean).map(esc).join("・");
-    return '<div class="ev" id="ev-' + ev.start + '">' +
-        '<div class="ev-date"><b>' + s.getDate() + "</b><small>" + (s.getMonth() + 1) + " 月・" + WEEK[s.getDay()] + "</small></div>" +
-        '<div class="ev-body"><h3><span class="tag ' + ev.type + '">' + TYPE_NAME[ev.type] + "</span><span>" + esc(head) + "</span></h3>" +
-        "<p>" + fmtRange(ev) + (when ? "・" + when : "") + "</p>" +
-        (ev.note ? "<p>" + esc(ev.note) + "</p>" : "") +
-        (ev.link ? '<a class="ev-link" href="' + esc(ev.link) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.linkText || "了解詳情／預約") + '</a>' : "") +
-        "</div></div>";
-}
-
-function render() {
-    const map = buildMap();
-    const next = new Date(viewY, viewM + 1, 1);
-    $("calPair").innerHTML = monthHtml(viewY, viewM, map) + monthHtml(next.getFullYear(), next.getMonth(), map);
-
-    // 公告清單：顯示目前這兩個月內的行程
-    const winStart = keyOf(viewY, viewM, 1);
-    const winEnd = keyOf(next.getFullYear(), next.getMonth(), new Date(next.getFullYear(), next.getMonth() + 1, 0).getDate());
-    $("rangeText").textContent = (viewM + 1) + " 月 – " + (next.getMonth() + 1) + " 月";
-    const list = EVENTS.filter(ev => ev.start <= winEnd && (ev.end || ev.start) >= winStart)
-                       .sort((a, b) => a.start.localeCompare(b.start));
-    $("evList").innerHTML = list.length ? list.map(eventHtml).join("")
-        : '<div class="ev-empty">這兩個月沒有公告行程，歡迎<a href="' + BOOK_URL + '" target="_blank" rel="noopener noreferrer">線上預約</a>。</div>';
-
-    // 從首頁點進來：標示對應的行程
-    if (hashKey) {
-        const ev = list.find(e => e.start <= hashKey && (e.end || e.start) >= hashKey);
-        const el = ev && document.getElementById("ev-" + ev.start);
-        if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "nearest" }); }
-    }
-}
-
-$("prevBtn").onclick = () => { viewM--; if (viewM < 0) { viewM = 11; viewY--; } hashKey = null; render(); };
-$("nextBtn").onclick = () => { viewM++; if (viewM > 11) { viewM = 0; viewY++; } hashKey = null; render(); };
-render();
 </script>
 
 </body>
