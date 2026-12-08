@@ -427,6 +427,31 @@ a.about-row:hover .about-row-go { border-bottom-color: var(--a-mauve-dark); }
 .about-cta .about-btn:hover { background: var(--a-mauve-dark); box-shadow: none; transform: none; }
 .about-cta .about-btn:focus-visible { outline-color: var(--a-mauve-dark); }
 .about-exp li { text-indent: 0; padding-left: 0; }
+
+/* ===== 標題區只留標題；新增「經歷」區塊（照片＋列表）===== */
+.about-hero { min-height: 0 !important; padding: 56px 0 60px !important; display: block !important; }
+.about-hero .about-wrap { display: block !important; min-height: 0 !important; max-width: 1100px; }
+@media (min-width: 900px) { .about-hero { padding: 84px 0 88px !important; } }
+.about-expsec { background: var(--a-cream); border-top: 1px solid var(--a-line); padding: 56px 0 60px; }
+@media (min-width: 900px) { .about-expsec { padding: 84px 0; } }
+.about-exp-grid { display: grid; gap: 28px; justify-items: center; max-width: 880px; margin: 0 auto; }
+.about-exp-grid .about-photo { width: 180px; height: 180px; aspect-ratio: 1 / 1; flex: none; }
+.about-explist { list-style: none; margin: 0; padding: 0; width: 100%; border-top: 1px solid var(--a-line); text-align: left; }
+.about-explist li { display: grid; gap: 2px 20px; padding: 20px 4px; border-bottom: 1px solid var(--a-line); }
+.about-explist .xw { font-size: 14px; letter-spacing: 2px; color: var(--a-mauve-dark); }
+.about-explist .xt { font-size: 17px; letter-spacing: 2px; color: var(--a-brown); }
+.about-explist .xn { font-size: 15px; line-height: 1.9; color: var(--a-soft); }
+@media (min-width: 900px) {
+    .about-exp-grid { grid-template-columns: 200px 1fr; gap: 56px; align-items: start; justify-items: start; }
+    .about-exp-grid .about-photo { width: 200px; height: 200px; }
+    .about-explist li { grid-template-columns: 170px 1fr; align-items: baseline; padding: 24px 6px; }
+    .about-explist li .xt { grid-column: 1; }
+    .about-explist li .xn { grid-column: 2; }
+    .about-explist.has-when li { grid-template-columns: 130px 170px 1fr; }
+    .about-explist.has-when li .xw { grid-column: 1; } .about-explist.has-when li .xt { grid-column: 2; } .about-explist.has-when li .xn { grid-column: 3; }
+}
+.about-story { border-top: 1px solid var(--a-line); }
+.about-quote { padding-top: 22px; }
 </style>
 </head>
 
@@ -457,23 +482,29 @@ a.about-row:hover .about-row-go { border-bottom-color: var(--a-mauve-dark); }
                 <span class="about-eyebrow">關於我</span>
                 <h1 id="about-hero-title"><span class="about-nb">每一段迷惘，</span><span class="about-nb">都是重新認識自己的開始。</span></h1>
             </div>
-            <div class="about-profile">
-                <!-- 形象照：images/jingjing.jpg（圓形裁切，臉置於上方；沒有照片時顯示剪影，不會破圖） -->
+        </div>
+    </section>
+
+    <!-- B. 經歷（內容在 about-data.js） -->
+    <section class="about-expsec" aria-labelledby="about-exp-title">
+        <div class="about-wrap">
+            <div class="about-head">
+                <h2 id="about-exp-title">經歷</h2>
+                <p>Experience</p>
+            </div>
+            <div class="about-exp-grid">
+                <!-- 形象照：images/jingjing.jpg（圓形裁切；沒有照片時顯示剪影，不會破圖） -->
                 <div class="about-photo">
-                    <img src="images/jingjing.jpg" alt="靖靖塔羅 靖靖的形象照" width="600" height="600" fetchpriority="high" decoding="async"
+                    <img src="images/jingjing.jpg" alt="靖靖塔羅 靖靖的形象照" width="600" height="600" loading="lazy" decoding="async"
                          onerror="this.closest('.about-photo').classList.add('no-photo')">
                     <div class="about-ph"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="38" r="17" fill="#d6c6b9"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z" fill="#d6c6b9"/></svg></div>
                 </div>
-                <!-- 三行經歷：直接把下面三行文字換成你的經歷即可（要增減行數，複製或刪除一個 <li>） -->
-                <ul class="about-exp">
-                    <li>樂居市集：塔羅占卜、水晶教學講師</li>
-                    <li>專長：萊德偉特塔羅、大天使神諭卡、希臘生命靈數、解夢、開悟卡、靈氣、元辰宮</li>
-                </ul>
+                <ul class="about-explist" id="aboutExp"></ul>
             </div>
         </div>
     </section>
 
-    <!-- B. 我的故事＋我的理念 -->
+    <!-- C. 我的故事（含原「我與塔羅」） -->
     <section class="about-story" aria-labelledby="about-story-title">
         <div class="about-wrap">
             <div class="about-story-text">
@@ -484,27 +515,7 @@ a.about-row:hover .about-row-go { border-bottom-color: var(--a-mauve-dark); }
                 <h3>嗨，我是靖靖</h3>
                 <p>曾經的我，忙著完成每一件該做的事，卻漸漸忘了聽見自己的聲音。</p>
                 <p>一次人生的轉折，讓我遇見塔羅、生命靈數與身心靈療癒。我發現，占卜不是替我們決定答案，而是一面鏡子，陪我們看見內心真正的想法。</p>
-            </div>
-            <hr class="about-rule" style="margin:34px 0 0">
-            <h3 class="about-belief-title">我的理念<small>What I Believe</small></h3>
-            <ul class="about-belief-list">
-                <li><div><b>陪伴</b><span class="t">陪你慢慢整理，聽見自己的聲音。</span></div></li>
-                <li><div><b>覺察</b><span class="t">看見當下的自己，找到新的角度。</span></div></li>
-                <li><div><b>尊重</b><span class="t">每個人都有自己的步調，也有自己的答案。</span></div></li>
-            </ul>
-        </div>
-    </section>
-
-    <!-- C. 我與塔羅 -->
-    <section class="about-tarot" aria-labelledby="about-tarot-title">
-        <div class="about-wrap">
-            <div class="about-head">
-                <h2 id="about-tarot-title">我與塔羅</h2>
-                <p>My Journey with Tarot</p>
-            </div>
-            <div class="about-tarot-body">
                 <p>塔羅不是預言未來，而是讓我們停下來，好好看看自己。</p>
-                <p>透過牌卡與對話，陪你整理心情，找回屬於自己的方向。</p>
                 <blockquote class="about-quote">「牌卡不是替你決定，而是陪你看見。」</blockquote>
             </div>
         </div>
@@ -554,5 +565,20 @@ a.about-row:hover .about-row-go { border-bottom-color: var(--a-mauve-dark); }
     <div class="copyright">© 2026 JingJing Tarot. All Rights Reserved.</div>
 </footer>
 
+<script src="about-data.js"></script>
+<script>
+(function () {
+    var ul = document.getElementById("aboutExp");
+    var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+    var list = (typeof ABOUT_EXP !== "undefined" && ABOUT_EXP.length) ? ABOUT_EXP : [];
+    var hasWhen = list.some(function (x) { return x.when; });
+    if (hasWhen) ul.classList.add("has-when");
+    ul.innerHTML = list.map(function (x) {
+        return "<li>" + (hasWhen ? '<span class="xw">' + esc(x.when) + "</span>" : "") +
+            '<span class="xt">' + esc(x.title) + "</span>" + (x.note ? '<span class="xn">' + esc(x.note) + "</span>" : "") + "</li>";
+    }).join("");
+    if (!list.length) ul.parentNode.parentNode.parentNode.hidden = true;
+})();
+</script>
 </body>
 </html>
