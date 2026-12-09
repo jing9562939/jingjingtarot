@@ -470,8 +470,8 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 @media (max-width: 719px) { .svc-foot { justify-content: flex-start; } }
 
 /* ===== 頁尾：三欄均分極簡版（class 前綴 ft-，不沿用舊的 .brand/.social/.copyright）===== */
-footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: #5A5047; padding: 56px 20px 28px; text-align: left; font-size: 14px; }
-.site-footer .ft-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: #5A5047; padding: 56px 0 28px; text-align: left; font-size: 14px; }
+.site-footer .ft-wrap { width: calc(100% - 50px); max-width: 1050px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
 .site-footer .ft-col { min-width: 0; }
 .site-footer .ft-brand img { display: block; height: 49px; width: auto; }
 .site-footer .ft-slogan { margin: 16px 0 6px; font-size: 14.5px; line-height: 1.8; color: #5A5047; }
@@ -483,9 +483,10 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 .site-footer .ft-list a:hover { color: #4A4139; text-decoration: underline; text-underline-offset: 4px; }
 .site-footer .ft-list a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px; border-radius: 6px; }
 .site-footer .ft-social svg { width: 22px; height: 22px; flex: none; display: block; border-radius: 6px; }
-.site-footer .ft-bottom { max-width: 1100px; margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(90, 80, 71, 0.15); text-align: center; font-size: 12px; line-height: 1.8; color: #7D7267; }
+.site-footer .ft-bottom { width: calc(100% - 50px); max-width: 1050px; margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(90, 80, 71, 0.15); text-align: center; font-size: 12px; line-height: 1.8; color: #7D7267; }
 @media (max-width: 768px) {
-    footer.site-footer { padding: 44px 20px 24px; }
+    footer.site-footer { padding: 44px 0 24px; }
+    .site-footer .ft-wrap, .site-footer .ft-bottom { width: calc(100% - 40px); }
     .site-footer .ft-wrap { grid-template-columns: 1fr; gap: 36px; }
     .site-footer .ft-bottom { margin-top: 36px; }
 }
