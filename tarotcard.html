@@ -272,7 +272,7 @@ footer .social { margin: 4px 0; }
 
 /* 牌種與牌陣選擇 */
 .select-area { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 14px 25px 30px; }
-.deck-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid #E6DBD0; }
+.deck-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding: 30px 0; border-top: 1px solid #E6DBD0; }
 .deck-name {
     width: 200px; flex: none; font-size: 17px; font-weight: 500; color: #51423B; letter-spacing: 2px;
     border-left: 3px solid #A58A94; padding-left: 10px; line-height: 1.5;
@@ -441,7 +441,7 @@ button.card-wrap.empty.next { border-color: #A58A94; background: rgba(196,168,10
     .hero-text p { margin-left: auto; margin-right: auto; }
     .notice-card { text-align: left; }
     .select-area { padding: 10px 20px 26px; }
-    .deck-row { gap: 12px; padding: 14px 0; }
+    .deck-row { gap: 12px; padding: 22px 0; }
     .deck-name { min-width: 100%; }
     .draw-wrap { padding: 20px 14px 40px; }
     .spread-row { gap: 6px; }
@@ -550,8 +550,8 @@ button.card-wrap.empty.next { border-color: #A58A94; background: rgba(196,168,10
 .pg-hero .hero-text .pg-eyebrow { display: block; margin: 0; font-size: 13px; line-height: 1.8; letter-spacing: 3px; }
 
 /* ===== 頁尾：三欄均分極簡版（class 前綴 ft-，不沿用舊的 .brand/.social/.copyright）===== */
-footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: #5A5047; padding: 56px 20px 28px; text-align: left; font-size: 14px; }
-.site-footer .ft-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: #5A5047; padding: 56px 0 28px; text-align: left; font-size: 14px; }
+.site-footer .ft-wrap { width: calc(100% - 50px); max-width: 1050px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
 .site-footer .ft-col { min-width: 0; }
 .site-footer .ft-brand img { display: block; height: 49px; width: auto; }
 .site-footer .ft-slogan { margin: 16px 0 6px; font-size: 14.5px; line-height: 1.8; color: #5A5047; }
@@ -563,11 +563,27 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 .site-footer .ft-list a:hover { color: #4A4139; text-decoration: underline; text-underline-offset: 4px; }
 .site-footer .ft-list a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px; border-radius: 6px; }
 .site-footer .ft-social svg { width: 22px; height: 22px; flex: none; display: block; border-radius: 6px; }
-.site-footer .ft-bottom { max-width: 1100px; margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(90, 80, 71, 0.15); text-align: center; font-size: 12px; line-height: 1.8; color: #7D7267; }
+.site-footer .ft-bottom { width: calc(100% - 50px); max-width: 1050px; margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(90, 80, 71, 0.15); text-align: center; font-size: 12px; line-height: 1.8; color: #7D7267; }
 @media (max-width: 768px) {
-    footer.site-footer { padding: 44px 20px 24px; }
+    footer.site-footer { padding: 44px 0 24px; }
+    .site-footer .ft-wrap, .site-footer .ft-bottom { width: calc(100% - 40px); }
     .site-footer .ft-wrap { grid-template-columns: 1fr; gap: 36px; }
     .site-footer .ft-bottom { margin-top: 36px; }
+}
+
+/* ===== 精簡版：沒有標題區，直接從「抽牌小提醒」開始（樣式比照水晶與購買須知）===== */
+.tc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tc-notice { padding: 44px 0 8px; }
+.tc-wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+@media (min-width: 801px) { .tc-wrap { padding: 0 25px; } }
+.pg-page .tc-notice h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: 2px; line-height: 1.5; color: #51423B; }
+.tc-notice h2 span { font-size: 13px; letter-spacing: 3px; color: #7A5F6D; }
+.tc-notice-list { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid #E6DBD0; }
+.tc-notice-list li { padding: 14px 0; border-bottom: 1px solid #E6DBD0; font-size: 14.5px; line-height: 1.9; color: #7A6A62; }
+@media (min-width: 900px) {
+    .tc-notice { padding: 56px 0 16px; }
+    .pg-page .tc-notice h2 { font-size: 26px; }
+    .tc-notice-list li { padding: 16px 0; }
 }
 </style>
 </head>
@@ -594,17 +610,18 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 
     <!-- ① 選擇牌種與牌陣：左（線上抽牌）右（抽牌小提醒） -->
     <div id="viewSelect">
-        <div class="pg-hero"><section class="home-hero">
-            <div class="hero-text">
-                <span class="pg-eyebrow">線上抽牌 Online Card Reading</span>
-                <h1>靜下心，抽一張屬於你的牌</h1>
-                <p>選擇牌卡或生命靈數，點選就能開始。</p>
+        <h1 class="tc-sr">線上抽牌</h1>
+        <section class="tc-notice" aria-labelledby="tc-notice-title">
+            <div class="tc-wrap">
+                <h2 id="tc-notice-title">抽牌小提醒<span>｜NOTICE</span></h2>
+                <ul class="tc-notice-list">
+                    <li>占卜三不占原則：不占生死健康、不占具體機率、不短時間重複占問同一件事（一事不二占）。</li>
+                    <li>請閉上雙眼、調整呼吸。在心中想好問題後，點擊下方開始抽牌。</li>
+                    <li>提問小技巧：請包含對象（人）、時間範圍與具體事件（狀況）。例如：「我在未來三個月內，轉職的發展如何？」</li>
+                    <li>占卜結果僅供指引與參考，無法取代醫療、法律或財務投資等專業領域之諮詢。</li>
+                </ul>
             </div>
-            <div class="board">
-                <div class="board-head"><h2>抽牌小提醒</h2></div>
-                <ul class="notice-card" id="noticeList"></ul>
-            </div>
-        </section></div>
+        </section>
 
         <section class="select-area" id="selectArea" aria-label="選擇牌種與牌陣"></section>
     </div>
@@ -899,7 +916,6 @@ const isMain = (sp, i) => !!(sp.main && sp.main.includes(i));
    三、第一頁：提醒＋選擇牌種與牌陣
 ===================================================== */
 function buildSelect() {
-    $("noticeList").innerHTML = NOTICES.map(t => "<li>" + t + "</li>").join("");
     const box = $("selectArea");
     box.innerHTML = "";
 
