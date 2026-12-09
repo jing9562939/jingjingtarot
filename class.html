@@ -251,7 +251,7 @@ footer .social { margin: 4px 0; }
 .cl-wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
 /* ---------- 標題區 ---------- */
-.cl-hero { background: linear-gradient(160deg, #FAF7F2 0%, #EEE5DC 100%); padding: 44px 0 48px; }
+.cl-hero { background: linear-gradient(160deg, #FAF7F2 0%, #EEE5DC 100%); padding: 44px 0 52px; }
 .cl-eyebrow { display: block; font-size: 13px; letter-spacing: 3px; color: #7A5F6D; }
 .cl-hero h1 { margin: 10px 0 14px; font-size: 28px; font-weight: 500; letter-spacing: 0; line-height: 1.6; }
 .cl-hero p { font-size: 15.5px; line-height: 2; color: #7A6A62; max-width: 520px; }
@@ -284,7 +284,7 @@ footer .social { margin: 4px 0; }
 .cl-day.past .cl-num { opacity: .55; }
 .cl-num { display: block; padding: 0 8px 4px; text-align: right; font-size: 14.5px; }
 .cl-day.today .cl-num b { display: inline-block; min-width: 24px; padding: 1px 4px; border-radius: 999px; background: #51423B; color: #fff; font-weight: 400; text-align: center; }
-.cl-chip { display: block; margin: 2px 0; padding: 3px 7px; background: var(--bg); color: var(--tx); font-size: 13.5px; line-height: 1.45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-left: 2px solid var(--c); text-decoration: none; }
+.cl-chip { display: block; margin: 2px 0; padding: 3px 8px; text-align: right; background: var(--bg); color: var(--tx); font-size: 13.5px; line-height: 1.45; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-left: 2px solid var(--c); text-decoration: none; }
 .cl-chip.cont { color: transparent; user-select: none; border-left-color: transparent; }
 .cl-chip.has-link { text-decoration: underline; text-underline-offset: 2px; }
 a.cl-chip:hover { filter: brightness(.96); }
@@ -325,7 +325,7 @@ a.cl-chip:hover { filter: brightness(.96); }
 }
 @media (min-width: 900px) {
     .cl-wrap { padding: 0 25px; }
-    .cl-hero { padding: 64px 0 68px; }
+    .cl-hero { box-sizing: border-box; min-height: 450px; padding: 56px 0 64px; }
     .cl-hero h1 { font-size: 40px; letter-spacing: 2px; }
     .cl-cal { padding: 72px 0 36px; }
     .cl-list-area { padding: 48px 0 84px; }
@@ -342,6 +342,33 @@ a.cl-chip:hover { filter: brightness(.96); }
     .cl-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
     .cl-dow { font-size: 13.5px; letter-spacing: 0; }
 }
+
+/* ===== 頁尾：三欄均分極簡版（class 前綴 ft-，不沿用舊的 .brand/.social/.copyright）===== */
+footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: #5A5047; padding: 56px 20px 28px; text-align: left; font-size: 14px; }
+.site-footer .ft-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.site-footer .ft-col { min-width: 0; }
+.site-footer .ft-brand img { display: block; height: 49px; width: auto; }
+.site-footer .ft-slogan { margin: 16px 0 6px; font-size: 14.5px; line-height: 1.8; color: #5A5047; }
+.site-footer .ft-note { margin: 0; font-size: 13px; line-height: 1.8; color: #7D7267; }
+.site-footer .ft-title { margin: 0 0 14px; font-size: 15px; font-weight: 500; letter-spacing: 2px; color: #4A4139; }
+.site-footer .ft-list { list-style: none; margin: 0; padding: 0; }
+.site-footer .ft-list li { height: 36px; display: flex; align-items: center; }
+.site-footer .ft-list a { display: inline-flex; align-items: center; gap: 10px; color: #5A5047; font-size: 14px; line-height: 1.8; transition: color .3s; }
+.site-footer .ft-list a:hover { color: #4A4139; text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .ft-list a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px; border-radius: 6px; }
+.site-footer .ft-social svg { width: 22px; height: 22px; flex: none; display: block; border-radius: 6px; }
+.site-footer .ft-bottom { max-width: 1100px; margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(90, 80, 71, 0.15); text-align: center; font-size: 12px; line-height: 1.8; color: #7D7267; }
+@media (max-width: 768px) {
+    footer.site-footer { padding: 44px 20px 24px; }
+    .site-footer .ft-wrap { grid-template-columns: 1fr; gap: 36px; }
+    .site-footer .ft-bottom { margin-top: 36px; }
+}
+
+/* ===== 沒有安排行程的日子：線上預約（連到 cal.com）===== */
+.cl-page .cl-day .cl-book { display: block; margin: 10px 8px 0; text-align: right; font-size: 13.5px; letter-spacing: 1px; color: #7A5F6D; text-decoration: none; opacity: .75; transition: opacity .3s; }
+.cl-page .cl-day .cl-book:hover, .cl-page .cl-day .cl-book:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.cl-legend .cl-legend-book { color: #7A5F6D; }
+@media (max-width: 719px) { .cl-page .cl-day .cl-book { margin: 2px 0 0; text-align: center; font-size: 11.5px; letter-spacing: 0; } }
 </style>
 </head>
 
@@ -370,10 +397,6 @@ a.cl-chip:hover { filter: brightness(.96); }
             <span class="cl-eyebrow">課程訊息</span>
             <h1>近期行程</h1>
             <p>擺攤、課程與員工旅遊的日期都在這裡。其他時間，歡迎線上預約。</p>
-            <div class="cl-btns">
-                <a class="cl-btn-main" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">線上預約</a>
-                <a class="cl-btn-sub" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer">LINE 詢問</a>
-            </div>
         </div>
     </section>
 
@@ -387,11 +410,11 @@ a.cl-chip:hover { filter: brightness(.96); }
                     <button type="button" id="clNext" aria-label="下個月">›</button>
                 </div>
             </div>
-            <div class="cl-legend" aria-hidden="true">
+            <div class="cl-legend">
                 <span class="t-market"><i></i>擺攤</span>
                 <span class="t-course"><i></i>課程</span>
                 <span class="t-trip"><i></i>員工旅遊</span>
-                <span>其他日期可線上預約</span>
+                <span>沒有行程的日期，可點「預約」線上預約</span>
             </div>
             <div class="cl-grid" id="clGrid" role="grid"></div>
         </div>
@@ -407,35 +430,37 @@ a.cl-chip:hover { filter: brightness(.96); }
         </div>
     </section>
 
-    <section class="cl-cta" aria-labelledby="clCtaTitle">
-        <h2 id="clCtaTitle">其他時間，歡迎線上預約</h2>
-        <p>沒有排行程的日子都可以預約，一起聊聊吧。</p>
-        <div class="cl-btns">
-            <a class="cl-btn-main" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">立即線上預約</a>
-            <a class="cl-btn-sub" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer">LINE 詢問</a>
-            <a class="cl-btn-sub" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer">IG 私訊</a>
-        </div>
-    </section>
-
 </main>
 
-<footer>
-    <div class="brand"><img src="images/logo-full.svg" alt="靖靖塔羅 JingJing Tarot" width="143" height="49"></div>
-    <div class="social">
-        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 聯絡靖靖塔羅">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#06C755"/><ellipse cx="12" cy="10.8" rx="7.6" ry="6" fill="#fff"/><path d="M8.6 15.2 7.4 19l4.2-2.6z" fill="#fff"/><text x="12" y="12.2" text-anchor="middle" font-size="4.6" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#06C755">LINE</text></svg>
-            <span>LINE</span>
-        </a>
-        <a href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="Instagram 追蹤靖靖塔羅">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="ftIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset="0.3" stop-color="#FA7E1E"/><stop offset="0.55" stop-color="#D62976"/><stop offset="0.8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ftIg)"/><rect x="5.3" y="5.3" width="13.4" height="13.4" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg>
-            <span>Instagram</span>
-        </a>
-        <a href="mailto:jing9562939@gmail.com" aria-label="寄信給靖靖塔羅（jing9562939@gmail.com）">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#8C7B72"/><rect x="5" y="7" width="14" height="10" rx="1.8" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5.6 8.2 12 13l6.4-4.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Email</span>
-        </a>
+<footer class="site-footer">
+    <div class="ft-wrap">
+        <div class="ft-col ft-brand">
+            <img src="images/logo-full.svg" alt="靖靖塔羅 JingJing Tarot" width="143" height="49">
+            <p class="ft-slogan">牌卡不是替你決定，而是陪你看見</p>
+            <p class="ft-note">預約制 ｜ 線上語音・文字占卜</p>
+        </div>
+        <div class="ft-col" role="navigation" aria-label="關於靖靖">
+            <h2 class="ft-title">關於靖靖</h2>
+            <ul class="ft-list">
+                <li><a href="service.html#svc-rules-title">預約須知</a></li>
+                <li><a href="service.html">服務項目</a></li>
+                <li><a href="index.html#faq-title">常見問題</a></li>
+                <li><a href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">線上預約</a></li>
+                <li><a href="mailto:jing9562939@gmail.com">聯絡靖靖</a></li>
+            </ul>
+        </div>
+        <div class="ft-col">
+            <h2 class="ft-title">歡迎追蹤</h2>
+            <ul class="ft-list ft-social">
+                <li><a href="https://www.facebook.com/share/1HxJ6FV5P7/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#1877F2"/><path d="M13.4 20v-6.6h2.2l.4-2.6h-2.6V9.2c0-.8.3-1.3 1.4-1.3H16V5.6c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v1.7H8.1v2.6h2.3V20z" fill="#fff"/></svg><span>Facebook</span></a></li>
+                <li><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#06C755"/><ellipse cx="12" cy="10.8" rx="7.6" ry="6" fill="#fff"/><path d="M8.6 15.2 7.4 19l4.2-2.6z" fill="#fff"/><text x="12" y="12.2" text-anchor="middle" font-size="4.6" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#06C755">LINE</text></svg><span>Line</span></a></li>
+                <li><a href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="ftIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset="0.3" stop-color="#FA7E1E"/><stop offset="0.55" stop-color="#D62976"/><stop offset="0.8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ftIg)"/><rect x="5.3" y="5.3" width="13.4" height="13.4" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg><span>Instagram</span></a></li>
+                <li><a href="https://www.threads.com/@jing9562939?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#101010"/><text x="12" y="16.6" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#fff">@</text></svg><span>Threads</span></a></li>
+                <li><a href="https://youtube.com/@jingjingtarot?si=p8ys6sukOTIKkVoQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#FF0000"/><rect x="4.6" y="7.2" width="14.8" height="9.6" rx="3" fill="#fff"/><path d="M10.4 9.8v4.4l3.9-2.2z" fill="#FF0000"/></svg><span>YouTube</span></a></li>
+            </ul>
+        </div>
     </div>
-    <div class="copyright">© 2026 JingJing Tarot. All Rights Reserved.</div>
+    <div class="ft-bottom">© 2026 JingJing Tarot. All Rights Reserved.</div>
 </footer>
 
 <!-- 行程資料在 events.js（首頁「最新公告」也使用同一份） -->
@@ -485,7 +510,8 @@ if (typeof EVENTS === "undefined") {
             else chips += '<a class="' + c + '" href="#ev-' + ev.start + '" data-ev="' + ev.start + '" title="' + tip + '">' + label + "</a>";
             dots += '<i class="t-' + ev.type + '"></i>';
         });
-        return '<div class="' + cls + '" role="gridcell" data-k="' + k + '"><span class="cl-num"><b>' + d + "</b></span>" + chips + '<div class="cl-dots">' + dots + "</div></div>";
+        const book = (!list.length && !outMonth && k >= todayKey) ? '<a class="cl-book" href="' + BOOK_URL + '" target="_blank" rel="noopener noreferrer" aria-label="' + (m + 1) + '月' + d + '日 線上預約">預約</a>' : "";
+        return '<div class="' + cls + '" role="gridcell" data-k="' + k + '"><span class="cl-num"><b>' + d + "</b></span>" + chips + '<div class="cl-dots">' + dots + "</div>" + book + "</div>";
     }
 
     function itemHtml(ev) {
