@@ -636,6 +636,11 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 .pd-info-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .pd-page .pd-info-btns a { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 26px; border: 1px solid #51423B; border-radius: 999px; background: #51423B; color: #fff; font-size: 14.5px; letter-spacing: 1px; text-decoration: none; transition: background .3s, border-color .3s; }
 .pd-page .pd-info-btns a:hover { background: #7A5F6D; border-color: #7A5F6D; }
+
+/* 商品視窗：只留 LINE 詢問、Instagram 詢問（深咖啡色），不再有「查看水晶須知」 */
+.pd-modal .pd-m-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.pd-modal .pd-m-actions .pd-m-btn { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 20px; border: 1px solid #51423B; border-radius: 999px; background: #51423B; color: #fff; font-size: 14.5px; letter-spacing: 1px; text-decoration: none; transition: background .3s, border-color .3s; }
+.pd-modal .pd-m-actions .pd-m-btn:hover { background: #7A5F6D; border-color: #7A5F6D; }
 </style>
 </head>
 
@@ -933,9 +938,8 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
             (w.info ? '<p class="pd-m-info">' + esc(w.info) + "</p>" : "") +
             '<dl class="pd-m-dl"><div><dt>水晶材質</dt><dd>' + val(w.material) + "</dd></div><div><dt>設計理念</dt><dd>" + val(w.concept) + "</dd></div>" +
             "<div><dt>商品尺寸</dt><dd>" + val(w.size) + "</dd></div></dl>" +
-            '<div class="pd-m-actions"><a class="pd-btn pd-btn--main pd-btn--block" href="' + esc(w.orderUrl || CR_LINE) + '" target="_blank" rel="noopener noreferrer">' + orderLabel(w) + "</a>" +
-            '<button type="button" class="pd-m-more" id="pdModalNotice">查看水晶須知</button></div></div></div>');
-        $("pdModalNotice").onclick = function () { closeModal(); $("pdInfo").scrollIntoView({ behavior: "smooth", block: "start" }); };
+            '<div class="pd-m-actions"><a class="pd-m-btn" href="' + esc(w.orderUrl || CR_LINE) + '" target="_blank" rel="noopener noreferrer">LINE 詢問</a>' +
+            '<a class="pd-m-btn" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer">Instagram 詢問</a></div></div></div>');
     }
 
     renderSide(); renderGrid();
