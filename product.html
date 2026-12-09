@@ -604,6 +604,37 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
     .site-footer .ft-wrap { grid-template-columns: 1fr; gap: 36px; }
     .site-footer .ft-bottom { margin-top: 36px; }
 }
+
+/* ===== 精簡版：沒有標題區，直接從水晶商品開始；水晶須知不做卡片 ===== */
+.pd-shop { padding: 44px 0 56px; }
+.pd-shop .pd-head { text-align: left; }
+.pd-shop .pd-head h1 { font-size: 28px; letter-spacing: 2px; line-height: 1.5; }
+.pd-shop .pd-head p { margin-left: 0; margin-right: 0; max-width: none; }
+.pd-info { padding: 12px 0 72px; }
+.pd-info h2 { font-size: 22px; letter-spacing: 2px; line-height: 1.5; }
+.pd-info-list { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--d-line); }
+.pd-info-list li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--d-line); }
+.pd-info-list b { font-size: 15px; font-weight: 500; letter-spacing: 1px; color: var(--d-brown); }
+.pd-info-list span { font-size: 14.5px; line-height: 1.9; color: var(--d-soft); }
+.pd-page .pd-info-more { margin: 24px 0 0; font-size: 14.5px; color: var(--d-soft); }
+.pd-info-more a { margin-left: 6px; color: var(--d-mauve-dark); border-bottom: 1px solid var(--d-mauve); }
+.pd-page .pd-info { scroll-margin-top: 90px; }
+@media (min-width: 900px) {
+    .pd-shop { padding: 56px 0 64px; }
+    .pd-shop .pd-head h1 { font-size: 34px; }
+    .pd-info { padding: 16px 0 96px; }
+    .pd-info h2 { font-size: 26px; }
+    .pd-info-list li { grid-template-columns: 160px 1fr; gap: 24px; align-items: baseline; padding: 16px 0; }
+}
+
+.pd-info h2 span { font-size: 13px; letter-spacing: 3px; color: var(--d-mauve-dark); }
+.pd-page .pd-info-lead { margin: 10px 0 0; font-size: 15px; line-height: 1.9; color: var(--d-soft); }
+.pd-info-list { margin-top: 16px; }
+.pd-page .pd-info-custom { margin: 44px 0 0; }
+.pd-page .pd-info-custom p { margin: 0; font-size: 15px; letter-spacing: 1px; color: var(--d-brown); }
+.pd-info-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.pd-page .pd-info-btns a { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 26px; border: 1px solid #51423B; border-radius: 999px; background: #51423B; color: #fff; font-size: 14.5px; letter-spacing: 1px; text-decoration: none; transition: background .3s, border-color .3s; }
+.pd-page .pd-info-btns a:hover { background: #7A5F6D; border-color: #7A5F6D; }
 </style>
 </head>
 
@@ -627,35 +658,11 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 
 <main id="main" class="pd-page">
 
-    <!-- 1. 頁面標題（與服務項目同樣排版）＋快速前往按鈕 -->
-    <section class="pd-hero" aria-labelledby="pd-title">
-        <div class="pd-wrap">
-            <div class="pd-hero-text">
-                <span class="pd-eyebrow">身心靈產品 Crystal · DIY · Numerology</span>
-                <h1 id="pd-title">讓美好，從生活開始</h1>
-                <p class="pd-hero-sub">水晶・水晶手作・課程諮詢</p>
-                <div class="pd-tabs" role="navigation" aria-label="快速前往">
-                    <a href="#shop">水晶商品</a>
-                    <a href="#diy">水晶 DIY 手作課程</a>
-                </div>
-            </div>
-            <aside class="pd-board" aria-label="水晶小提醒">
-                <div class="pd-board-head"><h2>水晶小提醒</h2></div>
-                <ul class="pd-notice-card">
-                    <li>天然礦石印記：內含棉絮、冰裂或礦缺皆為天然形成之獨特印記，非屬瑕疵。</li>
-                    <li>獨一無二紋理：每顆色澤與紋理皆不相同，些微螢幕色差請以實品為準。</li>
-                    <li>日常溫柔養護：請避免碰撞，洗澡、泡溫泉或接觸化學溶劑時建議先取下。</li>
-                    <li>美好祝福寓意：礦石寓意僅供日常陪伴與心靈參考，無法取代專業醫療行為。</li>
-                </ul>
-            </aside>
-        </div>
-    </section>
-
     <!-- 3. 水晶商品 -->
     <section class="pd-shop pd-section" id="shop" aria-labelledby="pd-shop-title">
         <div class="pd-wrap">
             <div class="pd-head">
-                <h2 id="pd-shop-title">水晶商品</h2>
+                <h1 id="pd-shop-title">水晶商品</h1>
                 <span class="pd-en">Crystal Shop</span>
                 <p>手工挑選水晶與設計，找一份適合自己的日常陪伴。</p>
             </div>
@@ -678,49 +685,29 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
                     <div class="pd-grid" id="pdGrid"></div>
                 </div>
             </div>
-            <details class="pd-notice" id="pdNotice">
-                <summary>購買須知<small>PLEASE READ BEFORE ORDERING</small></summary>
-                <div class="pd-notice-body" id="pdNoticeBody"></div>
-            </details>
-            <p class="pd-shop-more">想要專屬設計？<a href="#" data-line target="_blank" rel="noopener noreferrer">LINE 詢問客製</a></p>
         </div>
     </section>
 
-    <!-- 4. 水晶 DIY 手作教室 -->
-    <section class="pd-diy pd-section" id="diy" aria-labelledby="pd-diy-title">
+    <!-- 水晶須知（水晶小提醒＋購買須知合併） -->
+    <section class="pd-info" id="pdInfo" aria-labelledby="pd-info-title">
         <div class="pd-wrap">
-            <div class="pd-diy-main">
-                <div class="pd-img pd-img--54" data-page-img="diyMain" data-alt="水晶 DIY 手作課程"><div class="pd-ph"><b aria-hidden="true">✦</b>課程照片待補充<br>images/crystal/diy-main.jpg</div></div>
-                <div class="pd-diy-text">
-                    <h2 id="pd-diy-title">水晶 DIY 手作教室</h2>
-                    <span class="pd-en">Crystal DIY Workshop</span>
-                    <p id="pdDiyIntro"></p>
-                    <div class="pd-forms" id="pdForms"></div>
-                    <div class="pd-btns">
-                        <a class="pd-btn pd-btn--main" id="pdDiyInquiry" href="#" target="_blank" rel="noopener noreferrer">課程詢問</a>
-                        <a class="pd-btn pd-btn--sub" id="pdDiyBook" href="#" target="_blank" rel="noopener noreferrer">預約體驗</a>
-                    </div>
+            <h2 id="pd-info-title">水晶與購買須知<span>｜NOTICE</span></h2>
+            <p class="pd-info-lead">完成訂購即表示同意以下規範：</p>
+            <ul class="pd-info-list">
+                <li><b>天然特性</b><span>棉絮、冰裂、礦缺與色差皆屬天然印記，非瑕疵範圍，請以實品為準。</span></li>
+                <li><b>保養建議</b><span>避免碰撞；洗澡、泡湯或接觸化學物質前請先取下。</span></li>
+                <li><b>醫療聲明</b><span>礦石寓意僅供心靈陪伴參考，不具任何醫療效能。</span></li>
+                <li><b>出貨時程</b><span>現貨依序寄出；預購依商品頁公告為準；客製商品需 3～5 個工作天（不含假日）。</span></li>
+                <li><b>付款配送</b><span>支援 銀行轉帳 / LINE Pay（逾期未付自動取消）；提供 7-11 / 蝦皮店到店 配送。</span></li>
+                <li><b>退換貨規範</b><span>客製商品排單後無法更改、取消或退換；若遇瑕疵或寄錯請儘速聯繫客服，其餘依相關法令辦理。</span></li>
+            </ul>
+            <div class="pd-info-custom">
+                <p>想要專屬設計？</p>
+                <div class="pd-info-btns">
+                    <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer">LINE 詢問</a>
+                    <a href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer">Instagram 詢問</a>
                 </div>
             </div>
-            <div class="pd-dc">
-                <h3>水晶 DIY 手作課程</h3>
-                <div class="pd-dc-grid" id="pdDiyCourses"></div>
-            </div>
-            <div class="pd-students">
-                <h3>學員作品</h3>
-                <div class="pd-student-grid" id="pdStudents"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 品牌理念與聯絡 -->
-    <section class="pd-brand" aria-labelledby="pd-brand-title">
-        <span class="pd-eyebrow">JingJing Tarot</span>
-        <h2 id="pd-brand-title">讓美好，從生活開始</h2>
-        <p>水晶的美，不只是外在的色彩與光澤，更是一份對生活的喜愛。</p>
-        <div class="pd-btns">
-            <a class="pd-btn" href="#" data-line target="_blank" rel="noopener noreferrer">LINE 聯絡</a>
-            <a class="pd-btn pd-btn--sub" href="#" data-ig target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
     </section>
 
@@ -946,54 +933,11 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
             '<dl class="pd-m-dl"><div><dt>水晶材質</dt><dd>' + val(w.material) + "</dd></div><div><dt>設計理念</dt><dd>" + val(w.concept) + "</dd></div>" +
             "<div><dt>商品尺寸</dt><dd>" + val(w.size) + "</dd></div></dl>" +
             '<div class="pd-m-actions"><a class="pd-btn pd-btn--main pd-btn--block" href="' + esc(w.orderUrl || CR_LINE) + '" target="_blank" rel="noopener noreferrer">' + orderLabel(w) + "</a>" +
-            '<button type="button" class="pd-m-more" id="pdModalNotice">查看購買須知</button></div></div></div>');
-        $("pdModalNotice").onclick = function () { closeModal(); var n = $("pdNotice"); n.open = true; n.scrollIntoView({ behavior: "smooth", block: "center" }); };
+            '<button type="button" class="pd-m-more" id="pdModalNotice">查看水晶須知</button></div></div></div>');
+        $("pdModalNotice").onclick = function () { closeModal(); $("pdInfo").scrollIntoView({ behavior: "smooth", block: "start" }); };
     }
-    /* ---- 購買須知（內容來自 product.js 的 CR_NOTICE_HEAD／CR_NOTICE，沒填的顯示「待補充」） ---- */
-    (function () {
-        var list = (typeof CR_NOTICE !== "undefined" ? CR_NOTICE : []);
-        var head = (typeof CR_NOTICE_HEAD !== "undefined" ? CR_NOTICE_HEAD : {});
-        var html = "";
-        if (head.thanks || head.intro) {
-            html += '<div class="pd-notice-intro">' + (head.thanks ? "<b>" + esc(head.thanks) + "</b>" : "") + (head.intro ? "<p>" + esc(head.intro) + "</p>" : "") + "</div>";
-        }
-        html += list.map(function (n) {
-            var groups = n.groups;
-            if (!groups) {   // 舊格式：content 字串，換行分段
-                var paras = String(n.content || "").split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
-                groups = [{ label: "", items: paras }];
-            }
-            var body = groups.map(function (g) {
-                var items = (g.items || []).filter(Boolean);
-                return (g.label ? '<h5>' + esc(g.label) + "</h5>" : "") +
-                    (items.length ? "<ul>" + items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "<p>" + TODO + "</p>");
-            }).join("");
-            return '<section class="pd-notice-item"><h4>' + (n.no ? '<span class="pd-notice-no">' + esc(n.no) + "｜</span>" : "") + esc(n.title) + "</h4>" + body + "</section>";
-        }).join("");
-        $("pdNoticeBody").innerHTML = html;
-        if (!list.length) $("pdNotice").hidden = true;
-    })();
 
     renderSide(); renderGrid();
-
-    /* ---------- DIY 手作教室 ---------- */
-    $("pdDiyIntro").textContent = CR_DIY.intro;
-    $("pdForms").innerHTML = CR_DIY.forms.map(function (f) { return '<span class="pd-form">' + esc(f) + "</span>"; }).join("");
-    $("pdDiyInquiry").href = CR_DIY.inquiryUrl || CR_LINE;
-    $("pdDiyBook").href = CR_DIY.bookUrl || CR_LINE;
-    var stu = CR_STUDENT_WORKS.length ? CR_STUDENT_WORKS : [{}, {}, {}, {}];
-    $("pdStudents").innerHTML = stu.map(function (s) {
-        return '<figure class="pd-student">' + imgBox("pd-img--11", s.image, s.name ? s.name + "的作品" : "學員作品", "學員作品照片待補充") +
-            (s.name || s.note ? "<figcaption>" + (s.name ? esc(s.name) + "　" : "") + esc(s.note || "") + "</figcaption>" : "") + "</figure>";
-    }).join("");
-    /* 水晶 DIY 手作課程：直接顯示在教室下方（資料來自 product.js 的 CR_COURSES，沒填的欄位顯示「待補充」） */
-    $("pdDiyCourses").innerHTML = CR_COURSES.map(function (c) {
-        var rows = [["課程時間", c.time], ["課程費用", c.price], ["材料是否包含", c.material], ["上課地點", c.place], ["人數限制", c.limit], ["報名及詢問方式", c.signup]]
-            .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + val(r[1]) + "</dd></div>"; }).join("");
-        return '<article class="pd-dc-card"><span class="pd-m-tag">' + esc(c.mode) + "</span><h4>" + esc(c.name) + "</h4><p class=\"pd-dc-intro\">" + esc(c.intro) + "</p>" +
-            '<ul class="pd-m-list">' + c.learn.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + '</ul><dl class="pd-m-dl">' + rows + "</dl></article>";
-    }).join("");
-
 })();
 </script>
 

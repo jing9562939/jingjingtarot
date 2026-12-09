@@ -369,6 +369,40 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 .cl-page .cl-day .cl-book:hover, .cl-page .cl-day .cl-book:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 .cl-legend .cl-legend-book { color: #7A5F6D; }
 @media (max-width: 719px) { .cl-page .cl-day .cl-book { margin: 2px 0 0; text-align: center; font-size: 11.5px; letter-spacing: 0; } }
+
+/* ===== 精簡版：沒有標題區；水晶 DIY 手作教室（不放卡片，細線分隔）===== */
+.cl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cl-cal { padding-top: 44px; }
+.cl-diy { padding: 56px 0 84px; border-top: 1px solid #E6DBD0; margin-top: 24px; scroll-margin-top: 90px; }
+.cl-diy h2 { font-size: 26px; letter-spacing: 2px; line-height: 1.5; }
+.cl-diy .cl-en { display: block; margin-top: 2px; font-size: 13px; letter-spacing: 3px; color: #7A5F6D; text-transform: uppercase; }
+.cl-diy-intro { margin-top: 14px !important; font-size: 15.5px; line-height: 1.9; color: #7A6A62; }
+.cl-forms { margin-top: 10px !important; display: flex; flex-wrap: wrap; font-size: 14.5px; letter-spacing: 1px; color: #7A5F6D; }
+.cl-forms span + span::before { content: "｜"; margin: 0 10px; color: #A58A94; }
+.cl-courses { margin-top: 28px; border-top: 1px solid #E6DBD0; }
+.cl-course { display: grid; gap: 18px; padding: 28px 0; border-bottom: 1px solid #E6DBD0; }
+.cl-mode { display: block; font-size: 13px; letter-spacing: 3px; color: #7A5F6D; }
+.cl-course h3 { margin: 6px 0 8px; font-size: 20px; font-weight: 500; letter-spacing: 1px; line-height: 1.5; }
+.cl-course-main p { font-size: 15px; line-height: 1.9; color: #7A6A62; }
+.cl-course-main ul { margin: 10px 0 0; padding: 0 0 0 1.3em; list-style: disc; }
+.cl-course-main li { font-size: 14.5px; line-height: 1.9; color: #7A6A62; }
+.cl-course-main li::marker { color: #A58A94; }
+.cl-course dl { margin: 0; display: grid; gap: 10px; }
+.cl-course dl div { display: grid; gap: 2px; }
+.cl-course dt { font-size: 13px; letter-spacing: 2px; color: #7A5F6D; }
+.cl-course dd { margin: 0; font-size: 14.5px; line-height: 1.85; color: #51423B; }
+.cl-todo { color: #A58A94; }
+.cl-diy-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px !important; }
+.cl-page .cl-diy-btns .cl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 7px 22px; border: 1px solid #A58A94; border-radius: 999px; font-size: 14px; letter-spacing: 1px; color: #51423B; text-decoration: none; transition: background .3s, border-color .3s; }
+.cl-page .cl-diy-btns .cl-btn:hover { background: #fff; border-color: #7A5F6D; }
+@media (min-width: 900px) {
+    .cl-cal { padding-top: 56px; }
+    .cl-diy { padding: 72px 0 104px; }
+    .cl-course { grid-template-columns: 1fr 1.1fr; gap: 48px; padding: 34px 0; }
+}
+
+.cl-page .cl-diy-btns .cl-btn { background: #51423B; border-color: #51423B; color: #fff; }
+.cl-page .cl-diy-btns .cl-btn:hover { background: #7A5F6D; border-color: #7A5F6D; color: #fff; }
 </style>
 </head>
 
@@ -391,14 +425,7 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 </header>
 
 <main id="main" class="cl-page">
-
-    <section class="cl-hero">
-        <div class="cl-wrap">
-            <span class="cl-eyebrow">課程訊息</span>
-            <h1>近期行程</h1>
-            <p>擺攤、課程與員工旅遊的日期都在這裡。其他時間，歡迎線上預約。</p>
-        </div>
-    </section>
+    <h1 class="cl-sr">課程訊息</h1>
 
     <section class="cl-cal" aria-label="月曆">
         <div class="cl-wrap">
@@ -427,6 +454,19 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
                 <span id="clCount"></span>
             </div>
             <div class="cl-list" id="clList" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <section class="cl-diy" id="diy" aria-labelledby="clDiyTitle">
+        <div class="cl-wrap">
+            <h2 id="clDiyTitle">水晶 DIY 手作教室</h2>
+            <span class="cl-en">Crystal DIY Workshop</span>
+            <p class="cl-diy-intro" id="clDiyIntro"></p>
+            <div class="cl-courses" id="clCourses"></div>
+            <p class="cl-diy-btns">
+                <a class="cl-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer">LINE 詢問</a>
+                <a class="cl-btn" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer">Instagram 詢問</a>
+            </p>
         </div>
     </section>
 
@@ -465,6 +505,7 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 
 <!-- 行程資料在 events.js（首頁「最新公告」也使用同一份） -->
 <script src="events.js"></script>
+<script src="diy-data.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const BOOK_URL = "https://cal.com/jing9562939/15min?user=jing9562939";
@@ -571,6 +612,21 @@ if (typeof EVENTS === "undefined") {
     });
     render();
 }
+
+    /* ---------- 水晶 DIY 手作教室（資料在 diy-data.js） ---------- */
+    (function () {
+        var box = document.getElementById("clCourses");
+        if (typeof CR_DIY === "undefined" || typeof CR_COURSES === "undefined") { document.getElementById("diy").hidden = true; return; }
+        var e = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (ch) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]; }); };
+        var v = function (t) { return t ? e(t) : '<span class="cl-todo">待補充</span>'; };
+        document.getElementById("clDiyIntro").textContent = CR_DIY.intro || "";
+                box.innerHTML = CR_COURSES.map(function (c) {
+            var rows = [["課程時間", c.time], ["課程費用", c.price], ["材料是否包含", c.material], ["上課地點", c.place], ["人數限制", c.limit]]
+                .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + v(r[1]) + "</dd></div>"; }).join("");
+            return '<article class="cl-course"><div class="cl-course-main"><span class="cl-mode">' + e(c.mode) + "</span><h3>" + e(c.name) + "</h3><p>" + e(c.intro) + "</p><ul>" +
+                (c.learn || []).map(function (l) { return "<li>" + e(l) + "</li>"; }).join("") + "</ul></div><dl>" + rows + "</dl></article>";
+        }).join("");
+    })();
 </script>
 
 </body>
