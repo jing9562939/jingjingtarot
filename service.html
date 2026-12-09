@@ -428,19 +428,66 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
     margin: 0 0 6px; font-size: 17px; font-weight: 500; letter-spacing: 2px; color: #51423B;
     border-left: 3px solid #A58A94; padding-left: 10px;
 }
-.svc-rules-intro { margin: 0 0 10px; max-width: none; font-size: 13.5px; line-height: 1.8; color: #7A6A62; }
+.svc-rules-intro { margin: 0 0 6px; max-width: none; font-size: 13.5px; line-height: 1.8; color: #7A6A62; }
 .svc-rules-card {
-    background: #fff; border: 1px solid #E6DBD0; border-radius: 14px; padding: 14px 20px 14px 36px; margin: 0;
+    background: #fff; border: 1px solid #E6DBD0; border-radius: 14px; padding: 12px 20px 12px 36px; margin: 0;
     font-size: 13.5px; line-height: 1.8; color: #7A6A62;
 }
-.svc-rules-card li { padding: 3px 0; }
+.svc-rules-card li { padding: 1px 0; }
 .svc-rules-card b { font-weight: 500; color: #51423B; }
-.svc-rules-thanks { margin: 10px 0 0; max-width: none; font-size: 13.5px; line-height: 1.8; color: #7A6A62; }
+.svc-rules-thanks { margin: 6px 0 0; max-width: none; font-size: 13.5px; line-height: 1.8; color: #7A6A62; }
 @media (min-width: 900px) {
     .svc-hero-in { display: grid; grid-template-columns: 1.1fr 0.9fr; column-gap: 48px; align-items: center; }
     .svc-hero-main h1 { font-size: 40px; letter-spacing: 2px; }
     .svc-hero-main { min-width: 0; }
     .svc-rules { margin-top: 0; }
+}
+
+/* ===== 精簡版：服務清單（不放卡片、細線分隔、價格靠右）===== */
+.svc-item { padding: 22px 0; align-items: baseline; }
+.svc-item:hover { background: none; }
+.svc-side { min-width: 0; align-items: flex-end; }
+.svc-price { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0 6px; text-align: right; }
+.svc-amt { display: inline; font-size: 18px; }
+.svc-unit { display: inline; }
+.svc-orig { flex-basis: 100%; text-align: right; margin-top: 2px; }
+.svc-foot { margin: 16px 0 0; text-align: right; font-size: 14px; letter-spacing: 1px; color: var(--s-soft); }
+.svc-foot span { margin-right: 6px; }
+.svc-foot a { margin-left: 18px; padding-bottom: 2px; color: var(--s-mauve-dark); border-bottom: 1px solid var(--s-line); transition: color .3s, border-color .3s; }
+.svc-foot span + a { margin-left: 10px; }
+.svc-foot a:hover { color: var(--s-brown); border-color: var(--s-mauve-dark); }
+.svc-foot a:focus-visible { outline: 2px solid var(--s-mauve); outline-offset: 3px; }
+@media (min-width: 720px) { .svc-item { padding: 26px 0; } }
+@media (max-width: 719px) {
+    .svc-item { grid-template-columns: minmax(0, 1fr); }
+    .svc-side { align-items: flex-start; margin-top: 8px; }
+    .svc-price { justify-content: flex-start; text-align: left; }
+    .svc-orig { text-align: left; }
+}
+.svc-page .svc-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin: 32px 0 0; }
+.svc-foot a.svc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin: 0; padding: 7px 22px; border: 1px solid var(--s-mauve); border-radius: 999px; font-size: 14px; letter-spacing: 1px; color: var(--s-brown); background: transparent; transition: background .3s, border-color .3s; }
+.svc-foot a.svc-btn:hover { background: #fff; border-color: var(--s-mauve-dark); }
+@media (max-width: 719px) { .svc-foot { justify-content: flex-start; } }
+
+/* ===== 頁尾：三欄均分極簡版（class 前綴 ft-，不沿用舊的 .brand/.social/.copyright）===== */
+footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: #5A5047; padding: 56px 20px 28px; text-align: left; font-size: 14px; }
+.site-footer .ft-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.site-footer .ft-col { min-width: 0; }
+.site-footer .ft-brand img { display: block; height: 49px; width: auto; }
+.site-footer .ft-slogan { margin: 16px 0 6px; font-size: 14.5px; line-height: 1.8; color: #5A5047; }
+.site-footer .ft-note { margin: 0; font-size: 13px; line-height: 1.8; color: #7D7267; }
+.site-footer .ft-title { margin: 0 0 14px; font-size: 15px; font-weight: 500; letter-spacing: 2px; color: #4A4139; }
+.site-footer .ft-list { list-style: none; margin: 0; padding: 0; }
+.site-footer .ft-list li { height: 36px; display: flex; align-items: center; }
+.site-footer .ft-list a { display: inline-flex; align-items: center; gap: 10px; color: #5A5047; font-size: 14px; line-height: 1.8; transition: color .3s; }
+.site-footer .ft-list a:hover { color: #4A4139; text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .ft-list a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px; border-radius: 6px; }
+.site-footer .ft-social svg { width: 22px; height: 22px; flex: none; display: block; border-radius: 6px; }
+.site-footer .ft-bottom { max-width: 1100px; margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(90, 80, 71, 0.15); text-align: center; font-size: 12px; line-height: 1.8; color: #7D7267; }
+@media (max-width: 768px) {
+    footer.site-footer { padding: 44px 20px 24px; }
+    .site-footer .ft-wrap { grid-template-columns: 1fr; gap: 36px; }
+    .site-footer .ft-bottom { margin-top: 36px; }
 }
 </style>
 </head>
@@ -510,54 +557,34 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
                     <div class="svc-main">
                         <h3>塔羅單題</h3>
                         <p>針對一個問題進行牌卡解析，釐清現況與可能方向。</p>
-                        <dl class="svc-meta">
-                            <div><dt>服務時間</dt><dd>依問題及預約安排確認</dd></div>
-                            <div><dt>服務方式</dt><dd>依實際提供方式與預約確認</dd></div>
-                        </dl>
                     </div>
                     <div class="svc-side">
-                        <div class="svc-price-label">服務費用</div>
+                        
                         <div class="svc-price"><span class="svc-amt">NT$200</span><span class="svc-unit">／題</span></div>
-                        <div class="svc-actions">
-                            <a class="svc-book svc-book--main" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer" aria-label="立即預約：塔羅單題">立即預約</a>
-                        </div>
                     </div>
                 </li>
                 <li class="svc-item">
                     <div class="svc-main">
                         <h3>深度諮詢（30分鐘）</h3>
                         <p>可提問 2至3 個問題，針對一個或多個議題深入梳理，透過塔羅探索內在狀態、釐清困惑，尋找未來方向</p>
-                        <dl class="svc-meta">
-                            <div><dt>服務時間</dt><dd>30 分鐘</dd></div>
-                            <div><dt>服務方式</dt><dd>依實際提供方式與預約確認</dd></div>
-                        </dl>
                     </div>
                     <div class="svc-side">
-                        <div class="svc-price-label">服務費用</div>
-                        <div class="svc-price"><span class="svc-amt">NT$500</span><span class="svc-unit">／30 分鐘</span><span class="svc-orig">（原價：750元）</span></div>
-                        <div class="svc-actions">
-                            <a class="svc-book svc-book--main" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer" aria-label="立即預約：深度諮詢（30分鐘）">立即預約</a>
-                        </div>
+                        
+                        <div class="svc-price"><span class="svc-amt">NT$600</span><span class="svc-unit">／30 分鐘</span><span class="svc-orig">（原價：750元）</span></div>
                     </div>
                 </li>
                 <li class="svc-item">
                     <div class="svc-main">
                         <h3>全方位諮詢（60分鐘）</h3>
                         <p>可提問 4至5 個問題，針對一個或多個議題進行更全面、深入的探索，釐清困惑、梳理思緒。</p>
-                        <dl class="svc-meta">
-                            <div><dt>服務時間</dt><dd>60 分鐘</dd></div>
-                            <div><dt>服務方式</dt><dd>依實際提供方式與預約確認</dd></div>
-                        </dl>
                     </div>
                     <div class="svc-side">
-                        <div class="svc-price-label">服務費用</div>
-                        <div class="svc-price"><span class="svc-amt">NT$1,000</span><span class="svc-unit">／60 分鐘</span><span class="svc-orig">（原價：1,500元）</span></div>
-                        <div class="svc-actions">
-                            <a class="svc-book svc-book--main" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer" aria-label="立即預約：全方位諮詢（60分鐘）">立即預約</a>
-                        </div>
+                        
+                        <div class="svc-price"><span class="svc-amt">NT$1,200</span><span class="svc-unit">／60 分鐘</span><span class="svc-orig">（原價：1,500元）</span></div>
                     </div>
                 </li>
             </ul>
+            <p class="svc-foot"><a class="svc-btn" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer" aria-label="線上預約：塔羅占卜">線上預約</a><a class="svc-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 詢問：塔羅占卜">LINE 詢問</a><a class="svc-btn" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="Instagram 詢問：塔羅占卜">Instagram 詢問</a></p>
         </section>
 
         <section class="svc-section" id="svc-self" aria-labelledby="svc-self-title">
@@ -566,64 +593,40 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
                 <h2 id="svc-self-title">內心與數字探索</h2>
                 <span class="svc-en">Self Discovery</span>
                 <p>透過不同的方式認識自己，探索內在感受與生命課題。</p>
-                            <p class="svc-how">預約方式：LINE 詢問、IG 詢問</p>
             </div>
             <ul class="svc-list">
                 <li class="svc-item">
                     <div class="svc-main">
                         <h3>生命靈數</h3>
                         <p>個性特質、天賦潛能、生命課題與人生方向。</p>
-                        <dl class="svc-meta">
-                            <div><dt>服務時間</dt><dd>時間請洽詢</dd></div>
-                            <div><dt>服務方式</dt><dd>線上／實體，依實際提供方式與預約確認</dd></div>
-                        </dl>
                     </div>
                     <div class="svc-side">
-                        <div class="svc-price-label">服務費用</div>
+                        
                         <div class="svc-price"><span class="svc-amt">NT$500</span><span class="svc-unit">／次</span></div>
-                        <div class="svc-actions">
-                            <a class="svc-book svc-book--sub" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 詢問：生命靈數">LINE 詢問</a>
-                            <a class="svc-book svc-book--sub" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="IG 詢問：生命靈數">IG 詢問</a>
-                        </div>
                     </div>
                 </li>
                 <li class="svc-item">
                     <div class="svc-main">
                         <h3>解夢</h3>
                         <p>透過夢境意象與象徵解析，探索內在情緒、潛在想法與自我訊息。</p>
-                        <dl class="svc-meta">
-                            <div><dt>服務時間</dt><dd>時間請洽詢</dd></div>
-                            <div><dt>服務方式</dt><dd>線上／實體，依實際提供方式與預約確認</dd></div>
-                        </dl>
                     </div>
                     <div class="svc-side">
-                        <div class="svc-price-label">服務費用</div>
+                        
                         <div class="svc-price"><span class="svc-amt">NT$300</span><span class="svc-unit">／次</span></div>
-                        <div class="svc-actions">
-                            <a class="svc-book svc-book--sub" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 詢問：解夢">LINE 詢問</a>
-                            <a class="svc-book svc-book--sub" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="IG 詢問：解夢">IG 詢問</a>
-                        </div>
                     </div>
                 </li>
                 <li class="svc-item">
                     <div class="svc-main">
                         <h3>OH 卡</h3>
                         <p>透過圖像與聯想探索內在情緒、潛在想法，開啟自我覺察與對話。</p>
-                        <dl class="svc-meta">
-                            <div><dt>服務時間</dt><dd>時間請洽詢</dd></div>
-                            <div><dt>服務方式</dt><dd>線上／實體，依實際提供方式與預約確認</dd></div>
-                        </dl>
                     </div>
                     <div class="svc-side">
-                        <div class="svc-price-label">服務費用</div>
+                        
                         <div class="svc-price"><span class="svc-amt">NT$300</span><span class="svc-unit">／次</span></div>
-                        <div class="svc-actions">
-                            <a class="svc-book svc-book--sub" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 詢問：OH 卡">LINE 詢問</a>
-                            <a class="svc-book svc-book--sub" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="IG 詢問：OH 卡">IG 詢問</a>
-                        </div>
                     </div>
                 </li>
             </ul>
+            <p class="svc-foot"><a class="svc-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 詢問：內心與數字探索">LINE 詢問</a><a class="svc-btn" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="Instagram 詢問：內心與數字探索">Instagram 詢問</a></p>
         </section>
 
         <section class="svc-section" id="svc-spirit" aria-labelledby="svc-spirit-title">
@@ -632,78 +635,64 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
                 <h2 id="svc-spirit-title">深度探索</h2>
                 <span class="svc-en">Spiritual Exploration & Healing</span>
                 <p>為自己留一段安靜的時間，探索內在與身心靈的連結。</p>
-                            <p class="svc-how">預約方式：LINE 詢問、IG 詢問</p>
             </div>
             <ul class="svc-list">
                 <li class="svc-item">
                     <div class="svc-main">
                         <h3>代觀元辰宮</h3>
                         <p>透過元辰宮意象探索內在狀態，認識自己，整理心念與生活方向。</p>
-                        <dl class="svc-meta">
-                            <div><dt>服務時間</dt><dd>時間請洽詢</dd></div>
-                            <div><dt>服務方式</dt><dd>依實際提供方式與預約確認</dd></div>
-                        </dl>
                     </div>
                     <div class="svc-side">
-                        <div class="svc-price-label">服務費用</div>
+                        
                         <div class="svc-price"><span class="svc-amt">NT$1,600</span><span class="svc-unit">／次</span><span class="svc-orig">（原價：5,800元）</span></div>
-                        <div class="svc-actions">
-                            <a class="svc-book svc-book--sub" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 詢問：代觀元辰宮">LINE 詢問</a>
-                            <a class="svc-book svc-book--sub" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="IG 詢問：代觀元辰宮">IG 詢問</a>
-                        </div>
                     </div>
                 </li>
                 <li class="svc-item">
                     <div class="svc-main">
                         <h3>光天使靈氣</h3>
                         <p>透過光天使靈氣傳遞溫暖與平靜，作為身心放鬆與自我照顧的體驗。</p>
-                        <dl class="svc-meta">
-                            <div><dt>服務時間</dt><dd>時間請洽詢</dd></div>
-                            <div><dt>服務方式</dt><dd>依實際提供方式與預約確認</dd></div>
-                        </dl>
                     </div>
                     <div class="svc-side">
-                        <div class="svc-price-label">服務費用</div>
+                        
                         <div class="svc-price"><span class="svc-amt">NT$1,600</span><span class="svc-unit">／次</span><span class="svc-orig">（原價：5,200元）</span></div>
-                        <div class="svc-actions">
-                            <a class="svc-book svc-book--sub" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 詢問：光天使靈氣">LINE 詢問</a>
-                            <a class="svc-book svc-book--sub" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="IG 詢問：光天使靈氣">IG 詢問</a>
-                        </div>
                     </div>
                 </li>
             </ul>
+            <p class="svc-foot"><a class="svc-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 詢問：深度探索">LINE 詢問</a><a class="svc-btn" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="Instagram 詢問：深度探索">Instagram 詢問</a></p>
         </section>
     </div>
 
-    <!-- 預約引導 -->
-    <section class="svc-cta" aria-labelledby="svc-cta-title">
-        <h2 id="svc-cta-title">想和自己聊聊嗎？</h2>
-        <p>選擇適合你的服務，為自己留一點時間。</p>
-        <div class="svc-cta-actions">
-            <a class="svc-cta-btn" href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">立即線上預約</a>
-            <a class="svc-cta-btn svc-cta-btn--line" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer">還不確定適合哪項服務？歡迎 LINE 詢問靖靖。</a>
-        </div>
-    </section>
-
 </main>
 
-<footer>
-    <div class="brand"><img src="images/logo-full.svg" alt="靖靖塔羅 JingJing Tarot" width="143" height="49"></div>
-    <div class="social">
-        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer" aria-label="LINE 聯絡靖靖塔羅">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#06C755"/><ellipse cx="12" cy="10.8" rx="7.6" ry="6" fill="#fff"/><path d="M8.6 15.2 7.4 19l4.2-2.6z" fill="#fff"/><text x="12" y="12.2" text-anchor="middle" font-size="4.6" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#06C755">LINE</text></svg>
-            <span>LINE</span>
-        </a>
-        <a href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer" aria-label="Instagram 追蹤靖靖塔羅">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="ftIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset="0.3" stop-color="#FA7E1E"/><stop offset="0.55" stop-color="#D62976"/><stop offset="0.8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ftIg)"/><rect x="5.3" y="5.3" width="13.4" height="13.4" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg>
-            <span>Instagram</span>
-        </a>
-        <a href="mailto:jing9562939@gmail.com" aria-label="寄信給靖靖塔羅（jing9562939@gmail.com）">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#8C7B72"/><rect x="5" y="7" width="14" height="10" rx="1.8" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5.6 8.2 12 13l6.4-4.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Email</span>
-        </a>
+<footer class="site-footer">
+    <div class="ft-wrap">
+        <div class="ft-col ft-brand">
+            <img src="images/logo-full.svg" alt="靖靖塔羅 JingJing Tarot" width="143" height="49">
+            <p class="ft-slogan">牌卡不是替你決定，而是陪你看見</p>
+            <p class="ft-note">預約制 ｜ 線上語音・文字占卜</p>
+        </div>
+        <div class="ft-col" role="navigation" aria-label="關於靖靖">
+            <h2 class="ft-title">關於靖靖</h2>
+            <ul class="ft-list">
+                <li><a href="service.html#svc-rules-title">預約須知</a></li>
+                <li><a href="service.html">服務項目</a></li>
+                <li><a href="index.html#faq-title">常見問題</a></li>
+                <li><a href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">線上預約</a></li>
+                <li><a href="mailto:jing9562939@gmail.com">聯絡靖靖</a></li>
+            </ul>
+        </div>
+        <div class="ft-col">
+            <h2 class="ft-title">歡迎追蹤</h2>
+            <ul class="ft-list ft-social">
+                <li><a href="https://www.facebook.com/share/1HxJ6FV5P7/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#1877F2"/><path d="M13.4 20v-6.6h2.2l.4-2.6h-2.6V9.2c0-.8.3-1.3 1.4-1.3H16V5.6c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v1.7H8.1v2.6h2.3V20z" fill="#fff"/></svg><span>Facebook</span></a></li>
+                <li><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#06C755"/><ellipse cx="12" cy="10.8" rx="7.6" ry="6" fill="#fff"/><path d="M8.6 15.2 7.4 19l4.2-2.6z" fill="#fff"/><text x="12" y="12.2" text-anchor="middle" font-size="4.6" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#06C755">LINE</text></svg><span>Line</span></a></li>
+                <li><a href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="ftIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset="0.3" stop-color="#FA7E1E"/><stop offset="0.55" stop-color="#D62976"/><stop offset="0.8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ftIg)"/><rect x="5.3" y="5.3" width="13.4" height="13.4" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg><span>Instagram</span></a></li>
+                <li><a href="https://www.threads.com/@jing9562939?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#101010"/><text x="12" y="16.6" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#fff">@</text></svg><span>Threads</span></a></li>
+                <li><a href="https://youtube.com/@jingjingtarot?si=p8ys6sukOTIKkVoQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#FF0000"/><rect x="4.6" y="7.2" width="14.8" height="9.6" rx="3" fill="#fff"/><path d="M10.4 9.8v4.4l3.9-2.2z" fill="#FF0000"/></svg><span>YouTube</span></a></li>
+            </ul>
+        </div>
     </div>
-    <div class="copyright">© 2026 JingJing Tarot. All Rights Reserved.</div>
+    <div class="ft-bottom">© 2026 JingJing Tarot. All Rights Reserved.</div>
 </footer>
 
 </body>
