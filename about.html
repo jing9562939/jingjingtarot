@@ -474,6 +474,42 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
     .site-footer .ft-wrap { grid-template-columns: 1fr; gap: 36px; }
     .site-footer .ft-bottom { margin-top: 36px; }
 }
+
+/* ===== 精簡版：沒有標題區，直接從內容開始 ===== */
+.ab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.about-page { background: transparent; }
+.ab-wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 44px 20px 64px; box-sizing: border-box; }
+.ab-sec { padding: 0 0 52px; }
+.ab-sec + .ab-sec { padding-top: 8px; }
+.about-page .ab-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; }
+.about-page .ab-head h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: 2px; line-height: 1.5; color: #51423B; }
+.about-page .ab-head span { font-size: 12px; letter-spacing: 3px; color: #8E7F76; text-transform: uppercase; }
+.ab-rows { border-top: 1px solid #E6DBD0; }
+.ab-row { display: grid; gap: 6px; padding: 16px 0; border-bottom: 1px solid #E6DBD0; }
+.about-page .ab-row b { font-size: 15px; font-weight: 500; letter-spacing: 1px; color: #51423B; }
+.about-page .ab-row p + p { margin-top: 8px; }
+.about-page .ab-row p, .about-page .ab-row li { margin: 0; font-size: 14.5px; line-height: 1.95; color: #7A6A62; }
+.about-page .ab-row ul { list-style: none; margin: 0; padding: 0; }
+.about-page .ab-big { margin: 0 0 18px; font-size: 20px; line-height: 1.7; letter-spacing: 2px; color: #51423B; }
+.about-page .ab-poem { margin: 0 0 18px; font-size: 15.5px; line-height: 2.1; color: #6B5B53; }
+.about-page .ab-three { list-style: none; margin: 0 0 22px; padding: 0; }
+.about-page .ab-three li { margin: 0; font-size: 20px; line-height: 1.9; letter-spacing: 2px; color: #51423B; }
+.about-page .ab-end { margin: 26px 0 0; font-size: 16px; letter-spacing: 2px; color: #51423B; }
+@media (min-width: 900px) {
+    .ab-wrap { padding: 56px 25px 80px; }
+    .about-page .ab-head h2 { font-size: 26px; }
+    .ab-row { grid-template-columns: 160px 1fr; gap: 24px; padding: 18px 0; align-items: baseline; }
+    .about-page .ab-big { font-size: 24px; }
+    .about-page .ab-three li { font-size: 22px; }
+}
+
+.ab-story { display: grid; gap: 28px; }
+.ab-photo { margin: 0; order: -1; width: 100%; max-width: 300px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 4px; background: #EDE5DB; }
+.ab-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+@media (min-width: 900px) {
+    .ab-story { grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
+    .ab-photo { order: 0; }
+}
 </style>
 </head>
 
@@ -496,69 +532,70 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 </header>
 
 <main id="main" class="about-page">
+    <h1 class="ab-sr">關於我</h1>
 
-    <!-- A. 個人介紹：左文字、右圓形大頭照＋三行經歷 -->
-    <section class="about-hero" aria-labelledby="about-hero-title">
-        <div class="about-wrap">
-            <div class="about-hero-text">
-                <span class="about-eyebrow">關於我</span>
-                <h1 id="about-hero-title"><span class="about-nb">每一段迷惘，</span><span class="about-nb">都是重新認識自己的開始。</span></h1>
-            </div>
-        </div>
-    </section>
+    <div class="ab-wrap">
 
-    <!-- B. 經歷（內容在 about-data.js） -->
-    <section class="about-expsec" aria-labelledby="about-exp-title">
-        <div class="about-wrap">
-            <div class="about-head">
-                <h2 id="about-exp-title">經歷</h2>
-                <p>Experience</p>
+        <!-- 故事（含照片） -->
+        <section class="ab-sec ab-story" aria-labelledby="ab-story">
+            <div class="ab-story-text">
+                <div class="ab-head"><h2 id="ab-story">我的故事</h2><span>Story</span></div>
+                <p class="ab-big">靖靖，是靜靜的陪伴。</p>
+                <p class="ab-poem">聆聽你的故事，<br>理解你的感受，<br>陪你看見內心的答案。</p>
+                <p class="ab-poem">讓塔羅成為一份溫柔的陪伴，<br>讓每一次相遇，都充滿理解與善意。</p>
             </div>
-            <div class="about-exp-grid">
-                <!-- 形象照：images/jingjing.jpg（圓形裁切；沒有照片時顯示剪影，不會破圖） -->
-                <div class="about-photo">
-                    <img src="images/jingjing.jpg" alt="靖靖塔羅 靖靖的形象照" width="600" height="600" loading="lazy" decoding="async"
-                         onerror="this.closest('.about-photo').classList.add('no-photo')">
-                    <div class="about-ph"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="38" r="17" fill="#d6c6b9"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z" fill="#d6c6b9"/></svg></div>
+            <figure class="ab-photo">
+                <img src="images/jingjing.jpg" alt="靖靖塔羅 靖靖的形象照" width="1086" height="1448" decoding="async">
+            </figure>
+        </section>
+
+        <!-- 經歷 -->
+        <section class="ab-sec" aria-labelledby="ab-exp">
+            <div class="ab-head"><h2 id="ab-exp">經歷</h2><span>Experience</span></div>
+            <div class="ab-rows">
+                <div class="ab-row">
+                    <b>塔羅學習</b>
+                    <div>
+                        <p>2023 年開始接觸塔羅，師從寶咖咖老師，於中國文化大學推廣教育部（高雄）陸續進修偉特塔羅、生命靈數、OH 卡、解夢、天使神諭卡、光天使靈氣及元辰宮等課程。</p>
+                        <p>透過多元的學習與自我覺察，持續深化對身心靈領域的理解，期許將所學化為溫柔的陪伴，靜靜聆聽每一位有緣人的故事。</p>
+                    </div>
                 </div>
-                <ul class="about-explist" id="aboutExp"></ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- C. 我的故事（含原「我與塔羅」） -->
-    <section class="about-story" aria-labelledby="about-story-title">
-        <div class="about-wrap">
-            <div class="about-story-text">
-                <div class="about-head" style="margin-bottom:22px">
-                    <h2 id="about-story-title">我的故事</h2>
-                    <p>My Story</p>
+                <div class="ab-row">
+                    <b>服務經歷</b>
+                    <div>
+                        <ul>
+                            <li>一對一塔羅占卜</li>
+                            <li>線上塔羅占卜</li>
+                            <li>市集與實體活動</li>
+                        </ul>
+                    </div>
                 </div>
-                <h3>嗨，我是靖靖</h3>
-                <p>曾經的我，忙著完成每一件該做的事，卻漸漸忘了聽見自己的聲音。</p>
-                <p>一次人生的轉折，讓我遇見塔羅、生命靈數與身心靈療癒。我發現，占卜不是替我們決定答案，而是一面鏡子，陪我們看見內心真正的想法。</p>
-                <p>塔羅不是預言未來，而是讓我們停下來，好好看看自己。</p>
-                <blockquote class="about-quote">「牌卡不是替你決定，而是陪你看見。」</blockquote>
+                <div class="ab-row">
+                    <b>多元發展</b>
+                    <div>
+                        <ul>
+                            <li>天然水晶客製設計</li>
+                            <li>水晶 DIY 手作體驗</li>
+                            <li>塔羅與水晶主題分享</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- E. 我能陪你做什麼 -->
-    <section class="about-services" aria-labelledby="about-services-title">
-        <div class="about-wrap">
-            <div class="about-head">
-                <h2 id="about-services-title">我能陪你做什麼</h2>
-                <p>How I Can Support You</p>
-            </div>
-            <div class="about-list">
-                <a class="about-row" href="service.html"><h3>塔羅占卜</h3><p>整理工作、感情與生活方向的迷惘。</p><span class="about-row-go">了解更多</span></a>
-                <a class="about-row" href="tarotcard.html"><h3>生命靈數</h3><p>從數字認識自己的特質與課題。</p><span class="about-row-go">線上試算</span></a>
-                <div class="about-row"><h3>身心靈探索</h3><p>給自己一點時間，聽見內在的聲音。</p></div>
-                <a class="about-row" href="crystal.html"><h3>身心靈產品</h3><p>生活裡的一份溫柔陪伴。</p><span class="about-row-go">了解更多</span></a>
-            </div>
-        </div>
-    </section>
+        <!-- 品牌理念 -->
+        <section class="ab-sec" aria-labelledby="ab-phil">
+            <div class="ab-head"><h2 id="ab-phil">品牌理念</h2><span>Our Philosophy</span></div>
+            <ul class="ab-three">
+                <li>陪伴，而非主導。</li>
+                <li>指引，而非預言。</li>
+                <li>覺察，而非依賴。</li>
+            </ul>
+            <p class="ab-poem">尊重每個人的自由意志，守護每一份信任，不製造恐懼，也不替你決定人生。</p>
+            <p class="ab-end">靜靜陪伴，溫柔指引。</p>
+        </section>
 
+    </div>
 </main>
 
 <footer class="site-footer">
@@ -592,20 +629,5 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
     <div class="ft-bottom">© 2026 JingJing Tarot. All Rights Reserved.</div>
 </footer>
 
-<script src="about-data.js"></script>
-<script>
-(function () {
-    var ul = document.getElementById("aboutExp");
-    var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-    var list = (typeof ABOUT_EXP !== "undefined" && ABOUT_EXP.length) ? ABOUT_EXP : [];
-    var hasWhen = list.some(function (x) { return x.when; });
-    if (hasWhen) ul.classList.add("has-when");
-    ul.innerHTML = list.map(function (x) {
-        return "<li>" + (hasWhen ? '<span class="xw">' + esc(x.when) + "</span>" : "") +
-            '<span class="xt">' + esc(x.title) + "</span>" + (x.note ? '<span class="xn">' + esc(x.note) + "</span>" : "") + "</li>";
-    }).join("");
-    if (!list.length) ul.parentNode.parentNode.parentNode.hidden = true;
-})();
-</script>
 </body>
 </html>
