@@ -121,7 +121,7 @@ header {
 nav { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
 nav a {
     padding: 8px 12px;
-    font-size: 14px;
+    font-size: 16px;
     color: #77716a;
     border-radius: 20px;
     transition: background 0.3s, color 0.3s;
@@ -603,18 +603,6 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
     footer.site-footer { padding: 44px 20px 24px; }
     .site-footer .ft-wrap { grid-template-columns: 1fr; gap: 36px; }
     .site-footer .ft-bottom { margin-top: 36px; }
-}
-
-/* ===== 導覽列：字級放大、按鈕格子大小一致 ===== */
-header nav { gap: 8px; flex-wrap: nowrap; }
-header nav a { box-sizing: border-box; width: 120px; height: 46px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; letter-spacing: 1px; white-space: nowrap; }
-@media (min-width: 801px) and (max-width: 1080px) {
-    header nav { display: grid; grid-template-columns: repeat(3, 108px); gap: 6px 8px; }
-    header nav a { width: 100%; height: 42px; font-size: 16px; letter-spacing: 0; }
-}
-@media (max-width: 800px) {
-    header nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
-    header nav a { width: 100%; height: 44px; font-size: 16px; letter-spacing: 0; }
 }
 </style>
 </head>
