@@ -42,3 +42,16 @@ const CR_COURSES = [
         limit: "6 人以上即可包班（外派教學無人數上限）。"
     }
 ];
+
+/* 學員作品輪播照片。
+   上傳位置：網站專案的 images/works/ 資料夾，檔名依序為 work-1.jpg、work-2.jpg … work-6.jpg。
+   圖片建議：橫式 4:3（例如 1200×900）、每張 300KB 以下。沒有上傳的那一張不會顯示；全部都沒有時整個「學員作品」區塊不顯示。
+   要增加第 7 張以後：在下面清單加一行，例如 { src: "images/works/work-7.jpg", alt: "學員作品" } */
+const CR_STUDENT_WORKS = [
+    { src: "images/works/work-1.jpg", alt: "學員作品" },
+    { src: "images/works/work-2.jpg", alt: "學員作品" },
+    { src: "images/works/work-3.jpg", alt: "學員作品" },
+    { src: "images/works/work-4.jpg", alt: "學員作品" },
+    { src: "images/works/work-5.jpg", alt: "學員作品" },
+    { src: "images/works/work-6.jpg", alt: "學員作品" }
+];
