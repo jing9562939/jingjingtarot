@@ -417,6 +417,43 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 }
 .cl-course-main p, .cl-course dd { text-wrap: pretty; }
 .cl-course-main p { text-wrap: balance; }
+
+/* ===== 三欄課程表（電腦版：左項目、右三種課程；手機版：上下排列）===== */
+.cl-courses { margin-top: 28px; border-top: 1px solid #E6DBD0; }
+.cl-lbls { display: none; }
+.cl-col { display: block; }
+.cl-col + .cl-col { border-top: 1px solid #E6DBD0; margin-top: 8px; }
+.cl-cell { padding: 14px 0; font-size: 14.5px; line-height: 1.9; color: #51423B; border-bottom: 1px solid #E6DBD0; }
+.cl-col .cl-cell[data-label]::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 500; letter-spacing: 2px; color: #7A5F6D; margin-bottom: 2px; }
+.cl-head { padding: 24px 0 18px; }
+.cl-head h3 { margin: 6px 0 8px; font-size: 20px; font-weight: 500; letter-spacing: 1px; line-height: 1.5; }
+.cl-head p { margin: 0; font-size: 14.5px; line-height: 1.9; color: #7A6A62; text-wrap: balance; }
+.cl-head ul { margin: 10px 0 0; padding: 0 0 0 1.3em; list-style: disc; }
+.cl-head li { font-size: 14.5px; line-height: 1.9; color: #7A6A62; }
+.cl-head li::marker { color: #A58A94; }
+.cl-cell .cl-note { display: block; margin-top: 4px; font-size: 14px; color: #7A6A62; }
+.cl-cell { text-wrap: pretty; overflow-wrap: anywhere; line-break: strict; }
+@media (min-width: 900px) {
+    .cl-courses { display: grid; grid-template-columns: 130px repeat(3, 1fr); grid-template-rows: repeat(6, auto); column-gap: 36px; }
+    .cl-lbls { display: grid; grid-row: 1 / span 6; grid-template-rows: subgrid; }
+    .cl-lbls .cl-cell { font-size: 13px; font-weight: 500; letter-spacing: 2px; color: #7A5F6D; }
+    .cl-col { display: grid; grid-row: 1 / span 6; grid-template-rows: subgrid; }
+    .cl-col + .cl-col { border-top: 0; margin-top: 0; }
+    .cl-col .cl-cell[data-label]::before { display: none; }
+    .cl-head { padding: 28px 0 22px; }
+}
+/* 學員作品輪播 */
+.cl-works { margin-top: 64px; }
+.cl-works-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+.cl-page .cl-works-head h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: 2px; color: #51423B; }
+.cl-works-head span { font-size: 12px; letter-spacing: 3px; color: #8E7F76; text-transform: uppercase; }
+.cl-works-view { overflow: hidden; }
+.cl-works-view:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 4px; }
+.cl-works-track { display: flex; width: max-content; will-change: transform; }
+.cl-works-set { display: flex; gap: 14px; padding-right: 14px; }
+.cl-works-set img { display: block; width: 220px; height: 165px; object-fit: cover; border-radius: 8px; background: #EFE7DD; }
+@media (min-width: 900px) { .cl-works-set img { width: 280px; height: 210px; } .cl-works-set { gap: 18px; padding-right: 18px; } }
+@media (prefers-reduced-motion: reduce) { .cl-works-view { overflow-x: auto; } .cl-works-track { transform: none !important; } .cl-works-set + .cl-works-set { display: none; } }
 </style>
 </head>
 
@@ -481,6 +518,10 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
                 <a class="cl-btn" href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer">LINE 詢問</a>
                 <a class="cl-btn" href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer">Instagram 詢問</a>
             </p>
+            <div class="cl-works" id="clWorks">
+                <div class="cl-works-head"><h3>學員作品</h3><span>Works</span></div>
+                <div class="cl-works-view" id="clWorksView" tabindex="0" aria-label="學員作品輪播（可左右滑動）"><div class="cl-works-track" id="clWorksTrack"></div></div>
+            </div>
         </div>
     </section>
 
@@ -634,12 +675,62 @@ if (typeof EVENTS === "undefined") {
         var e = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (ch) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]; }); };
         var v = function (t) { return t ? e(t) : '<span class="cl-todo">待補充</span>'; };
         document.getElementById("clDiyIntro").textContent = CR_DIY.intro || "";
-                box.innerHTML = CR_COURSES.map(function (c) {
-            var rows = [["課程時間", c.time], ["課程費用", c.price, c.priceNote], ["材料工具", c.material], ["上課地點", c.place], ["人數限制", c.limit]]
-                .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + v(r[1]) + (r[2] ? '<span class="cl-note">' + e(r[2]) + "</span>" : "") + "</dd></div>"; }).join("");
-            return '<article class="cl-course"><div class="cl-course-main"><span class="cl-mode">' + e(c.mode) + "</span><h3>" + e(c.name) + "</h3><p>" + e(c.intro) + "</p><ul>" +
-                (c.learn || []).map(function (l) { return "<li>" + e(l) + "</li>"; }).join("") + "</ul></div><dl>" + rows + "</dl></article>";
+                var LABELS = ["課程時間", "課程費用", "材料工具", "上課地點", "人數限制"];
+        var KEYS = ["time", "price", "material", "place", "limit"];
+        var cols = CR_COURSES.map(function (c) {
+            var head = '<div class="cl-cell cl-head"><span class="cl-mode">' + e(c.mode) + "</span><h3>" + e(c.name) + "</h3><ul>" +
+                (c.learn || []).map(function (l) { return "<li>" + e(l) + "</li>"; }).join("") + "</ul></div>";
+            var cells = KEYS.map(function (k, i) {
+                return '<div class="cl-cell" data-label="' + LABELS[i] + '">' + v(c[k]) + (k === "price" && c.priceNote ? '<span class="cl-note">' + e(c.priceNote) + "</span>" : "") + "</div>";
+            }).join("");
+            return '<article class="cl-col">' + head + cells + "</article>";
         }).join("");
+        box.innerHTML = '<div class="cl-lbls" aria-hidden="true"><div class="cl-cell"></div>' + LABELS.map(function (l) { return '<div class="cl-cell">' + l + "</div>"; }).join("") + "</div>" + cols;
+
+        /* 學員作品：緩慢自動橫向輪播（資料在 diy-data.js 的 CR_STUDENT_WORKS） */
+        var wk = document.getElementById("clWorks"), all = (typeof CR_STUDENT_WORKS !== "undefined") ? CR_STUDENT_WORKS : [];
+        wk.hidden = true;
+        /* 只顯示「圖片真的存在」的作品；一張都沒有時整個區塊不顯示 */
+        var ok = [], left = all.length;
+        if (!left) return;
+        all.forEach(function (w, i) {
+            var t = new Image();
+            t.onload = function () { ok[i] = w; done(); };
+            t.onerror = function () { done(); };
+            t.src = w.src;
+        });
+        function done() { if (--left === 0) { var list = ok.filter(Boolean); if (list.length) { wk.hidden = false; initWorks(list); } } }
+        function initWorks(list) {
+        var img = function (w) { return '<img src="' + e(w.src) + '" alt="' + e(w.alt || "學員作品") + '" loading="lazy" decoding="async" width="400" height="300">'; };
+        var one = list.map(img).join("");
+        document.getElementById("clWorksTrack").innerHTML = '<div class="cl-works-set">' + one + '</div><div class="cl-works-set" aria-hidden="true">' + one + "</div>";
+
+        /* 每 3 秒往左切換一張；滑鼠移入或聚焦時暫停；手機可左右滑動；系統設定「減少動態效果」時不自動切換 */
+        var view = document.getElementById("clWorksView"), track = document.getElementById("clWorksTrack");
+        var n = list.length, idx = 0, step = 0, timer = null, busy = false;
+        var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function measure() { var im = track.querySelectorAll("img"); step = im.length > 1 ? im[1].offsetLeft - im[0].offsetLeft : 0; }
+        function go(to, instant) {
+            track.style.transition = instant ? "none" : "transform 0.7s ease";
+            track.style.transform = "translateX(" + (-to * step) + "px)";
+            idx = to;
+        }
+        function next() { if (busy || !step) return; busy = true; go(idx + 1); }
+        function prev() { if (busy || !step) return; busy = true; if (idx === 0) { go(n, true); void track.offsetWidth; } go(idx - 1); }
+        track.addEventListener("transitionend", function () { if (idx >= n) go(idx - n, true); busy = false; });
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        function start() { if (!reduce && n > 1 && !timer) timer = setInterval(next, 3000); }
+        if (!reduce) {
+            measure(); window.addEventListener("resize", function () { measure(); go(idx, true); });
+            view.addEventListener("mouseenter", stop); view.addEventListener("mouseleave", start);
+            view.addEventListener("focusin", stop); view.addEventListener("focusout", start);
+            var x0 = null;
+            view.addEventListener("touchstart", function (ev) { x0 = ev.touches[0].clientX; stop(); }, { passive: true });
+            view.addEventListener("touchend", function (ev) { if (x0 !== null) { var dx = ev.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); } } x0 = null; start(); }, { passive: true });
+            window.addEventListener("load", function () { measure(); go(idx, true); });
+            start();
+        }
+        }
     })();
 </script>
 
