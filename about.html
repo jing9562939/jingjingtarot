@@ -478,7 +478,7 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 /* ===== 精簡版：沒有標題區，直接從內容開始 ===== */
 .ab-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .about-page { background: transparent; }
-.ab-wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 44px 20px 64px; box-sizing: border-box; }
+.ab-wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 44px 20px 64px; box-sizing: border-box; }
 .ab-sec { padding: 0 0 52px; }
 .ab-sec + .ab-sec { padding-top: 8px; }
 .about-page .ab-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 22px; }
@@ -498,7 +498,7 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 @media (min-width: 900px) {
     .ab-wrap { padding: 56px 25px 80px; }
     .about-page .ab-head h2 { font-size: 26px; }
-    .ab-row { grid-template-columns: 160px 1fr; gap: 24px; padding: 18px 0; align-items: baseline; }
+    .ab-row { grid-template-columns: 200px 1fr; gap: 24px; padding: 18px 0; align-items: baseline; }
     .about-page .ab-big { font-size: 24px; }
     .about-page .ab-three li { font-size: 22px; }
 }
@@ -509,6 +509,36 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 @media (min-width: 900px) {
     .ab-story { grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
     .ab-photo { order: 0; }
+}
+
+/* ===== 精簡優化：統一區塊留白、條列、時間軸、圖片預留區 ===== */
+.ab-sec { padding: 0 0 56px; }
+.ab-sec:last-child { padding-bottom: 0; }
+.about-page .ab-row .ab-dots { list-style: disc; margin: 0; padding: 0 0 0 1.3em; }
+.about-page .ab-dots li { margin: 0; padding: 0; font-size: 14.5px; line-height: 1.95; color: #7A6A62; }
+.about-page .ab-dots li::marker { color: #A58A94; }
+.about-page .ab-tl { list-style: none; margin: 0; padding: 4px 0 4px 22px; position: relative; }
+.about-page .ab-tl::before { content: ""; position: absolute; left: 3px; top: 12px; bottom: 12px; width: 1px; background: #D9CDBF; }
+.about-page .ab-tl li { position: relative; display: grid; gap: 2px; margin: 0; padding: 0 0 18px; }
+.about-page .ab-tl li:last-child { padding-bottom: 0; }
+.about-page .ab-tl li::before { content: ""; position: absolute; left: -23px; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: #A58A94; }
+.about-page .ab-tl i { font-style: normal; font-size: 13px; letter-spacing: 2px; color: #7A5F6D; }
+.about-page .ab-tl span { font-size: 14.5px; line-height: 1.9; color: #7A6A62; }
+.ab-dev { display: grid; gap: 22px; }
+.ab-ph { margin: 0; width: 100%; max-width: 420px; }
+.ab-ph-box { aspect-ratio: 4 / 3; border: 1px solid #E6DBD0; border-radius: 10px; background: linear-gradient(145deg, #F6F0E8 0%, #EADFD2 100%); }
+.about-page .ab-ph figcaption { margin-top: 8px; font-size: 12.5px; letter-spacing: 1px; color: #A99C92; }
+@media (min-width: 900px) {
+    .ab-sec { padding-bottom: 72px; }
+    .ab-dev { grid-template-columns: 1fr 360px; gap: 40px; align-items: start; }
+}
+.about-page .ab-tl span, .about-page .ab-dots li, .about-page .ab-poem { text-wrap: pretty; }
+
+/* 我的故事照片：4:3 橫式 */
+.ab-photo { max-width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; }
+.ab-photo img { object-position: center 72%; }
+@media (min-width: 900px) {
+    .ab-story { grid-template-columns: 1fr 420px; gap: 56px; align-items: center; }
 }
 </style>
 </head>
@@ -536,13 +566,13 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 
     <div class="ab-wrap">
 
-        <!-- 故事（含照片） -->
+        <!-- 我的故事（左文右圖） -->
         <section class="ab-sec ab-story" aria-labelledby="ab-story">
             <div class="ab-story-text">
                 <div class="ab-head"><h2 id="ab-story">我的故事</h2><span>Story</span></div>
                 <p class="ab-big">靖靖，是靜靜的陪伴。</p>
-                <p class="ab-poem">聆聽你的故事，<br>理解你的感受，<br>陪你看見內心的答案。</p>
-                <p class="ab-poem">讓塔羅成為一份溫柔的陪伴，<br>讓每一次相遇，都充滿理解與善意。</p>
+                <p class="ab-poem">聆聽你的故事，理解你的感受，<br>陪你看見內心真正的答案。</p>
+                <p class="ab-poem">讓塔羅成為溫柔的力量，<br>願每一次相遇，都帶著善意與平靜。</p>
             </div>
             <figure class="ab-photo">
                 <img src="images/jingjing.jpg" alt="靖靖塔羅 靖靖的形象照" width="1086" height="1448" decoding="async">
@@ -556,28 +586,36 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
                 <div class="ab-row">
                     <b>塔羅學習</b>
                     <div>
-                        <p>2023 年開始接觸塔羅，師從寶咖咖老師，於中國文化大學推廣教育部（高雄）陸續進修偉特塔羅、生命靈數、OH 卡、解夢、天使神諭卡、光天使靈氣及元辰宮等課程。</p>
-                        <p>透過多元的學習與自我覺察，持續深化對身心靈領域的理解，期許將所學化為溫柔的陪伴，靜靜聆聽每一位有緣人的故事。</p>
+                        <ul class="ab-dots">
+                            <li>2023 年起師承寶咖咖老師，於中國文化大學推廣教育部（高雄）進修</li>
+                            <li>進修領域：偉特塔羅、生命靈數、OH 卡、解夢、天使神諭卡、光天使靈氣、元辰宮等</li>
+                        </ul>
                     </div>
                 </div>
                 <div class="ab-row">
                     <b>服務經歷</b>
                     <div>
-                        <ul>
-                            <li>一對一塔羅占卜</li>
-                            <li>線上塔羅占卜</li>
-                            <li>市集與實體活動</li>
-                        </ul>
+                        <ol class="ab-tl">
+                            <li><i>2023</i><span>開啟一對一塔羅占卜服務，累積個案諮詢經驗</span></li>
+                            <li><i>2024</i><span>拓展線上遠距占卜，參與高雄在地文創市集擺攤</span></li>
+                            <li><i>2025 – 至今</i><span>結合天然水晶設計與手作教學，提供全方位心靈陪伴</span></li>
+                        </ol>
                     </div>
                 </div>
                 <div class="ab-row">
                     <b>多元發展</b>
-                    <div>
-                        <ul>
+                    <div class="ab-dev ab-dev--solo">
+                        <ul class="ab-dots">
                             <li>天然水晶客製設計</li>
-                            <li>水晶 DIY 手作體驗</li>
+                            <li>水晶 DIY 手作教學體驗</li>
                             <li>塔羅與水晶主題分享</li>
                         </ul>
+                        <!-- 證書／活動紀錄照片（待照片準備好再啟用）
+                        <figure class="ab-ph">
+                            <div class="ab-ph-box" role="img" aria-label="證書與活動紀錄照片"></div>
+                            <figcaption>相關進修證書／活動紀錄</figcaption>
+                        </figure>
+                        -->
                     </div>
                 </div>
             </div>
@@ -591,8 +629,7 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
                 <li>指引，而非預言。</li>
                 <li>覺察，而非依賴。</li>
             </ul>
-            <p class="ab-poem">尊重每個人的自由意志，守護每一份信任，不製造恐懼，也不替你決定人生。</p>
-            <p class="ab-end">靜靜陪伴，溫柔指引。</p>
+            <p class="ab-poem">尊重每個人的自由意志，不製造恐懼，也不替你決定人生。</p>
         </section>
 
     </div>
