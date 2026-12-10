@@ -404,6 +404,19 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 
 .cl-page .cl-diy-btns .cl-btn { background: #51423B; border-color: #51423B; color: #fff; }
 .cl-page .cl-diy-btns .cl-btn:hover { background: #7A5F6D; border-color: #7A5F6D; color: #fff; }
+
+/* ===== 水晶 DIY 手作教室：左 4.5 : 右 5.5；右側每個項目標題在上、內文在下，保留間距 ===== */
+.cl-course dl { gap: 18px; }
+.cl-course dl div { gap: 4px; }
+.cl-course dt { font-weight: 500; }
+.cl-course dd { line-height: 1.9; overflow-wrap: anywhere; word-break: normal; line-break: strict; }
+.cl-course dd .cl-note { display: block; margin-top: 4px; font-size: 14px; color: #7A6A62; }
+@media (min-width: 900px) {
+    .cl-course { grid-template-columns: 4.5fr 5.5fr; gap: 64px; padding: 40px 0; }
+    .cl-course dl { gap: 22px; }
+}
+.cl-course-main p, .cl-course dd { text-wrap: pretty; }
+.cl-course-main p { text-wrap: balance; }
 </style>
 </head>
 
@@ -622,8 +635,8 @@ if (typeof EVENTS === "undefined") {
         var v = function (t) { return t ? e(t) : '<span class="cl-todo">待補充</span>'; };
         document.getElementById("clDiyIntro").textContent = CR_DIY.intro || "";
                 box.innerHTML = CR_COURSES.map(function (c) {
-            var rows = [["課程時間", c.time], ["課程費用", c.price], ["材料是否包含", c.material], ["上課地點", c.place], ["人數限制", c.limit]]
-                .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + v(r[1]) + "</dd></div>"; }).join("");
+            var rows = [["課程時間", c.time], ["課程費用", c.price, c.priceNote], ["材料工具", c.material], ["上課地點", c.place], ["人數限制", c.limit]]
+                .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + v(r[1]) + (r[2] ? '<span class="cl-note">' + e(r[2]) + "</span>" : "") + "</dd></div>"; }).join("");
             return '<article class="cl-course"><div class="cl-course-main"><span class="cl-mode">' + e(c.mode) + "</span><h3>" + e(c.name) + "</h3><p>" + e(c.intro) + "</p><ul>" +
                 (c.learn || []).map(function (l) { return "<li>" + e(l) + "</li>"; }).join("") + "</ul></div><dl>" + rows + "</dl></article>";
         }).join("");
