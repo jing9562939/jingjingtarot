@@ -260,6 +260,18 @@ const CR_WORKS = [
     },
     {
         category: "水晶素串",
+        name: "仙女海藍寶 (Aquamarine) 7mm",
+        price: "NT$ 1,390",
+        status: "現貨",
+        info: "嚴選高淨度水潤晶體，呈現低飽和度的清透仙女淡藍色澤，質感輕盈顯白",
+        image: "45.jpg",
+        material: "天然海藍寶 (Aquamarine)",
+        concept: "不同於濃烈張揚的寶石色澤，仙女海藍寶帶著如同晨霧散去後的微光淡藍，低調卻自帶仙氣。我們希望透過這樣純淨無瑕的晶體，陪伴你在忙碌的生活與人際對話中，卸下緊繃與焦慮，用最從容、真誠的語氣表達自我，成為既溫柔又有力量的存在",
+        size: "手圍 15cm (可調手圍)",
+        orderUrl: ""
+    },
+    {
+        category: "水晶素串",
         name: "藍托帕 (Blue Topaz) 7mm",
         price: "NT$ 3,900",
         status: "現貨",
