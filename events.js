@@ -68,6 +68,11 @@ const EVENTS = [
         note: "歡迎線上預約。",
         link: "https://cal.com/jing9562939/15min?user=jing9562939", linkText: "線上預約"
     },
+    {
+        start: "2027-01-26", type: "course",
+        title: "進修",
+        time: "18:00–22:00", place: "線上課程"
+    },
 ];
 
 
