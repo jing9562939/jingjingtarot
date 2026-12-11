@@ -540,6 +540,38 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 @media (min-width: 900px) {
     .ab-story { grid-template-columns: 1fr 420px; gap: 56px; align-items: center; }
 }
+
+/* ===== 關於我：三區塊統一「左文右圖」，圖片與文字上下切齊；手機版上下單欄 ===== */
+.ab-wrap { padding-bottom: 72px; }
+.ab2-sec { display: grid; gap: 28px; align-items: stretch; padding: 0 0 64px; }
+.ab2-sec:last-child { padding-bottom: 0; }
+.ab2-text { display: flex; flex-direction: column; justify-content: center; }
+.about-page .ab2-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 24px; }
+.about-page .ab2-head h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: 2px; line-height: 1.5; color: #51423B; }
+.about-page .ab2-head span { font-size: 12px; letter-spacing: 3px; color: #8E7F76; text-transform: uppercase; }
+.about-page .ab2-big { margin: 0 0 18px; font-size: 20px; line-height: 1.7; letter-spacing: 2px; color: #51423B; }
+.about-page .ab2-p { margin: 0 0 16px; font-size: 15.5px; line-height: 1.95; color: #6B5B53; text-wrap: pretty; }
+.about-page .ab2-p:last-child { margin-bottom: 0; }
+.about-page .ab2-three { list-style: none; margin: 0 0 22px; padding: 0; }
+.about-page .ab2-three li { margin: 0; font-size: 20px; line-height: 1.95; letter-spacing: 2px; color: #51423B; }
+/* 圖片：三張統一圓角、同寬；高度與左側文字區切齊 */
+.ab2-fig { position: relative; margin: 0; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #E3D7CA; border-radius: 12px; background: #EDE5DB; box-shadow: 0 8px 24px rgba(81, 66, 59, 0.08); }
+.ab2-fig img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.ab2-fig.fig-story img { object-position: center 72%; }
+/* 圖片尚未上傳：不顯示圖片區，文字維持在左欄寬度 */
+.ab2-sec.no-img .ab2-fig { display: none; }
+/* 經歷：條列與年份 */
+.about-page .ab-row .ab-years li strong { font-weight: 600; color: #51423B; }
+@media (min-width: 900px) {
+    .ab-wrap { padding-bottom: 96px; }
+    .ab2-sec { grid-template-columns: 6fr 4fr; gap: 56px; padding-bottom: 96px; }
+    .ab2-fig { aspect-ratio: auto; min-height: 320px; }
+    .ab2-sec.no-img { grid-template-columns: 6fr 4fr; }
+    .about-page .ab2-head h2 { font-size: 26px; }
+    .about-page .ab2-big { font-size: 24px; }
+    .about-page .ab2-three li { font-size: 22px; }
+    .ab-row { grid-template-columns: 110px 1fr; }
+}
 </style>
 </head>
 
@@ -566,70 +598,73 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 
     <div class="ab-wrap">
 
-        <!-- 我的故事（左文右圖） -->
-        <section class="ab-sec ab-story" aria-labelledby="ab-story">
-            <div class="ab-story-text">
-                <div class="ab-head"><h2 id="ab-story">我的故事</h2><span>Story</span></div>
-                <p class="ab-big">靖靖，是靜靜的陪伴。</p>
-                <p class="ab-poem">聆聽你的故事，理解你的感受，<br>陪你看見內心真正的答案。</p>
-                <p class="ab-poem">讓塔羅成為溫柔的力量，<br>願每一次相遇，都帶著善意與平靜。</p>
+        <!-- 三區塊統一：左文右圖。圖片放 images/about/（story.jpg、trophy.jpg、philosophy.jpg），未上傳的圖片區自動隱藏 -->
+        <section class="ab2-sec" aria-labelledby="ab-story">
+            <div class="ab2-text">
+                <div class="ab2-head"><h2 id="ab-story">我的故事</h2><span>Story</span></div>
+                <p class="ab2-big">靖靖，是靜靜的陪伴。</p>
+                <p class="ab2-p">在忙碌與紛擾的日常裡，我們常常忘了停下來聽聽自己的聲音。取名「靖靖」，是希望成為一個能讓你卸下防備、安心說話的角落。</p>
+                <p class="ab2-p">透過塔羅的引導，我會靜靜聆聽你的故事、理解你的感受，不替你做決定，而是陪你梳理思緒，看見內心真正想要的答案。</p>
+                <p class="ab2-p">除了牌卡對話，我也將這份溫柔延伸至天然水晶設計，為你挑選契合當下心境的礦石。願每一次的相遇與陪伴，都能化為日常裡平靜而堅定的力量。</p>
             </div>
-            <figure class="ab-photo">
-                <img src="images/jingjing.jpg" alt="靖靖塔羅 靖靖的形象照" width="1086" height="1448" decoding="async">
+            <figure class="ab2-fig fig-story">
+                <img src="images/about/story.jpg" alt="靖靖塔羅 靖靖的大頭照" width="1200" height="900" decoding="async"
+                     onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='images/jingjing.jpg';}else{this.closest('.ab2-sec').classList.add('no-img');}">
             </figure>
         </section>
 
-        <!-- 經歷 -->
-        <section class="ab-sec" aria-labelledby="ab-exp">
-            <div class="ab-head"><h2 id="ab-exp">經歷</h2><span>Experience</span></div>
-            <div class="ab-rows">
-                <div class="ab-row">
-                    <b>塔羅學習</b>
-                    <div>
+        <section class="ab2-sec" aria-labelledby="ab-exp">
+            <div class="ab2-text">
+                <div class="ab2-head"><h2 id="ab-exp">經歷</h2><span>Experience</span></div>
+                <div class="ab-rows">
+                    <div class="ab-row">
+                        <b>進修學習</b>
                         <ul class="ab-dots">
                             <li>2023 年起師承寶咖咖老師，於中國文化大學推廣教育部（高雄）進修</li>
-                            <li>進修領域：偉特塔羅、生命靈數、OH 卡、解夢、天使神諭卡、光天使靈氣、元辰宮等</li>
+                            <li>進修領域：偉特塔羅、生命靈數、OH卡、占星骰子、解夢、天使神諭卡、光天使靈氣、元辰宮等</li>
+                            <li>2026 年起師承廖家敏老師，於台南愛蘋果進修水晶相關知識</li>
                         </ul>
                     </div>
-                </div>
-                <div class="ab-row">
-                    <b>服務經歷</b>
-                    <div>
-                        <ol class="ab-tl">
-                            <li><i>2023</i><span>開啟一對一塔羅占卜服務，累積個案諮詢經驗</span></li>
-                            <li><i>2024</i><span>拓展線上遠距占卜，參與高雄在地文創市集擺攤</span></li>
-                            <li><i>2025 – 至今</i><span>結合天然水晶設計與手作教學，提供全方位心靈陪伴</span></li>
-                        </ol>
+                    <div class="ab-row">
+                        <b>服務經歷</b>
+                        <ul class="ab-dots ab-years">
+                            <li><strong>2023</strong>：開啟免費塔羅占卜服務</li>
+                            <li><strong>2024</strong>：拓展線上遠距占卜</li>
+                            <li><strong>2025</strong>：參與高雄在地文創市集擺攤</li>
+                            <li><strong>2026 – 至今</strong>：結合天然水晶設計與手作教學，提供全方位心靈陪伴</li>
+                        </ul>
                     </div>
-                </div>
-                <div class="ab-row">
-                    <b>多元發展</b>
-                    <div class="ab-dev ab-dev--solo">
+                    <div class="ab-row">
+                        <b>多元發展</b>
                         <ul class="ab-dots">
                             <li>天然水晶客製設計</li>
                             <li>水晶 DIY 手作教學體驗</li>
                             <li>塔羅與水晶主題分享</li>
                         </ul>
-                        <!-- 證書／活動紀錄照片（待照片準備好再啟用）
-                        <figure class="ab-ph">
-                            <div class="ab-ph-box" role="img" aria-label="證書與活動紀錄照片"></div>
-                            <figcaption>相關進修證書／活動紀錄</figcaption>
-                        </figure>
-                        -->
                     </div>
                 </div>
             </div>
+            <figure class="ab2-fig">
+                <img src="images/about/trophy.jpg" alt="進修結業證書與品牌活動紀錄" width="900" height="1200" loading="lazy" decoding="async"
+                     onerror="this.closest('.ab2-sec').classList.add('no-img')">
+            </figure>
         </section>
 
-        <!-- 品牌理念 -->
-        <section class="ab-sec" aria-labelledby="ab-phil">
-            <div class="ab-head"><h2 id="ab-phil">品牌理念</h2><span>Our Philosophy</span></div>
-            <ul class="ab-three">
-                <li>陪伴，而非主導。</li>
-                <li>指引，而非預言。</li>
-                <li>覺察，而非依賴。</li>
-            </ul>
-            <p class="ab-poem">尊重每個人的自由意志，不製造恐懼，也不替你決定人生。</p>
+        <section class="ab2-sec" aria-labelledby="ab-phil">
+            <div class="ab2-text">
+                <div class="ab2-head"><h2 id="ab-phil">品牌理念</h2><span>Our Philosophy</span></div>
+                <ul class="ab2-three">
+                    <li>陪伴，而非主導。</li>
+                    <li>指引，而非預言。</li>
+                    <li>覺察，而非依賴。</li>
+                </ul>
+                <p class="ab2-p">我相信每一次的占卜與礦石相遇，都不是為了給出標準答案，而是陪你把混亂的思緒攤開，重新看見自己內在的力量。</p>
+                <p class="ab2-p">尊重每個人的自由意志，守護每一份信任。在這裡，我們不製造恐懼，也不替你決定人生——只願在你需要時，靜靜陪伴，溫柔指引。</p>
+            </div>
+            <figure class="ab2-fig">
+                <img src="images/about/philosophy.jpg" alt="靖靖塔羅 品牌理念" width="1200" height="900" loading="lazy" decoding="async"
+                     onerror="this.closest('.ab2-sec').classList.add('no-img')">
+            </figure>
         </section>
 
     </div>
