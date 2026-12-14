@@ -73,6 +73,13 @@ const EVENTS = [
         title: "進修",
         time: "18:00–22:00", place: "線上課程"
     },
+    {
+        start: "2027-04-18", type: "course",
+        title: "簡單學會生命靈數",
+        time: "14:00–17:00",
+        status: "招生中",
+        link: "https://forms.gle/f55fMzjYhHeVtC1M8", linkText: "立即報名"
+    },
 ];
 
 
@@ -86,7 +93,7 @@ const EVENTS = [
    ※ 招生結束就把那一組刪掉或前面加 // 。
 ===================================================== */
 const NEWS = [
-    { tag: "課程招生", title: "簡單學會生命靈數", note: "3月招生中", link: "", linkText: "" },
+    { tag: "課程招生", title: "簡單學會生命靈數", note: "4/18（日）14:00–17:00・招生中", link: "https://forms.gle/f55fMzjYhHeVtC1M8", linkText: "立即報名" },
 ];
 
 /* ---------- 以下為共用小工具，不需要修改 ---------- */

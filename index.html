@@ -695,7 +695,8 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 /* 最新消息輪播：讀取 events.js 裡接下來最近的行程（已結束的不顯示） */
 (function () {
     var track = document.getElementById("hlTrack"), dots = document.getElementById("hlDots"), box = document.getElementById("hl");
-    var list = (typeof EVENTS !== "undefined") ? upcomingEvents(99).filter(function (ev) { return ev.type !== "trip"; }).slice(0, 5) : [];
+    var newsLinks = (typeof NEWS !== "undefined" ? NEWS : []).map(function (n) { return n.link; }).filter(Boolean);
+    var list = (typeof EVENTS !== "undefined") ? upcomingEvents(99).filter(function (ev) { return ev.type !== "trip" && newsLinks.indexOf(ev.link) < 0; }).slice(0, 5) : [];
     var news = (typeof NEWS !== "undefined" ? NEWS : []).map(function (n) {
         return '<div class="home-hl-date"><span class="home-hl-tag t-enroll">' + esc(n.tag || "最新消息") + '</span></div>' +
                '<div class="home-hl-title">' + esc(n.title) + '</div>' +
