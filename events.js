@@ -69,6 +69,11 @@ const EVENTS = [
         link: "https://cal.com/jing9562939/15min?user=jing9562939", linkText: "線上預約"
     },
     {
+        start: "2027-01-01", end: "2027-01-02", type: "market",
+        title: "塔羅占卜擺攤",
+        time: "15:00–18:00", place: "台南趣淘漫旅"
+    },
+    {
         start: "2027-01-26", type: "course",
         title: "進修",
         time: "18:00–22:00", place: "線上課程"
