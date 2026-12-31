@@ -585,6 +585,21 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
     .pg-page .tc-notice h2 { font-size: 26px; }
     .tc-notice-list li { padding: 16px 0; }
 }
+
+/* ===== 生命靈數合盤（he- 前綴，獨立於其他功能） ===== */
+.he-form { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: center; align-items: flex-end; margin: 18px 0 8px; font-size: 15px; color: #51423B; }
+.he-form .he-field { display: grid; gap: 6px; justify-items: center; }
+.he-form input[type=date] { padding: 10px 16px; border: 1px solid #E6DBD0; border-radius: 30px; background: rgba(255,253,249,0.9); color: #5f5a55; font-size: 15px; font-family: inherit; outline: none; }
+.he-form input[type=date]:focus { border-color: #A58A94; }
+.he-result { max-width: 900px; margin: 26px auto 0; }
+.he-boards { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.he-who { text-align: center; margin: 0 0 12px; font-size: 18px; font-weight: 500; letter-spacing: 3px; color: #51423B; }
+.he-who small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; letter-spacing: 1px; color: #7A6A62; }
+.he-board .nine { max-width: 380px; margin: 0 auto; }
+.he-facts { margin: 14px auto 0; max-width: 380px; padding: 0; font-size: 14px; color: #7A6A62; text-align: center; line-height: 1.9; }
+.he-facts b { font-weight: 500; color: #51423B; letter-spacing: 1px; margin-left: 4px; }
+.he-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+@media (max-width: 800px) { .he-boards { grid-template-columns: 1fr; gap: 34px; } }
 </style>
 </head>
 
@@ -734,6 +749,34 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
                 <summary>流年計算邏輯與說明</summary>
                 <div class="ln-notes-body" id="lnNotesBody"></div>
             </details>
+        </div>
+    </div>
+
+
+    <!-- ⑤ 生命靈數合盤（獨立功能） -->
+    <div id="viewHe" class="draw-wrap" hidden>
+        <div class="crumb">生命靈數</div>
+        <h2 class="draw-title">生命靈數合盤</h2>
+        <div class="top-controls">
+            <button class="btn ghost" id="heBack">返回線上抽牌</button>
+        </div>
+        <p class="n-hint">輸入你和對方的出生年月日（西元），就能並排看到兩個人的九宮格。資料只會在你的瀏覽器裡計算，不會上傳。</p>
+
+        <div class="he-form">
+            <div class="he-field"><label for="heMe">我的出生日期</label><input type="date" id="heMe" min="1900-01-01"></div>
+            <div class="he-field"><label for="heOther">對方的出生日期</label><input type="date" id="heOther" min="1900-01-01"></div>
+            <button class="btn" id="heCalc">開始合盤</button>
+        </div>
+        <div class="n-msg" id="heMsg" aria-live="polite"></div>
+
+        <div id="heResult" class="he-result" hidden>
+            <div class="he-boards">
+                <div class="he-board"><h3 class="he-who">我<small id="heMeDate"></small></h3><div class="nine" id="heMeNine"></div><p class="he-facts" id="heMeFacts"></p></div>
+                <div class="he-board"><h3 class="he-who">對方<small id="heOtherDate"></small></h3><div class="nine" id="heOtherNine"></div><p class="he-facts" id="heOtherFacts"></p></div>
+            </div>
+            <div class="nlegend" id="heLegend"></div>
+            <p class="n-note">數字外面的圈數，就是這個數字出現的次數；空缺的數字沒有圈。虛線是數字之間的連線。</p>
+            <div class="he-actions"><button class="btn ghost" id="heAgain">重新計算</button></div>
         </div>
     </div>
 
@@ -1788,6 +1831,59 @@ show("select");
         };
     }
     addEntry(); bind();
+})();
+
+/* =====================================================
+   生命靈數合盤（獨立功能）：沿用「希臘生命靈數」的計算與九宮格圖，並排顯示兩個人
+===================================================== */
+(function () {
+    var g = function (id) { return document.getElementById(id); };
+    function addEntry() {
+        var rows = document.querySelectorAll(".deck-row");
+        for (var i = 0; i < rows.length; i++) {
+            var nm = rows[i].querySelector(".deck-name");
+            if (nm && nm.textContent.indexOf("生命靈數") === 0) {
+                var b = document.createElement("button");
+                b.className = "spread-btn";
+                b.innerHTML = "<span>生命靈數合盤</span><small>輸入雙方生日</small>";
+                b.onclick = function () { views.he = g("viewHe"); g("heMsg").textContent = ""; g("heResult").hidden = true; show("he"); };
+                rows[i].querySelector(".spread-btns").appendChild(b);
+                return;
+            }
+        }
+    }
+    function parse(v) {
+        if (!v) return null;
+        var a = v.split("-").map(Number), y = a[0], m = a[1], d = a[2], t = new Date(y, m - 1, d);
+        if (y < 1900 || t > new Date() || t.getMonth() !== m - 1 || t.getDate() !== d) return false;
+        return [y, m, d];
+    }
+    function facts(n) {
+        return "生命靈數<b>" + n.life + "</b>　星座數<b>" + n.zNum + "</b>（" + n.zName + "）<br>先天數<b>" + n.inborn.join("、") + "</b>";
+    }
+    function fill(prefix, n) {
+        g(prefix + "Date").textContent = fmtBirth(n);
+        g(prefix + "Nine").innerHTML = nineSvg(n);
+        g(prefix + "Facts").innerHTML = facts(n);
+    }
+    function onCalc() {
+        var msg = g("heMsg"), a = parse(g("heMe").value), b = parse(g("heOther").value);
+        if (a === null || b === null) { msg.textContent = "請先選擇雙方的出生日期。"; g("heResult").hidden = true; return; }
+        if (a === false || b === false) { msg.textContent = "日期看起來不太對，請再確認一次。"; g("heResult").hidden = true; return; }
+        msg.textContent = "";
+        fill("heMe", calcNumerology(a[0], a[1], a[2]));
+        fill("heOther", calcNumerology(b[0], b[1], b[2]));
+        g("heLegend").innerHTML = g("nLegend").innerHTML || (
+            '<span><i style="color:' + RING.inborn + '"></i>先天數</span><span><i style="color:' + RING.talent + '"></i>天賦數</span>' +
+            '<span><i style="color:' + RING.life + '"></i>命數</span><span><i style="color:' + RING.zodiac + '"></i>星座數</span>');
+        g("heResult").hidden = false;
+        setTimeout(function () { g("heResult").scrollIntoView({ behavior: "smooth", block: "start" }); }, 100);
+    }
+    g("heCalc").onclick = onCalc;
+    ["heMe", "heOther"].forEach(function (id) { g(id).addEventListener("keydown", function (e) { if (e.key === "Enter") onCalc(); }); });
+    g("heBack").onclick = function () { show("select"); };
+    g("heAgain").onclick = function () { g("heResult").hidden = true; g("heMe").value = ""; g("heOther").value = ""; window.scrollTo({ top: 0, behavior: "smooth" }); };
+    addEntry();
 })();
 </script>
 
