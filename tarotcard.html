@@ -675,7 +675,7 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
             </div>
             <div class="nlegend" id="heLegend"></div>
             <p class="n-note">數字外面的圈數，就是這個數字出現的次數；空缺的數字沒有圈。虛線是數字之間的連線。</p>
-            <div class="he-actions"><button class="btn ghost" id="heAgain">重新計算</button></div>
+            <div class="he-actions"><button class="btn ghost" id="heImg">儲存／分享圖片</button><button class="btn ghost" id="heAgain">重新計算</button></div>
         </div>
     </div>
 
@@ -1751,6 +1751,64 @@ show("select");
             }
         }
     }
+    var heState = null;
+    /* 合盤圖片：兩個九宮格並排（沿用希臘生命靈數圖片的畫法） */
+    function heCanvas(pair) {
+        var W = 1440, FONT = '"Noto Sans TC","Microsoft JhengHei",sans-serif', SERIF = 'Georgia,"Times New Roman",serif';
+        var GS = 600, PAD = 100, GAPX = 40, GY = 360, K = GS / 300, who = ["我", "對方"];
+        var LY = GY + GS + 150, H = LY + 150;
+        var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#FAF7F2"; ctx.fillRect(0, 0, W, H);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#51423B"; ctx.font = "500 50px " + FONT; ctx.fillText("靖靖塔羅", W / 2, 95);
+        ctx.fillStyle = "#7A5F6D"; ctx.font = "24px " + FONT; ctx.fillText("JingJing Tarot", W / 2, 135);
+        ctx.fillStyle = "#51423B"; ctx.font = "32px " + FONT; ctx.fillText("生命靈數合盤", W / 2, 195);
+        pair.forEach(function (n, p) {
+            var GX = PAD + p * (GS + GAPX), cx0 = GX + GS / 2;
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#51423B"; ctx.font = "500 34px " + FONT; ctx.fillText(who[p], cx0, 262);
+            ctx.fillStyle = "#7A6A62"; ctx.font = "24px " + FONT; ctx.fillText(fmtBirth(n), cx0, 304);
+            ctx.fillStyle = "#FFFFFF"; roundPath(ctx, GX, GY, GS, GS, 24); ctx.fill();
+            ctx.strokeStyle = "#E6DBD0"; ctx.lineWidth = 3;
+            [1, 2].forEach(function (k) {
+                ctx.beginPath(); ctx.moveTo(GX + k * GS / 3, GY); ctx.lineTo(GX + k * GS / 3, GY + GS); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(GX, GY + k * GS / 3); ctx.lineTo(GX + GS, GY + k * GS / 3); ctx.stroke();
+            });
+            ctx.lineWidth = 4; roundPath(ctx, GX, GY, GS, GS, 24); ctx.stroke();
+            ctx.setLineDash([14, 11]); ctx.strokeStyle = "#8d8d8d"; ctx.lineWidth = 4;
+            n.edges.forEach(function (e) {
+                var c1 = cellCenter(e[0]), c2 = cellCenter(e[1]);
+                ctx.beginPath(); ctx.moveTo(GX + c1[0] * K, GY + c1[1] * K); ctx.lineTo(GX + c2[0] * K, GY + c2[1] * K); ctx.stroke();
+            });
+            ctx.setLineDash([]);
+            for (var num = 1; num <= 9; num++) {
+                var c = cellCenter(num);
+                ringGeometry(n.counts[num]).forEach(function (r, i) {
+                    ctx.beginPath(); ctx.arc(GX + c[0] * K, GY + c[1] * K, r * K, 0, Math.PI * 2);
+                    ctx.strokeStyle = n.rings[num][i]; ctx.lineWidth = 5.5; ctx.stroke();
+                });
+                ctx.fillStyle = "#a8655a"; ctx.font = "62px " + SERIF; ctx.textBaseline = "middle";
+                ctx.fillText(String(num), GX + c[0] * K, GY + c[1] * K + 3); ctx.textBaseline = "alphabetic";
+            }
+            ctx.fillStyle = "#7A6A62"; ctx.font = "24px " + FONT;
+            ctx.fillText("生命靈數 " + n.life + "　星座數 " + n.zNum + "（" + n.zName + "）", cx0, GY + GS + 46);
+            ctx.fillText("先天數 " + n.inborn.join("、"), cx0, GY + GS + 84);
+        });
+        var legend = [["先天數", RING.inborn], ["天賦數", RING.talent], ["命數", RING.life], ["星座數", RING.zodiac]];
+        ctx.font = "24px " + FONT;
+        var lw = legend.map(function (l) { return 30 + ctx.measureText(l[0]).width; }), lgap = 36;
+        var lt = lw.reduce(function (a, b) { return a + b; }, 0) + lgap * 3, lx = (W - lt) / 2;
+        ctx.textAlign = "left";
+        legend.forEach(function (l, i) {
+            ctx.beginPath(); ctx.arc(lx + 10, LY + 4, 10, 0, Math.PI * 2); ctx.strokeStyle = l[1]; ctx.lineWidth = 5; ctx.stroke();
+            ctx.fillStyle = "#7A6A62"; ctx.fillText(l[0], lx + 28, LY + 12); lx += lw[i] + lgap;
+        });
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#9c948b"; ctx.font = "22px " + FONT;
+        ctx.fillText(new Date().toLocaleDateString("zh-TW") + "　｜　數字是陪你認識彼此的另一個角度。", W / 2, H - 50);
+        return cv;
+    }
     function parse(v) {
         if (!v) return null;
         var a = v.split("-").map(Number), y = a[0], m = a[1], d = a[2], t = new Date(y, m - 1, d);
@@ -1770,16 +1828,26 @@ show("select");
         if (a === null || b === null) { msg.textContent = "請先選擇雙方的出生日期。"; g("heResult").hidden = true; return; }
         if (a === false || b === false) { msg.textContent = "日期看起來不太對，請再確認一次。"; g("heResult").hidden = true; return; }
         msg.textContent = "";
-        fill("heMe", calcNumerology(a[0], a[1], a[2]));
-        fill("heOther", calcNumerology(b[0], b[1], b[2]));
+        var na = calcNumerology(a[0], a[1], a[2]), nb = calcNumerology(b[0], b[1], b[2]);
+        fill("heMe", na);
+        fill("heOther", nb);
         g("heLegend").innerHTML = g("nLegend").innerHTML || (
             '<span><i style="color:' + RING.inborn + '"></i>先天數</span><span><i style="color:' + RING.talent + '"></i>天賦數</span>' +
             '<span><i style="color:' + RING.life + '"></i>命數</span><span><i style="color:' + RING.zodiac + '"></i>星座數</span>');
+        heState = [na, nb];
         g("heResult").hidden = false;
         setTimeout(function () { g("heResult").scrollIntoView({ behavior: "smooth", block: "start" }); }, 100);
     }
     g("heCalc").onclick = onCalc;
     ["heMe", "heOther"].forEach(function (id) { g(id).addEventListener("keydown", function (e) { if (e.key === "Enter") onCalc(); }); });
+    g("heImg").onclick = async function () {
+        var btn = g("heImg");
+        if (!heState) return;
+        btn.disabled = true; btn.textContent = "圖片產生中⋯";
+        try { await showCanvasModal(heCanvas(heState), "jingjing-numerology-compare.png", "靖靖塔羅 生命靈數合盤"); }
+        catch (e) { alert("圖片產生失敗，請改用手機截圖。"); }
+        btn.disabled = false; btn.textContent = "儲存／分享圖片";
+    };
     g("heBack").onclick = function () { show("select"); };
     g("heAgain").onclick = function () { g("heResult").hidden = true; g("heMe").value = ""; g("heOther").value = ""; window.scrollTo({ top: 0, behavior: "smooth" }); };
     addEntry();
