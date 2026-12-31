@@ -131,29 +131,6 @@ nav a[aria-current="page"] { background: #eee6dc; color: #59534d; }
 
 
 /* ---------- 頁面主視覺（內頁） ---------- */
-.page-hero {
-    min-height: 360px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 70px 20px;
-    background: radial-gradient(circle at 50% 30%, #fffdf9 0%, #f8f3ec 55%, #eee7dd 100%);
-}
-.page-hero-content { max-width: 760px; }
-.page-symbol { font-size: 40px; margin-bottom: 12px; }
-.page-hero h1 {
-    margin: 0;
-    font-size: 42px;
-    font-weight: 400;
-    letter-spacing: 5px;
-    color: var(--text-heading);
-}
-.page-hero .english { margin-top: 5px; font-size: 15px; letter-spacing: 4px; color: #9b938a; }
-.page-line { width: 60px; height: 1px; background: #bdb3a8; margin: 25px auto; }
-.page-hero p { margin: 0; font-size: 15px; color: #918980; }
-
-
 /* ---------- 共用區塊 ---------- */
 .section { max-width: var(--max-width); margin: auto; padding: 85px 25px; }
 
@@ -207,10 +184,6 @@ footer .copyright { font-size: 11px; color: #9c948b; }
     nav { gap: 2px; }
     nav a { font-size: 13px; padding: 6px 8px; }
 
-    .page-hero { min-height: 320px; padding: 60px 20px; }
-    .page-hero h1 { font-size: 34px; letter-spacing: 3px; }
-    .page-hero .english { font-size: 13px; }
-
     .section { padding: 65px 20px; }
     .section-title { margin-bottom: 35px; }
 }
@@ -224,11 +197,10 @@ footer .copyright { font-size: 11px; color: #9c948b; }
 
 
 /* ---------- 行程類別標籤（首頁「最新公告」與課程訊息頁共用） ---------- */
-.tag { display: inline-block; padding: 1px 12px; border-radius: 20px; font-size: 12px; line-height: 1.7; white-space: nowrap; }
-.tag.market { background: #f0dccb; color: #8a5a3a; }   /* 擺攤 */
-.tag.study  { background: #dfe3f0; color: #56608a; }   /* 進修 */
-.tag.teach  { background: #dbe6d8; color: #4f6b4a; }   /* 教學 */
-.tag.trip   { background: #f2dde0; color: #94505a; }   /* 員工旅遊 */
+/* 擺攤 */
+/* 進修 */
+/* 教學 */
+/* 員工旅遊 */
 
 
 /* ---------- 頁尾 LINE / Instagram 圖示（只影響頁尾） ---------- */
@@ -254,29 +226,13 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 .pd-page ul, .pd-page ol { margin: 0; padding: 0; list-style: none; }
 .pd-page a:focus-visible, .pd-page button:focus-visible { outline: 3px solid var(--d-mauve-dark); outline-offset: 3px; border-radius: 8px; }
 .pd-wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-.pd-eyebrow { display: block; font-size: 13px; letter-spacing: 3px; color: var(--d-mauve-dark); }
 .pd-todo { display: inline-block; padding: 0 10px; border-radius: 999px; font-size: 12px; line-height: 1.8; background: #F3E3E6; color: #94505A; }
 .pd-section { scroll-margin-top: 90px; }
 
 /* ---------- 按鈕 ---------- */
-.pd-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.pd-btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 11px 26px; border-radius: 999px;
-    font-size: 15px; letter-spacing: 1px; font-family: inherit; cursor: pointer; border: 1px solid var(--d-brown);
-    transition: transform 0.3s, background 0.3s, box-shadow 0.3s, color 0.3s;
-}
-.pd-btn--main { background: var(--d-brown); color: #fff; }
-.pd-btn--main:hover { background: #3d322c; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(81,66,59,0.22); }
-.pd-btn--sub { background: rgba(255,255,255,0.7); color: var(--d-brown); border-color: var(--d-mauve); }
-.pd-btn--sub:hover { background: #fff; border-color: var(--d-mauve-dark); transform: translateY(-2px); }
-.pd-btn--block { width: 100%; }
-
 /* ---------- 圖片（統一比例，沒有圖片時顯示占位框） ---------- */
 .pd-img { position: relative; overflow: hidden; border-radius: 18px; background: linear-gradient(160deg, #f3ebe2, #e6d9cc); }
 .pd-img--45 { aspect-ratio: 4 / 5; }
-.pd-img--43 { aspect-ratio: 4 / 3; }
-.pd-img--11 { aspect-ratio: 1 / 1; }
-.pd-img--54 { aspect-ratio: 5 / 4; }
 .pd-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pd-img .pd-ph {
     display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -294,36 +250,9 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 
 /* ---------- 1. 主視覺 ---------- */
 @keyframes pd-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.pd-hero { background: linear-gradient(160deg, var(--d-cream) 0%, var(--d-tea) 160%); padding: 38px 0 44px; overflow: hidden; }
-.pd-hero .pd-wrap { display: grid; gap: 28px; }
-.pd-hero-text { animation: pd-rise 0.8s ease both; }
-.pd-hero h1 { margin: 10px 0 8px; font-size: 28px; letter-spacing: 2px; line-height: 1.5; }
-.pd-hero-sub { font-size: 15.5px; letter-spacing: 4px; color: var(--d-soft); }
-.pd-hero .pd-btns { margin-top: 24px; }
-.pd-hero-img { animation: pd-rise 1s 0.15s ease both; box-shadow: 0 20px 44px rgba(81,66,59,0.14); }
-
 /* ---------- 2. 三大入口（圖片卡片） ---------- */
-.pd-entry { padding: 44px 0 20px; }
-.pd-entry-grid { display: grid; gap: 14px; }
-.pd-entry-card { display: block; background: #fff; border: 1px solid var(--d-line); border-radius: 20px; overflow: hidden; box-shadow: 0 6px 20px rgba(81,66,59,0.06); transition: transform 0.3s, box-shadow 0.3s; }
-.pd-entry-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(81,66,59,0.12); }
-.pd-entry-card .pd-img { border-radius: 0; aspect-ratio: 16 / 9; }
-.pd-entry-body { padding: 14px 18px 18px; }
-.pd-entry-body h3 { font-size: 19px; letter-spacing: 1px; }
-.pd-entry-body p { margin-top: 2px; font-size: 14.5px; color: var(--d-soft); }
-
 /* ---------- 3. 水晶商品 ---------- */
 .pd-shop { padding: 56px 0 64px; }
-.pd-filter { display: grid; gap: 12px; margin-bottom: 22px; }
-.pd-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.pd-filter-label { flex: none; width: 36px; font-size: 13px; letter-spacing: 1px; color: var(--d-mauve-dark); }
-.pd-chip {
-    display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px; font-size: 14px; letter-spacing: 1px; font-family: inherit;
-    cursor: pointer; background: rgba(255,255,255,0.8); color: var(--d-brown); border: 1px solid var(--d-line); transition: 0.25s;
-}
-.pd-chip:hover { border-color: var(--d-mauve); background: #fff; }
-.pd-chip[aria-pressed="true"] { background: var(--d-brown); border-color: var(--d-brown); color: #fff; }
-.pd-sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(81,66,59,0.25); flex: none; }
 .pd-count { margin: 0 0 16px; font-size: 13.5px; color: var(--d-soft); letter-spacing: 1px; }
 .pd-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .pd-item { display: flex; flex-direction: column; text-align: left; padding: 0; background: none; border: 0; font-family: inherit; color: inherit; cursor: pointer; }
@@ -331,50 +260,10 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 .pd-item:hover .pd-img { box-shadow: 0 14px 30px rgba(81,66,59,0.16); transform: translateY(-3px); }
 .pd-item-name { margin-top: 10px; font-size: 15.5px; line-height: 1.5; color: var(--d-brown); }
 .pd-item-price { margin-top: 2px; font-size: 15px; color: var(--d-brown); letter-spacing: 0.5px; }
-.pd-item-info { margin-top: 2px; font-size: 13.5px; line-height: 1.6; color: var(--d-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.pd-dots { display: flex; gap: 4px; margin-top: 6px; }
 .pd-empty { grid-column: 1 / -1; padding: 34px 20px; text-align: center; font-size: 14.5px; color: var(--d-soft); background: #fff; border: 1px dashed var(--d-mauve); border-radius: 18px; }
-.pd-shop-more { margin-top: 28px; text-align: center; font-size: 14.5px; color: var(--d-soft); }
-.pd-shop-more a { margin-left: 6px; color: var(--d-mauve-dark); border-bottom: 1px solid var(--d-mauve); }
-
 /* ---------- 4. DIY 手作教室 ---------- */
-.pd-diy { background: var(--d-milk); padding: 60px 0; }
-.pd-diy-main { display: grid; gap: 22px; align-items: center; }
-.pd-forms { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
-.pd-form { padding: 5px 16px; border-radius: 999px; font-size: 14px; letter-spacing: 1px; background: #fff; border: 1px solid var(--d-line); color: var(--d-mauve-dark); }
-.pd-diy-text h2 { font-size: 26px; letter-spacing: 2px; line-height: 1.5; }
-.pd-diy-text .pd-en { display: block; margin-top: 2px; font-size: 13px; letter-spacing: 3px; color: var(--d-mauve-dark); text-transform: uppercase; }
-.pd-diy-text p { margin-top: 10px; font-size: 15.5px; line-height: 1.9; color: var(--d-soft); }
-.pd-link { margin-top: 16px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 28px; font-size: 14.5px; letter-spacing: 1px; font-family: inherit; color: var(--d-mauve-dark); border: 1px solid var(--d-mauve-dark); border-radius: 999px; background: transparent; cursor: pointer; transition: background 0.3s, color 0.3s; }
-.pd-link:hover { background: var(--d-mauve-dark); color: #fff; }
-.pd-students { margin-top: 40px; }
-.pd-students h3 { margin-bottom: 14px; font-size: 19px; letter-spacing: 2px; text-align: center; }
-.pd-student-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.pd-student figcaption { margin-top: 6px; font-size: 13.5px; line-height: 1.6; color: var(--d-soft); }
-.pd-student { margin: 0; }
-
 /* ---------- 5. 其他課程 ---------- */
-.pd-courses { padding: 60px 0; }
-.pd-course-grid { display: grid; gap: 14px; }
-.pd-course { display: flex; flex-direction: column; padding: 22px 20px; background: #fff; border: 1px solid var(--d-line); border-radius: 20px; box-shadow: 0 6px 20px rgba(81,66,59,0.06); }
-.pd-course h3 { font-size: 19px; letter-spacing: 1px; line-height: 1.5; }
-.pd-course p { margin-top: 6px; font-size: 14.5px; line-height: 1.8; color: var(--d-soft); flex: 1; }
-.pd-course .pd-btns { margin-top: 16px; gap: 8px; }
-.pd-course .pd-btn { min-height: 42px; padding: 8px 18px; font-size: 14.5px; flex: 1; }
-.pd-course--pkg { background: linear-gradient(160deg, #fff 0%, #F2EEF4 140%); border-color: var(--d-mauve); }
-
 /* ---------- 品牌理念與聯絡（頁尾上方） ---------- */
-.pd-brand { background: var(--d-brown); text-align: center; padding: 56px 20px; }
-.pd-brand .pd-eyebrow { color: #E6DBD0; }
-.pd-brand h2 { margin-top: 6px; font-size: 26px; letter-spacing: 3px; color: var(--d-cream); }
-.pd-brand p { margin: 10px auto 24px; max-width: 460px; font-size: 15px; line-height: 1.95; color: #E6DBD0; }
-.pd-brand .pd-btns { justify-content: center; }
-.pd-brand .pd-btn { background: var(--d-cream); color: var(--d-brown); border-color: var(--d-cream); }
-.pd-brand .pd-btn:hover { background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
-.pd-brand .pd-btn--sub { background: transparent; color: var(--d-cream); border-color: var(--d-mauve); }
-.pd-brand .pd-btn--sub:hover { background: rgba(250,247,242,0.12); box-shadow: none; }
-.pd-brand a:focus-visible { outline-color: #fff; }
-
 /* ---------- 詳細資訊視窗 ---------- */
 .pd-modal { position: fixed; inset: 0; z-index: 3000; background: rgba(60,52,45,0.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .pd-modal[hidden] { display: none; }
@@ -389,40 +278,23 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 .pd-m-dl div { display: flex; gap: 10px; }
 .pd-m-dl dt { flex: none; width: 76px; color: var(--d-mauve-dark); }
 .pd-m-dl dd { margin: 0; min-width: 0; color: var(--d-soft); }
-.pd-m-sec { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--d-line); }
-.pd-m-sec:first-of-type { margin-top: 14px; }
-.pd-m-list { margin-top: 10px; display: grid; gap: 6px; font-size: 14.5px; }
-.pd-m-list li { position: relative; padding-left: 20px; }
-.pd-m-list li::before { content: "✓"; position: absolute; left: 0; color: var(--d-mauve-dark); font-size: 12px; top: 2px; }
 .pd-m-actions { margin-top: 18px; }
 body.pd-lock { overflow: hidden; }
 
 /* ---------- 平板 ---------- */
 @media (min-width: 640px) {
-    .pd-entry-grid { grid-template-columns: repeat(3, 1fr); }
-    .pd-entry-card .pd-img { aspect-ratio: 4 / 3; }
     .pd-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .pd-student-grid { grid-template-columns: repeat(4, 1fr); }
-    .pd-course-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .pd-m-grid { grid-template-columns: 0.9fr 1.1fr; gap: 26px; }
 }
 /* ---------- 桌機 ---------- */
 @media (min-width: 900px) {
     .pd-wrap { padding: 0 25px; }
-    .pd-hero { padding: 54px 0 62px; }
-    .pd-hero .pd-wrap { grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: center; }
-    .pd-hero h1 { font-size: 40px; }
-    .pd-entry { padding: 60px 0 24px; }
     .pd-shop { padding: 72px 0 84px; }
-    .pd-head h2, .pd-diy-text h2, .pd-brand h2 { font-size: 30px; }
+    .pd-head h2{ font-size: 30px; }
     .pd-head { margin-bottom: 36px; }
     .pd-grid { gap: 26px 24px; }
     .pd-item-name { font-size: 17px; }
-    .pd-diy { padding: 84px 0; }
-    .pd-diy-main { grid-template-columns: 1.1fr 0.9fr; gap: 56px; }
-    .pd-courses { padding: 84px 0; }
-    .pd-brand { padding: 76px 25px; }
-}
+    }
 
 /* ===== 商品狀態標籤與購買須知 ===== */
 .pd-badge { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 2px 12px; border-radius: 999px; font-size: 12.5px; letter-spacing: 1px; line-height: 1.7; background: #fff; color: var(--d-brown); box-shadow: 0 2px 8px rgba(81,66,59,0.14); }
@@ -432,45 +304,7 @@ body.pd-lock { overflow: hidden; }
 .pd-item.is-sold .pd-img img { filter: grayscale(0.55); opacity: 0.72; }
 .pd-item.is-sold .pd-item-price { color: var(--d-soft); text-decoration: line-through; text-decoration-color: rgba(122,106,98,0.5); }
 .pd-m-img { position: relative; }
-.pd-m-more { margin-top: 12px; display: block; text-align: center; font-family: inherit; font-size: 14px; color: var(--d-mauve-dark); background: none; border: 0; border-bottom: 1px solid var(--d-mauve); padding: 2px 0; cursor: pointer; width: fit-content; margin-left: auto; margin-right: auto; }
-.pd-m-more:hover { color: var(--d-brown); }
-.pd-notice { margin-top: 28px; background: #fff; border: 1px solid var(--d-line); border-radius: 16px; overflow: hidden; scroll-margin-top: 90px; }
-.pd-notice summary { list-style: none; cursor: pointer; padding: 16px 52px 16px 20px; position: relative; font-size: 16px; letter-spacing: 1px; color: var(--d-brown); }
-.pd-notice summary::-webkit-details-marker { display: none; }
-.pd-notice summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 22px; line-height: 1; color: var(--d-mauve-dark); }
-.pd-notice[open] summary::after { content: "−"; }
-.pd-notice summary:focus-visible { outline: 3px solid var(--d-mauve-dark); outline-offset: -3px; }
-.pd-notice-body { padding: 0 20px 20px; display: grid; gap: 14px; }
-.pd-notice-item h4 { font-size: 14px; letter-spacing: 2px; color: var(--d-mauve-dark); margin-bottom: 4px; }
-.pd-notice-item p { font-size: 14.5px; line-height: 1.95; color: var(--d-soft); margin-bottom: 6px; }
-.pd-notice-item p:last-child { margin-bottom: 0; }
-.pd-notice summary small { display: block; margin-top: 2px; font-size: 11px; letter-spacing: 1.5px; color: var(--d-mauve-dark); }
-.pd-notice-body { padding-top: 4px; }
-.pd-notice-intro { padding: 4px 0 14px; border-bottom: 1px solid var(--d-line); }
-.pd-notice-intro b { display: block; font-size: 15.5px; font-weight: 500; letter-spacing: 1px; color: var(--d-brown); }
-.pd-notice-intro p { margin-top: 4px; font-size: 14.5px; line-height: 1.9; color: var(--d-soft); }
-.pd-notice-item h4 { font-size: 15.5px; font-weight: 500; letter-spacing: 1px; color: var(--d-brown); margin-bottom: 6px; }
-.pd-notice-no { color: var(--d-mauve-dark); letter-spacing: 2px; }
-.pd-notice-item h5 { margin: 8px 0 2px; font-size: 14px; font-weight: 500; letter-spacing: 2px; color: var(--d-mauve-dark); }
-.pd-notice-item ul { margin: 0; padding: 0 0 0 1.3em; list-style: disc; }
-.pd-notice-item li { font-size: 14.5px; line-height: 1.95; color: var(--d-soft); }
-.pd-notice-item li::marker { color: var(--d-mauve); }
-.pd-notice-item + .pd-notice-item { padding-top: 2px; }
-.pd-notice + .pd-shop-more { margin-top: 24px; }
-
 /* ===== 全站統一：頁面標題區（與首頁、關於我相同）===== */
-.pd-hero { background: linear-gradient(160deg, #FAF7F2 0%, #EEE5DC 100%); padding: 44px 0 52px; }
-.pd-hero .pd-eyebrow { color: #7A5F6D; }
-.pd-hero .pd-hero-text { text-align: left; }
-.pd-hero .pd-btns { justify-content: flex-start; }
-.pd-hero h1 { margin: 10px 0 14px; font-size: 28px; font-weight: 500; letter-spacing: 0; line-height: 1.6; color: #51423B; }
-.pd-hero .pd-hero-sub { font-size: 15.5px; letter-spacing: normal; line-height: 2; color: #7A6A62; }
-@media (min-width: 900px) {
-    .pd-hero { padding: 64px 0 72px; }
-    .pd-hero h1 { font-size: 40px; letter-spacing: 2px; }
-}
-
-
 /* ===== 商品區改版：左側多選篩選欄＋右側商品網格 ===== */
 .pd-shop-layout { display: grid; gap: 16px; align-items: start; }
 .pd-filter-toggle { width: 100%; min-height: 46px; padding: 10px 20px; font-family: inherit; font-size: 15px; letter-spacing: 2px; color: var(--d-brown); background: #fff; border: 1px solid var(--d-mauve); border-radius: 999px; cursor: pointer; transition: background 0.3s; }
@@ -495,8 +329,6 @@ body.pd-lock { overflow: hidden; }
 .pd-chk-n { color: var(--d-warm); font-size: 13.5px; }
 .pd-chk:hover .pd-chk-t { color: var(--d-brown); }
 .pd-chk input:checked + .pd-chk-t { color: var(--d-brown); }
-.pd-side-link { display: block; width: 100%; min-height: 38px; padding: 2px 2px; font-family: inherit; font-size: 14.5px; text-align: left; color: var(--d-soft); background: none; border: 0; cursor: pointer; }
-.pd-side-link:hover { color: var(--d-brown); text-decoration: underline; text-underline-offset: 4px; }
 .pd-results { min-width: 0; }
 .pd-count { margin: 0 0 14px; }
 /* 關鍵字搜尋 */
@@ -519,8 +351,6 @@ body.pd-lock { overflow: hidden; }
 .pd-item-price { margin-top: 2px; font-size: 15px; font-weight: 600; letter-spacing: 0.5px; }
 .pd-empty .pd-clear { display: inline-block; width: auto; margin-top: 10px; padding: 6px 22px; }
 
-.pd-m-sec--hl { background: var(--d-milk); border-radius: 12px; padding-left: 12px; padding-right: 12px; }
-
 @media (min-width: 720px) {
     .pd-shop-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
     .pd-filter-toggle { display: none; }
@@ -534,56 +364,10 @@ body.pd-lock { overflow: hidden; }
 }
 
 /* ===== 頁面標題區：比照服務項目（單欄靠左、下方快速前往按鈕）===== */
-.pd-hero .pd-wrap { display: block; }
-.pd-hero .pd-hero-sub { max-width: 520px; }
-.pd-tabs { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-top: 26px; }
-.pd-tabs a {
-    padding: 7px 18px; border-radius: 999px; font-size: 14px; letter-spacing: 1px; line-height: 1.6; color: var(--d-brown);
-    background: rgba(255,255,255,0.65); border: 1px solid var(--d-line); transition: background 0.3s, border-color 0.3s;
-}
-.pd-tabs a:hover { background: #fff; border-color: var(--d-mauve); }
-@media (min-width: 900px) { .pd-hero .pd-wrap { display: block; } }
-
 /* ===== 全站統一：頁面標題區（高度、位置、字級一致，以服務項目為基準）===== */
-@media (min-width: 900px) {
-    .pd-hero { box-sizing: border-box; min-height: 450px; padding: 56px 0 64px; display: flex; align-items: stretch; }
-    .pd-hero .pd-wrap { box-sizing: border-box; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 25px; min-height: 330px;
-        display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: start; }
-    .pd-hero .pd-board { align-self: center; }
-}
-
-.pd-board-head { margin-bottom: 10px; }
-.pd-board-head h2 { margin: 0; font-size: 17px; font-weight: 500; color: #51423B; letter-spacing: 2px; border-left: 3px solid #A58A94; padding-left: 10px; }
-.pd-page .pd-notice-card { background: #fff; border: 1px solid #E6DBD0; border-radius: 14px; padding: 16px 22px 16px 40px; margin: 0; font-size: 14px; color: #7A6A62; line-height: 1.9; list-style: disc; }
-.pd-notice-card li { padding: 2px 0; }
-.pd-notice-card li::marker { color: #A58A94; }
-@media (min-width: 900px) { .pd-page .pd-notice-card { font-size: 13.5px; line-height: 1.75; padding: 12px 20px 12px 36px; } }
-@media (max-width: 899px) { .pd-hero .pd-board { margin-top: 28px; } }
-.pd-hero .pd-eyebrow { display: block; margin: 0; font-size: 13px; line-height: 1.8; letter-spacing: 3px; }
-
 /* ===== 篩選即時生效（電腦版不需要「套用」按鈕）；DIY 課程卡片 ===== */
 @media (min-width: 720px) { .pd-apply { display: none; } }
-.pd-dc { margin-top: 44px; }
-.pd-dc h3 { margin-bottom: 16px; font-size: 19px; letter-spacing: 2px; text-align: center; }
-.pd-dc-grid { display: grid; gap: 14px; }
-.pd-dc-card { display: flex; flex-direction: column; padding: 22px 20px; background: #fff; border: 1px solid var(--d-line); border-radius: 20px; box-shadow: 0 6px 20px rgba(81,66,59,0.06); }
-.pd-dc-card .pd-m-tag { align-self: flex-start; }
-.pd-dc-card .pd-m-dl dt { width: 7.6em; }
-.pd-dc-card h4 { font-size: 19px; letter-spacing: 1px; line-height: 1.5; }
-.pd-dc-intro { margin-top: 6px; font-size: 14.5px; line-height: 1.8; color: var(--d-soft); }
-.pd-dc-card .pd-m-list { margin-top: 12px; }
-.pd-dc-card .pd-m-dl { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--d-line); }
-@media (min-width: 900px) { .pd-dc-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
 /* 電腦版：三張課程卡片的每一列（時間、費用、材料…）上下對齊 */
-@media (min-width: 900px) {
-  .pd-dc-grid { row-gap: 0; }
-  .pd-dc-card { display: grid; grid-row: span 10; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
-  .pd-dc-card .pd-m-dl { display: contents; }
-  .pd-dc-card .pd-m-dl > div { padding-top: 6px; }
-  .pd-dc-card .pd-m-dl > div:first-child { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--d-line); }
-  .pd-dc-card .pd-m-list { align-self: start; }
-}
-
 /* ===== 頁尾：三欄均分極簡版（class 前綴 ft-，不沿用舊的 .brand/.social/.copyright）===== */
 footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: #5A5047; padding: 56px 0 28px; text-align: left; font-size: 14px; }
 .site-footer .ft-wrap { width: calc(100% - 50px); max-width: 1050px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
@@ -617,8 +401,6 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 .pd-info-list li { display: grid; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--d-line); }
 .pd-info-list b { font-size: 15px; font-weight: 500; letter-spacing: 1px; color: var(--d-brown); }
 .pd-info-list span { font-size: 14.5px; line-height: 1.9; color: var(--d-soft); }
-.pd-page .pd-info-more { margin: 24px 0 0; font-size: 14.5px; color: var(--d-soft); }
-.pd-info-more a { margin-left: 6px; color: var(--d-mauve-dark); border-bottom: 1px solid var(--d-mauve); }
 .pd-page .pd-info { scroll-margin-top: 90px; }
 @media (min-width: 900px) {
     .pd-shop { padding: 56px 0 64px; }

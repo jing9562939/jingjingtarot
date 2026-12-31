@@ -131,29 +131,6 @@ nav a[aria-current="page"] { background: #eee6dc; color: #59534d; }
 
 
 /* ---------- 頁面主視覺（內頁） ---------- */
-.page-hero {
-    min-height: 360px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 70px 20px;
-    background: radial-gradient(circle at 50% 30%, #fffdf9 0%, #f8f3ec 55%, #eee7dd 100%);
-}
-.page-hero-content { max-width: 760px; }
-.page-symbol { font-size: 40px; margin-bottom: 12px; }
-.page-hero h1 {
-    margin: 0;
-    font-size: 42px;
-    font-weight: 400;
-    letter-spacing: 5px;
-    color: var(--text-heading);
-}
-.page-hero .english { margin-top: 5px; font-size: 15px; letter-spacing: 4px; color: #9b938a; }
-.page-line { width: 60px; height: 1px; background: #bdb3a8; margin: 25px auto; }
-.page-hero p { margin: 0; font-size: 15px; color: #918980; }
-
-
 /* ---------- 共用區塊 ---------- */
 .section { max-width: var(--max-width); margin: auto; padding: 85px 25px; }
 
@@ -207,10 +184,6 @@ footer .copyright { font-size: 11px; color: #9c948b; }
     nav { gap: 2px; }
     nav a { font-size: 13px; padding: 6px 8px; }
 
-    .page-hero { min-height: 320px; padding: 60px 20px; }
-    .page-hero h1 { font-size: 34px; letter-spacing: 3px; }
-    .page-hero .english { font-size: 13px; }
-
     .section { padding: 65px 20px; }
     .section-title { margin-bottom: 35px; }
 }
@@ -224,11 +197,10 @@ footer .copyright { font-size: 11px; color: #9c948b; }
 
 
 /* ---------- 行程類別標籤（首頁「最新公告」與課程訊息頁共用） ---------- */
-.tag { display: inline-block; padding: 1px 12px; border-radius: 20px; font-size: 12px; line-height: 1.7; white-space: nowrap; }
-.tag.market { background: #f0dccb; color: #8a5a3a; }   /* 擺攤 */
-.tag.study  { background: #dfe3f0; color: #56608a; }   /* 進修 */
-.tag.teach  { background: #dbe6d8; color: #4f6b4a; }   /* 教學 */
-.tag.trip   { background: #f2dde0; color: #94505a; }   /* 員工旅遊 */
+/* 擺攤 */
+/* 進修 */
+/* 教學 */
+/* 員工旅遊 */
 
 
 /* ---------- 頁尾 LINE / Instagram 圖示（只影響頁尾） ---------- */
@@ -254,20 +226,8 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 .svc-page a:focus-visible { outline: 3px solid var(--s-mauve-dark); outline-offset: 3px; border-radius: 6px; }
 
 /* ---------- 頁面標題 ---------- */
-.svc-hero { background: linear-gradient(160deg, var(--s-cream) 0%, var(--s-sand) 100%); text-align: center; padding: 44px 20px 48px; }
-.svc-mark { display: block; font-size: 22px; color: var(--s-mauve); margin-bottom: 8px; }
-.svc-hero h1 { font-size: 32px; letter-spacing: 6px; line-height: 1.4; }
-.svc-hero .svc-en-title { margin-top: 2px; font-size: 13px; letter-spacing: 5px; color: var(--s-mauve-dark); }
-.svc-hero-line { width: 48px; height: 1px; background: var(--s-mauve); margin: 20px auto; opacity: 0.8; }
-.svc-hero p { max-width: 520px; margin: 0 auto; font-size: 15.5px; line-height: 2; color: var(--s-soft); }
-.svc-hero p + p { margin-top: 4px; }
-
 /* ---------- 內容容器 ---------- */
 .svc-body { max-width: 1100px; margin: 0 auto; padding: 8px 20px 24px; }
-.svc-lead { text-align: center; padding: 38px 0 6px; }
-.svc-lead h2 { font-size: 22px; letter-spacing: 2px; }
-.svc-lead p { margin-top: 6px; font-size: 14px; color: var(--s-soft); }
-
 /* ---------- 三大區塊 ---------- */
 .svc-section { padding: 46px 0 8px; }
 .svc-section + .svc-section { margin-top: 30px; border-top: 1px solid #d9c9ba; }   /* 區塊之間較明顯的分隔線 */
@@ -289,39 +249,12 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 .svc-orig { font-size: 12px; color: #9a8f88; letter-spacing: .5px; }
 .svc-price { font-size: 14px; color: var(--s-soft); line-height: 1.5; }
 .svc-amt { display: block; font-size: 19px; letter-spacing: 0.5px; color: var(--s-brown); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.svc-amt--pending { font-size: 15px; color: var(--s-soft); }
 .svc-unit { display: block; font-size: 12.5px; color: var(--s-soft); }
-.svc-tag {
-    display: inline-block; margin-top: 4px; padding: 0 10px; border-radius: 999px; font-size: 12px; line-height: 1.7;
-    background: #F0E7EA; color: #7A5F6D;
-}
-.svc-book {
-    display: inline-flex; align-items: center; min-height: 36px; margin-top: 4px; padding: 4px 0 4px 10px;
-    font-size: 14px; letter-spacing: 1px; color: var(--s-mauve-dark); border-bottom: 1px solid transparent; transition: color 0.3s;
-}
-.svc-book:hover { color: var(--s-brown); text-decoration: underline; text-underline-offset: 4px; }
 .svc-item:hover { background: rgba(238,229,220,0.35); }
 
 /* ---------- 價格說明 ---------- */
-.svc-note { margin: 44px 0 0; padding: 20px 22px; background: #fff; border: 1px solid var(--s-line); border-left: 3px solid var(--s-mauve); border-radius: 14px; }
-.svc-note h3 { font-size: 15px; letter-spacing: 2px; margin-bottom: 6px; }
-.svc-note p { font-size: 14px; line-height: 1.95; color: var(--s-soft); }
-
 /* ---------- 預約引導 ---------- */
-.svc-cta { background: var(--s-brown); text-align: center; padding: 56px 20px; margin-top: 40px; }
-.svc-cta h2 { font-size: 26px; letter-spacing: 3px; color: var(--s-cream); }
-.svc-cta p { margin: 12px auto 26px; max-width: 460px; font-size: 15px; line-height: 1.95; color: #E6DBD0; }
-.svc-cta-btn {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 34px; border-radius: 999px;
-    font-size: 15px; letter-spacing: 1px; background: var(--s-cream); color: var(--s-brown); border: 1px solid var(--s-cream);
-    transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
-}
-.svc-cta-btn:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
-.svc-cta .svc-cta-btn:focus-visible { outline-color: #fff; }
-
 @media (min-width: 720px) {
-    .svc-hero { padding: 60px 20px 64px; }
-    .svc-hero h1 { font-size: 40px; }
     .svc-body { padding: 8px 25px 30px; }
     .svc-section { padding-top: 58px; }
     .svc-section + .svc-section { margin-top: 36px; }
@@ -331,10 +264,7 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
     .svc-side { min-width: 170px; }
     .svc-price { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 0 6px; }
     .svc-amt, .svc-unit { display: inline; }
-    .svc-tag { margin: 0 0 0 4px; }
-    .svc-cta { padding: 76px 25px; }
-    .svc-cta h2 { font-size: 30px; }
-}
+    }
 @media (max-width: 380px) {
     .svc-item { column-gap: 14px; }
     .svc-side { min-width: 104px; }
@@ -342,17 +272,10 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 }
 
 /* ===== 全站統一字級（手機 → 桌機）：頁面大標 28→40、區塊標題 26→30、內文 15.5～16、卡片文字 14.5 ===== */
-.svc-hero h1 { font-size: 28px; letter-spacing: 2px; }
 .svc-head h2 { font-size: 26px; letter-spacing: 2px; }
-@media (min-width: 900px) { .svc-hero h1 { font-size: 40px; } .svc-head h2 { font-size: 30px; } }
+@media (min-width: 900px) { .svc-head h2 { font-size: 30px; } }
 
 /* ===== 三個分類頁籤（與身心靈創作空間相同樣式） ===== */
-.svc-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
-.svc-tabs a {
-    padding: 7px 18px; border-radius: 999px; font-size: 14px; letter-spacing: 1px; line-height: 1.6; color: var(--s-brown);
-    background: rgba(255,255,255,0.65); border: 1px solid var(--s-line); transition: background 0.3s, border-color 0.3s;
-}
-.svc-tabs a:hover { background: #fff; border-color: var(--s-mauve); }
 .svc-section { scroll-margin-top: 90px; }
 /* ===== 字級對齊全站 ===== */
 .svc-head p { font-size: 15.5px; }
@@ -361,88 +284,12 @@ footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px
 .svc-main p { font-size: 14.5px; }
 
 /* ===== 預約方式區分、服務資訊、預約前提醒、LINE 詢問入口 ===== */
-.svc-how {
-    display: inline-block; margin-top: 12px; padding: 3px 14px; border-radius: 999px; font-size: 13px; letter-spacing: 1px; line-height: 1.7;
-    background: #fff; border: 1px solid var(--s-line); color: var(--s-mauve-dark);
-}
-.svc-meta { margin: 8px 0 0; display: grid; gap: 2px; font-size: 13.5px; line-height: 1.7; color: var(--s-soft); }
-.svc-meta div { display: flex; gap: 10px; }
-.svc-meta dt { flex: none; width: 4.4em; color: var(--s-mauve-dark); letter-spacing: 1px; }
-.svc-meta dd { margin: 0; min-width: 0; }
-.svc-price-label { font-size: 12px; letter-spacing: 1px; color: var(--s-mauve-dark); line-height: 1.6; }
 .svc-side { display: flex; flex-direction: column; align-items: flex-end; }   /* 價格與預約連結由上而下排列，不並排擠壓左側文字 */
-.svc-book--alt { margin-top: 0; }
-.svc-note p + p { margin-top: 6px; }
-.svc-note-remind { color: var(--s-brown); }
-.svc-cta-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.svc-cta-btn--line {
-    background: transparent; color: var(--s-cream); border-color: var(--s-mauve); max-width: 440px; text-align: center; line-height: 1.6; padding: 12px 24px;
-}
-.svc-cta-btn--line:hover { background: rgba(250,247,242,0.12); box-shadow: none; }
-@media (max-width: 719px) { .svc-price-label { text-align: right; } }
-
 /* ===== 預約／詢問按鈕（無箭頭）：立即預約＝深棕實心，LINE 詢問、IG 詢問＝灰粉紫外框 ===== */
-.svc-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-top: 8px; }
-.svc-actions .svc-book {
-    display: inline-flex; align-items: center; justify-content: center; min-width: 96px; min-height: 40px; margin: 0; padding: 7px 20px;
-    border-radius: 999px; font-size: 14px; letter-spacing: 1px; line-height: 1.4; white-space: nowrap; text-decoration: none;
-    border: 1px solid var(--s-brown); transition: transform 0.3s, background 0.3s, box-shadow 0.3s, border-color 0.3s, color 0.3s;
-}
-.svc-actions .svc-book--main { background: var(--s-brown); color: #fff; }
-.svc-actions .svc-book--main:hover { background: #3d322c; color: #fff; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(81,66,59,0.22); text-decoration: none; }
-.svc-actions .svc-book--sub { background: rgba(255,255,255,0.7); color: var(--s-brown); border-color: var(--s-mauve); }
-.svc-actions .svc-book--sub:hover { background: #fff; border-color: var(--s-mauve-dark); color: var(--s-brown); transform: translateY(-2px); text-decoration: none; }
-@media (min-width: 720px) { .svc-actions { flex-direction: row; justify-content: flex-end; } }
-
 /* ===== 價格說明：三項條列 ===== */
-.svc-note-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
-.svc-note-list li { font-size: 14px; line-height: 1.95; color: var(--s-soft); }
-.svc-note-list b { font-weight: 500; color: var(--s-brown); letter-spacing: 1px; }
-
 /* ===== 全站統一：頁面標題區（與首頁、關於我相同：靠左、小標＋大標＋副標）===== */
-.svc-hero { text-align: left; padding: 44px 0 52px; }
-.svc-hero-in { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-.svc-hero .svc-eyebrow { display: block; font-size: 13px; letter-spacing: 3px; color: #7A5F6D; }
-.svc-hero h1 { margin: 10px 0 14px; font-size: 28px; font-weight: 500; letter-spacing: 0; line-height: 1.6; color: #51423B; }
-.svc-hero p { margin: 0; text-wrap: pretty; max-width: 520px; font-size: 15.5px; line-height: 2; color: #7A6A62; }
-.svc-hero .svc-tabs { justify-content: flex-start; margin-top: 26px; }
-.svc-lead h2 { font-size: 26px; }
-.svc-lead p { font-size: 14.5px; }
-@media (min-width: 900px) {
-    .svc-hero { padding: 64px 0 72px; }
-    .svc-hero-in { padding: 0 25px; }
-    .svc-hero h1 { font-size: 40px; letter-spacing: 2px; }
-    .svc-lead h2 { font-size: 30px; }
-}
-
-
 /* ===== 全站統一：頁面標題區（高度、位置、字級一致，以服務項目為基準）===== */
-@media (min-width: 900px) {
-    .svc-hero { box-sizing: border-box; min-height: 450px; padding: 56px 0 64px; }
-}
-.svc-hero .svc-eyebrow { display: block; margin: 0; font-size: 13px; line-height: 1.8; letter-spacing: 3px; }
-
 /* ===== 標題區右側：服務價格與預約規範（版型比照線上抽牌的小提醒）===== */
-.svc-rules { margin-top: 28px; }
-.svc-rules h2 {
-    margin: 0 0 6px; font-size: 17px; font-weight: 500; letter-spacing: 2px; color: #51423B;
-    border-left: 3px solid #A58A94; padding-left: 10px;
-}
-.svc-rules-intro { margin: 0 0 6px; max-width: none; font-size: 13.5px; line-height: 1.8; color: #7A6A62; }
-.svc-rules-card {
-    background: #fff; border: 1px solid #E6DBD0; border-radius: 14px; padding: 12px 20px 12px 36px; margin: 0;
-    font-size: 13.5px; line-height: 1.8; color: #7A6A62;
-}
-.svc-rules-card li { padding: 1px 0; }
-.svc-rules-card b { font-weight: 500; color: #51423B; }
-.svc-rules-thanks { margin: 6px 0 0; max-width: none; font-size: 13.5px; line-height: 1.8; color: #7A6A62; }
-@media (min-width: 900px) {
-    .svc-hero-in { display: grid; grid-template-columns: 1.1fr 0.9fr; column-gap: 48px; align-items: center; }
-    .svc-hero-main h1 { font-size: 40px; letter-spacing: 2px; }
-    .svc-hero-main { min-width: 0; }
-    .svc-rules { margin-top: 0; }
-}
-
 /* ===== 精簡版：服務清單（不放卡片、細線分隔、價格靠右）===== */
 .svc-item { padding: 22px 0; align-items: baseline; }
 .svc-item:hover { background: none; }

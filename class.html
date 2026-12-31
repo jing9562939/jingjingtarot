@@ -129,29 +129,6 @@ nav a[aria-current="page"] { background: #eee6dc; color: #59534d; }
 
 
 /* ---------- 頁面主視覺（內頁） ---------- */
-.page-hero {
-    min-height: 360px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 70px 20px;
-    background: radial-gradient(circle at 50% 30%, #fffdf9 0%, #f8f3ec 55%, #eee7dd 100%);
-}
-.page-hero-content { max-width: 760px; }
-.page-symbol { font-size: 40px; margin-bottom: 12px; }
-.page-hero h1 {
-    margin: 0;
-    font-size: 42px;
-    font-weight: 400;
-    letter-spacing: 5px;
-    color: var(--text-heading);
-}
-.page-hero .english { margin-top: 5px; font-size: 15px; letter-spacing: 4px; color: #9b938a; }
-.page-line { width: 60px; height: 1px; background: #bdb3a8; margin: 25px auto; }
-.page-hero p { margin: 0; font-size: 15px; color: #918980; }
-
-
 /* ---------- 共用區塊 ---------- */
 .section { max-width: var(--max-width); margin: auto; padding: 85px 25px; }
 
@@ -205,10 +182,6 @@ footer .copyright { font-size: 11px; color: #9c948b; }
     nav { gap: 2px; }
     nav a { font-size: 13px; padding: 6px 8px; }
 
-    .page-hero { min-height: 320px; padding: 60px 20px; }
-    .page-hero h1 { font-size: 34px; letter-spacing: 3px; }
-    .page-hero .english { font-size: 13px; }
-
     .section { padding: 65px 20px; }
     .section-title { margin-bottom: 35px; }
 }
@@ -222,11 +195,10 @@ footer .copyright { font-size: 11px; color: #9c948b; }
 
 
 /* ---------- 行程類別標籤（首頁「最新公告」與課程訊息頁共用） ---------- */
-.tag { display: inline-block; padding: 1px 12px; border-radius: 20px; font-size: 12px; line-height: 1.7; white-space: nowrap; }
-.tag.market { background: #f0dccb; color: #8a5a3a; }   /* 擺攤 */
-.tag.study  { background: #dfe3f0; color: #56608a; }   /* 進修 */
-.tag.teach  { background: #dbe6d8; color: #4f6b4a; }   /* 教學 */
-.tag.trip   { background: #f2dde0; color: #94505a; }   /* 員工旅遊 */
+/* 擺攤 */
+/* 進修 */
+/* 教學 */
+/* 員工旅遊 */
 
 
 /* ---------- 頁尾 LINE / Instagram 圖示（只影響頁尾） ---------- */
@@ -251,17 +223,6 @@ footer .social { margin: 4px 0; }
 .cl-wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
 /* ---------- 標題區 ---------- */
-.cl-hero { background: linear-gradient(160deg, #FAF7F2 0%, #EEE5DC 100%); padding: 44px 0 52px; }
-.cl-eyebrow { display: block; font-size: 13px; letter-spacing: 3px; color: #7A5F6D; }
-.cl-hero h1 { margin: 10px 0 14px; font-size: 28px; font-weight: 500; letter-spacing: 0; line-height: 1.6; }
-.cl-hero p { font-size: 15.5px; line-height: 2; color: #7A6A62; max-width: 520px; }
-.cl-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-.cl-btn-main, .cl-btn-sub { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 30px; border-radius: 999px; font-size: 16px; letter-spacing: 1px; transition: background .3s, color .3s; }
-.cl-btn-main { background: #51423B; color: #fff; border: 1px solid #51423B; }
-.cl-btn-main:hover { background: #7A5F6D; border-color: #7A5F6D; }
-.cl-btn-sub { color: #51423B; border: 1px solid #A58A94; }
-.cl-btn-sub:hover { background: #EEE5DC; }
-
 /* ---------- 月曆 ---------- */
 .cl-cal { padding: 52px 0 28px; }
 .cl-cal-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -314,23 +275,15 @@ a.cl-chip:hover { filter: brightness(.96); }
 .cl-empty a { color: #7A5F6D; border-bottom: 1px solid #A58A94; }
 
 /* ---------- 預約區 ---------- */
-.cl-cta { border-top: 1px solid #E6DBD0; padding: 60px 20px; text-align: center; }
-.cl-cta h2 { font-size: 27px; letter-spacing: 3px; }
-.cl-cta p { margin: 10px auto 24px; font-size: 16.5px; line-height: 1.95; color: #7A6A62; }
-.cl-cta .cl-btns { justify-content: center; margin-top: 0; }
-
 @media (min-width: 720px) {
     .cl-item { grid-template-columns: 190px 1fr auto; align-items: start; padding: 28px 6px; }
     .cl-go { justify-self: end; align-self: center; }
 }
 @media (min-width: 900px) {
     .cl-wrap { padding: 0 25px; }
-    .cl-hero { box-sizing: border-box; min-height: 450px; padding: 56px 0 64px; }
-    .cl-hero h1 { font-size: 40px; letter-spacing: 2px; }
     .cl-cal { padding: 72px 0 36px; }
     .cl-list-area { padding: 48px 0 84px; }
-    .cl-cta { padding: 76px 25px; }
-}
+    }
 /* 手機版：月曆格子只顯示彩色小點，點下去跳到下方列表 */
 @media (max-width: 719px) {
     .cl-month { font-size: 22px; letter-spacing: 2px; }
@@ -368,7 +321,6 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 /* ===== 沒有安排行程的日子：線上預約（連到 cal.com）===== */
 .cl-page .cl-day .cl-book { display: block; margin: 10px 8px 0; text-align: right; font-size: 13.5px; letter-spacing: 1px; color: #7A5F6D; text-decoration: none; opacity: .75; transition: opacity .3s; }
 .cl-page .cl-day .cl-book:hover, .cl-page .cl-day .cl-book:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
-.cl-legend .cl-legend-book { color: #7A5F6D; }
 @media (max-width: 719px) { .cl-page .cl-day .cl-book { margin: 2px 0 0; text-align: center; font-size: 11.5px; letter-spacing: 0; } }
 
 /* ===== 精簡版：沒有標題區；水晶 DIY 手作教室（不放卡片，細線分隔）===== */
@@ -378,20 +330,8 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 .cl-diy h2 { font-size: 26px; letter-spacing: 2px; line-height: 1.5; }
 .cl-diy .cl-en { display: block; margin-top: 2px; font-size: 13px; letter-spacing: 3px; color: #7A5F6D; text-transform: uppercase; }
 .cl-diy-intro { margin-top: 14px !important; font-size: 15.5px; line-height: 1.9; color: #7A6A62; }
-.cl-forms { margin-top: 10px !important; display: flex; flex-wrap: wrap; font-size: 14.5px; letter-spacing: 1px; color: #7A5F6D; }
-.cl-forms span + span::before { content: "｜"; margin: 0 10px; color: #A58A94; }
 .cl-courses { margin-top: 28px; border-top: 1px solid #E6DBD0; }
-.cl-course { display: grid; gap: 18px; padding: 28px 0; border-bottom: 1px solid #E6DBD0; }
 .cl-mode { display: block; font-size: 13px; letter-spacing: 3px; color: #7A5F6D; }
-.cl-course h3 { margin: 6px 0 8px; font-size: 20px; font-weight: 500; letter-spacing: 1px; line-height: 1.5; }
-.cl-course-main p { font-size: 15px; line-height: 1.9; color: #7A6A62; }
-.cl-course-main ul { margin: 10px 0 0; padding: 0 0 0 1.3em; list-style: disc; }
-.cl-course-main li { font-size: 14.5px; line-height: 1.9; color: #7A6A62; }
-.cl-course-main li::marker { color: #A58A94; }
-.cl-course dl { margin: 0; display: grid; gap: 10px; }
-.cl-course dl div { display: grid; gap: 2px; }
-.cl-course dt { font-size: 13px; letter-spacing: 2px; color: #7A5F6D; }
-.cl-course dd { margin: 0; font-size: 14.5px; line-height: 1.85; color: #51423B; }
 .cl-todo { color: #A58A94; }
 .cl-diy-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px !important; }
 .cl-page .cl-diy-btns .cl-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 7px 22px; border: 1px solid #A58A94; border-radius: 999px; font-size: 14px; letter-spacing: 1px; color: #51423B; text-decoration: none; transition: background .3s, border-color .3s; }
@@ -399,25 +339,12 @@ footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: 
 @media (min-width: 900px) {
     .cl-cal { padding-top: 56px; }
     .cl-diy { padding: 72px 0 104px; }
-    .cl-course { grid-template-columns: 1fr 1.1fr; gap: 48px; padding: 34px 0; }
-}
+    }
 
 .cl-page .cl-diy-btns .cl-btn { background: #51423B; border-color: #51423B; color: #fff; }
 .cl-page .cl-diy-btns .cl-btn:hover { background: #7A5F6D; border-color: #7A5F6D; color: #fff; }
 
 /* ===== 水晶 DIY 手作教室：左 4.5 : 右 5.5；右側每個項目標題在上、內文在下，保留間距 ===== */
-.cl-course dl { gap: 18px; }
-.cl-course dl div { gap: 4px; }
-.cl-course dt { font-weight: 500; }
-.cl-course dd { line-height: 1.9; overflow-wrap: anywhere; word-break: normal; line-break: strict; }
-.cl-course dd .cl-note { display: block; margin-top: 4px; font-size: 14px; color: #7A6A62; }
-@media (min-width: 900px) {
-    .cl-course { grid-template-columns: 4.5fr 5.5fr; gap: 64px; padding: 40px 0; }
-    .cl-course dl { gap: 22px; }
-}
-.cl-course-main p, .cl-course dd { text-wrap: pretty; }
-.cl-course-main p { text-wrap: balance; }
-
 /* ===== 三欄課程表（電腦版：左項目、右三種課程；手機版：上下排列）===== */
 .cl-courses { margin-top: 28px; border-top: 1px solid #E6DBD0; }
 .cl-lbls { display: none; }
