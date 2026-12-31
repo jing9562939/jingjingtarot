@@ -380,6 +380,8 @@ button.card-wrap.empty.next { border-color: #A58A94; background: rgba(196,168,10
 .summary ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
 .summary li { padding: 7px 0; border-bottom: 1px dashed #E6DBD0; display: flex; justify-content: space-between; gap: 12px; }
 .summary li:last-child { border-bottom: none; }
+.summary li.solo { justify-content: center; }
+.summary li.solo span:first-child { color: #51423B; }
 .summary li span:first-child { color: #7A6A62; }
 .summary .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
 .summary .book { margin-top: 24px; padding-top: 18px; border-top: 1px solid #E6DBD0; }
@@ -857,8 +859,8 @@ const SP = {
                                    ["第3張｜選擇 A 的結果", "選擇 A 可能帶來的結果。"],
                                    ["第4張｜選擇 B 的狀況", "選擇 B 後的近期狀況。"],
                                    ["第5張｜選擇 B 的結果", "選擇 B 可能帶來的結果。"] ] } },
-    daily:     { name: "每日塔羅", labels: ["今日指引"], main: [0] },       // 偉特塔羅的單張牌，每天抽一張
-    single:    { name: "單張牌", labels: ["本次指引"], main: [0] },
+    daily:     { name: "每日塔羅", labels: ["今日指引"], main: [0], noLabel: true },   // noLabel：單張牌不顯示「今日指引」文字，節省版面       // 偉特塔羅的單張牌，每天抽一張
+    single:    { name: "單張牌", labels: ["本次指引"], main: [0], noLabel: true },
     three:     { name: "三張牌陣", labels: ["現況","建議","結果"] },
     free3:     { name: "無牌陣", labels: ["第 1 張","第 2 張","第 3 張"], perRow: 3,   // 無固定牌位：3 張牌各自是一則指引，一列排完
                  guide: { title: "無牌陣",
@@ -1081,7 +1083,7 @@ function renderSlots(animateIdx) {
     const buildSlot = i => {
         const slot = document.createElement("div");
         slot.className = "slot" + (isMain(sp, i) ? " main" : "");
-        slot.innerHTML = '<div class="slot-label">' + sp.labels[i] + "</div><div class='slot-name'></div>";
+        slot.innerHTML = (sp.noLabel ? "" : '<div class="slot-label">' + sp.labels[i] + "</div>") + "<div class='slot-name'></div>";
         const nameEl = slot.querySelector(".slot-name");
 
         if (picks[i]) {
@@ -1111,7 +1113,7 @@ function renderSlots(animateIdx) {
             const btn = document.createElement("button");
             btn.className = "card-wrap empty" + (i === next ? " next" : " locked");
             btn.textContent = i === next ? "點此抽牌" : "依序抽牌";
-            btn.setAttribute("aria-label", (i === next ? "抽牌：" : "請先依序抽牌，目前無法抽：") + sp.labels[i]);
+            btn.setAttribute("aria-label", (sp.noLabel ? "抽牌" : (i === next ? "抽牌：" : "請先依序抽牌，目前無法抽：") + sp.labels[i]));
             if (i !== next) btn.setAttribute("aria-disabled", "true");
             btn.onclick = () => drawSlot(i);
             slot.insertBefore(btn, nameEl);
@@ -1165,7 +1167,7 @@ function zoomCard(card) {
 function updateProgress() {
     if (cur.finished) { $("progress").textContent = ""; return; }
     const n = slotCount(cur.sp), next = nextEmpty();
-    $("progress").innerHTML = "點選牌框抽牌　（<b>" + cur.drawn + " / " + n + "</b>）　下一張：<b>" + cur.sp.labels[next] + "</b>";
+    $("progress").innerHTML = "點選牌框抽牌　（<b>" + cur.drawn + " / " + n + "</b>）" + (cur.sp.noLabel ? "" : "　下一張：<b>" + cur.sp.labels[next] + "</b>");
 }
 
 let hintTimer = null;
@@ -1194,7 +1196,7 @@ function finish() {
     $("progress").textContent = "";
     const { deck, sp, picks } = cur;
     $("summaryList").innerHTML = picks.map((c, i) =>
-        "<li><span>" + sp.labels[i] + "</span><span>" + c.name + (deck.reversible && !c.blank ? "（" + (c.reversed ? "逆位" : "正位") + "）" : "") + "</span></li>"
+        "<li" + (sp.noLabel ? ' class="solo"' : "") + ">" + (sp.noLabel ? "" : "<span>" + sp.labels[i] + "</span>") + "<span>" + c.name + (deck.reversible && !c.blank ? "（" + (c.reversed ? "逆位" : "正位") + "）" : "") + "</span></li>"
     ).join("");
     $("summary").hidden = false;
     setTimeout(() => $("summary").scrollIntoView({ behavior: "smooth", block: "center" }), 900);
@@ -1213,7 +1215,7 @@ function resultText() {
         "【靖靖塔羅 線上抽牌】",
         sec.title + (deck.label ? "・" + deck.label : "") + "／" + sp.name,
         "",
-        ...picks.map((c, i) => sp.labels[i] + "：" + c.name + (deck.reversible && !c.blank ? "（" + (c.reversed ? "逆位" : "正位") + "）" : ""))
+        ...picks.map((c, i) => (sp.noLabel ? "" : sp.labels[i] + "：") + c.name + (deck.reversible && !c.blank ? "（" + (c.reversed ? "逆位" : "正位") + "）" : ""))
     ].join("\n");
 }
 
@@ -1272,7 +1274,7 @@ async function buildResultCanvas() {
         const unit = UNIT;
         return { row, unit, h: unit * 12 / 7, off: row.some(i => isMain(sp, i)) && row.length > 1 ? 50 : 0 };
     });
-    const HEAD = 230, LABEL = 46, NAME = 100, ROWGAP = 20, FOOT = 110;
+    const HEAD = 230, LABEL = sp.noLabel ? 0 : 46, NAME = 100, ROWGAP = 20, FOOT = 110;
     const H = HEAD + (sp.grid ? 2 * (LABEL + UNIT * 12 / 7 + NAME + GROW) : plan.reduce((a, p) => a + LABEL + p.h + NAME + ROWGAP + p.off, 0)) + FOOT;
 
     const cv = document.createElement("canvas");
@@ -1290,7 +1292,7 @@ async function buildResultCanvas() {
         const c = picks[i], im = imgs[i];
         ctx.fillStyle = isMain(sp, i) ? "#7A5F6D" : "#857c73";
         ctx.font = (isMain(sp, i) ? "500 30px " : "26px ") + FONT;
-        ctx.fillText(sp.labels[i], x + w / 2, top + 30);
+        if (!sp.noLabel) ctx.fillText(sp.labels[i], x + w / 2, top + 30);
 
         const cy = top + LABEL;
         ctx.save();
