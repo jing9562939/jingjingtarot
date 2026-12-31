@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>線上抽牌｜靖靖塔羅 JingJing Tarot</title>
+<meta name="description" content="靖靖塔羅線上抽牌：偉特塔羅牌、雷諾曼、大天使神諭卡，點選牌框就能抽牌。">
+<meta name="theme-color" content="#f7f3ed">
+<link rel="canonical" href="https://jing9562939.github.io/jingjingtarot/tarotcard.html">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="靖靖塔羅 JingJing Tarot">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:title" content="線上抽牌｜靖靖塔羅 JingJing Tarot">
+    <meta property="og:description" content="偉特塔羅牌、雷諾曼、大天使神諭卡，點選牌框就能線上抽牌。">
+    <meta property="og:url" content="https://jing9562939.github.io/jingjingtarot/tarotcard.html">
+    <meta property="og:image" content="https://jing9562939.github.io/jingjingtarot/images/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="靖靖塔羅 JingJing Tarot｜找到答案，也找回自己的方向">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="線上抽牌｜靖靖塔羅 JingJing Tarot">
+    <meta name="twitter:description" content="偉特塔羅牌、雷諾曼、大天使神諭卡，點選牌框就能線上抽牌。">
+    <meta name="twitter:image" content="https://jing9562939.github.io/jingjingtarot/images/og-cover.png">
+
+<style>
+/* ===== 全站共用樣式（已內嵌在此頁，不需要另外上傳 style.css） ===== */
+/* =====================================================
+   靖靖塔羅 JingJing Tarot｜全站共用樣式
+===================================================== */
+
+/* ---------- 色彩與常用數值（改這裡，全站同步） ---------- */
+:root {
+    --bg:            #f7f3ed;
+    --bg-soft:       #f5f0e9;
+    --bg-sand:       #eee8df;
+    --bg-sand-2:     #f2ede6;
+    --bg-paper:      #fffdf9;
+    --card:          rgba(255, 253, 249, 0.85);
+    --line:          #e8e0d7;
+    --line-strong:   #d8cec2;
+
+    --text:          #5f5a55;
+    --text-heading:  #625d57;
+    --text-body:     #766f68;
+    --text-muted:    #938a81;
+    --text-faint:    #a0988f;
+
+    --accent:        #8c8379;
+    --accent-dark:   #6f675f;
+
+    --shadow-soft:   0 10px 30px rgba(100, 90, 80, 0.08);
+    --max-width:     1100px;
+    --font:          "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+}
+
+
+/* ---------- 基本設定 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { max-width: 100%; height: auto; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* 鍵盤使用者可略過導覽列 */
+.skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent); color: #fff; padding: 8px 16px; z-index: 2000;
+}
+.skip-link:focus { left: 10px; top: 10px; }
+
+
+/* ---------- 導覽列 ---------- */
+header {
+    background: rgba(255, 253, 249, 0.96);
+    border-bottom: 1px solid #e8e0d6;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: var(--max-width);
+    margin: auto;
+    padding: 16px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    display: block;
+    line-height: 0;
+}
+.logo img { display: block; width: auto; }
+.logo .logo-full { height: 46px; }       /* 電腦版：完整橫式 LOGO */
+.logo .logo-mark { display: none; height: 46px; }   /* 手機版：只顯示 JJ 圖案 */
+@media (max-width: 800px) {
+    .logo { margin: 0 auto; }
+    .logo .logo-full { display: none; }
+    .logo .logo-mark { display: block; }
+}
+
+nav { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+nav a {
+    padding: 8px 12px;
+    font-size: 16px;
+    color: #77716a;
+    border-radius: 20px;
+    transition: background 0.3s, color 0.3s;
+}
+nav a:hover,
+nav a[aria-current="page"] { background: #eee6dc; color: #59534d; }
+
+
+/* ---------- 頁面主視覺（內頁） ---------- */
+/* ---------- 共用區塊 ---------- */
+.section { max-width: var(--max-width); margin: auto; padding: 85px 25px; }
+
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: #665f58;
+}
+.section-title p { margin: 8px 0 0; color: var(--text-faint); font-size: 14px; }
+
+
+/* ---------- 預約 CTA ---------- */
+.cta { text-align: center; background: var(--bg-soft); padding: 90px 20px; }
+.cta h2 { margin: 0 0 12px; font-size: 28px; font-weight: 400; letter-spacing: 3px; color: #655e57; }
+.cta p { color: #928980; font-size: 14px; margin: 0 0 25px; }
+
+.cta-button {
+    display: inline-block;
+    padding: 12px 32px;
+    border-radius: 30px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    transition: background 0.3s, transform 0.3s;
+}
+.cta-button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+
+/* ---------- Footer ---------- */
+footer {
+    background: #e4ddd4;
+    text-align: center;
+    padding: 35px 20px;
+    color: #817970;
+    font-size: 13px;
+}
+footer .brand { margin-bottom: 8px; line-height: 0; }
+footer .brand img { height: 49px; width: auto; display: inline-block; }
+footer .social { margin: 15px 0; }
+footer .social a { margin: 0 10px; }
+footer .social a:hover { color: #5f574f; }
+footer .copyright { font-size: 11px; color: #9c948b; }
+
+
+/* ---------- 手機版 ---------- */
+@media (max-width: 800px) {
+    .nav-container { flex-direction: column; padding: 15px 15px 10px; }
+    nav { gap: 2px; }
+    nav a { font-size: 13px; padding: 6px 8px; }
+
+    .section { padding: 65px 20px; }
+    .section-title { margin-bottom: 35px; }
+}
+
+
+/* ---------- 減少動態（系統設定為「減少動態效果」時） ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+
+/* ---------- 行程類別標籤（首頁「最新公告」與課程訊息頁共用） ---------- */
+/* 擺攤 */
+/* 進修 */
+/* 教學 */
+/* 員工旅遊 */
+
+
+/* ---------- 頁尾 LINE / Instagram 圖示（只影響頁尾） ---------- */
+footer .social { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px 26px; }
+footer .social a { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 4px 2px; transition: color 0.3s; }
+footer .social a svg { width: 22px; height: 22px; flex: none; display: block; border-radius: 6px; transition: transform 0.3s; }
+footer .social a:hover svg { transform: translateY(-2px); }
+footer .social a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px; border-radius: 6px; }
+</style>
+
+<style>
+/* ===== 線上抽牌 頁面專用樣式（版型與首頁、課程訊息相同） ===== */
+[hidden] { display: none !important; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; display: flex; flex-direction: column; }
+footer { padding: 16px 20px; }
+footer .brand { font-size: 16px; margin-bottom: 0; }
+footer .social { margin: 4px 0; }
+
+/* ---------- 第一頁：左（線上抽牌）右（抽牌小提醒） ---------- */
+/* 牌種與牌陣選擇 */
+.select-area { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 14px 25px 30px; }
+.deck-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding: 30px 0; border-top: 1px solid #E6DBD0; }
+.deck-name {
+    width: 200px; flex: none; font-size: 17px; font-weight: 500; color: #51423B; letter-spacing: 2px;
+    border-left: 3px solid #A58A94; padding-left: 10px; line-height: 1.5;
+}
+.deck-name small { display: block; font-size: 12px; font-weight: 400; color: #7A6A62; letter-spacing: 1px; }
+.spread-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.spread-btn {
+    width: 150px; min-height: 66px; padding: 10px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-radius: 12px; font-size: 14px; font-family: inherit; line-height: 1.5;
+    border: 1px solid #E6DBD0; background: #ffffff; color: #51423B; cursor: pointer; transition: 0.25s;
+}
+.spread-btn:hover { background: #EEE5DC; border-color: #bda98a; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(100,90,80,0.08); }
+.beta-tag { display: inline-block; margin-left: 8px; padding: 0 10px; border: 1px solid #A58A94; border-radius: 999px; background: #F0E7EA; color: #7A5F6D; font-size: 12px; line-height: 1.7; letter-spacing: 1px; vertical-align: middle; }
+.spread-btn small { display: block; font-size: 11px; color: #7A6A62; }
+
+/* ---------- 第二頁：抽牌 ---------- */
+.draw-wrap { width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 26px 25px 50px; }
+.crumb { text-align: center; font-size: 13px; color: #7A5F6D; letter-spacing: 1px; }
+.draw-title { text-align: center; margin: 4px 0 14px; font-size: 26px; font-weight: 400; letter-spacing: 3px; color: #51423B; }
+
+.btn {
+    padding: 10px 26px; border-radius: 30px; font-size: 14px; font-family: inherit; cursor: pointer; transition: 0.3s;
+    border: 1px solid #51423B; background: #51423B; color: #fff; display: inline-block;
+}
+.btn:hover { background: #3d322c; border-color: #3d322c; transform: translateY(-2px); }
+.btn.ghost { background: rgba(255,255,255,0.55); color: #51423B; border-color: #A58A94; }
+.btn.ghost:hover { background: #EEE5DC; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.top-controls { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.progress { text-align: center; margin: 18px auto 18px; font-size: 15px; color: #51423B; letter-spacing: 1px; min-height: 28px; }
+.progress b { color: #7A5F6D; font-weight: 500; }
+
+/* 牌位 */
+.spread { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.spread-row { display: flex; justify-content: center; align-items: flex-start; gap: 22px; }
+/* 二擇一等「格狀牌陣」：每欄寬度＝牌寬，所有牌框、標籤、牌名高度一致 */
+.spread-grid { display: grid; grid-template-columns: repeat(3, var(--slot-w)); column-gap: 76px; row-gap: 40px; justify-content: center; }
+.spread-grid .slot-label { min-height: 22px; }
+/* 牌陣說明 */
+.spread-guide { max-width: 640px; margin: 18px auto 4px; padding: 20px 24px; background: #fff; border: 1px solid #E6DBD0; border-radius: 14px; text-align: left; }
+.spread-guide h3 { margin: 0 0 6px; font-size: 17px; font-weight: 500; letter-spacing: 1px; color: #51423B; border-left: 3px solid #A58A94; padding-left: 10px; }
+.spread-guide .guide-intro { margin: 0 0 12px; font-size: 14.5px; line-height: 1.9; color: #7A6A62; }
+.spread-guide ol { list-style: none; margin: 0; padding: 0; }
+.spread-guide li { padding: 7px 0; border-top: 1px dashed #E6DBD0; font-size: 14px; line-height: 1.8; color: #7A6A62; }
+.spread-guide li b { font-weight: 500; color: #51423B; }
+.spread { --slot-w: clamp(64px, 21vw, 150px); }
+.spread:has(.spread-grid) { --slot-w: clamp(72px, 24vw, 150px); }
+/* 天使神諭卡：牌面文字較多，牌放大（約 1.5 倍），一列 3 張；其他牌組維持原大小 */
+.spread[data-deck="archangel"] { --slot-w: clamp(96px, 28vw, 225px); }
+.spread[data-deck="archangel"].one { --slot-w: clamp(120px, 38vw, 240px); }
+@media (min-width: 801px) { .spread[data-deck="archangel"] .spread-row { gap: 40px; } }
+.slot { width: var(--slot-w); flex: none; text-align: center; }
+.slot-label { font-size: 14px; letter-spacing: 1px; color: #7A5F6D; margin-bottom: 8px; }
+.slot.main .slot-label { display: inline-block; padding: 0 14px; border: 1px solid #A58A94; border-radius: 6px; background: #F0E7EA; color: #7A5F6D; }
+.spread-row.has-main .slot:not(.main) { margin-top: 46px; }
+
+.card-wrap { perspective: 900px; width: 100%; aspect-ratio: 7 / 12; }
+button.card-wrap.empty {
+    display: flex; align-items: center; justify-content: center; padding: 0; font-family: inherit;
+    font-size: 13px; letter-spacing: 1px; color: #b3a590; cursor: pointer;
+    border: 1.5px dashed #cfc3b3; border-radius: 10px; background: rgba(255,253,249,0.5); transition: 0.25s;
+}
+button.card-wrap.empty.locked { cursor: not-allowed; opacity: 0.55; border-color: #E6DBD0; background: rgba(255,255,255,0.5); color: #9a8a82; }
+button.card-wrap.empty.locked:hover { border-color: #E6DBD0; background: rgba(255,255,255,0.5); color: #9a8a82; }
+@keyframes tc-nudge { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+button.card-wrap.empty.nudge { animation: tc-nudge 0.4s 2; }
+button.card-wrap.empty:not(.locked):hover { border-color: #A58A94; background: rgba(196,168,107,0.14); color: #7A5F6D; }
+button.card-wrap.empty.next { border-color: #A58A94; background: rgba(196,168,107,0.10); color: #7A5F6D; }
+.card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.8s; }
+.card.flipped { transform: rotateY(180deg); }
+.face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 10px; overflow: hidden; border: 1px solid #E6DBD0; box-shadow: 0 6px 18px rgba(100,90,80,0.14);
+}
+.back {
+    background: var(--back-img,
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0 6px, transparent 6px 12px),
+        linear-gradient(160deg, #a89c8f, #7d7368));
+    background-size: cover; background-position: center;
+}
+.front { transform: rotateY(180deg); background: #FFFFFF; }
+.front img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.front.reversed img, .front.reversed .fallback { transform: rotate(180deg); }
+.front.blank::after { content: ""; position: absolute; inset: 9px; border: 1px solid #efe8dc; border-radius: 6px; }
+.fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 8px; font-size: 14px; color: #51423B; text-align: center; }
+
+/* 點牌放大 */
+.card.flipped.zoomable { cursor: zoom-in; }
+.card.zoomable:focus-visible { outline: 2px solid #A58A94; outline-offset: 4px; border-radius: 10px; }
+.zoom-ov { position: fixed; inset: 0; z-index: 9999; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; background: rgba(40,32,28,0.82); cursor: zoom-out; }
+.zoom-ov.on { display: flex; }
+.zoom-ov img { max-width: min(92vw, 560px); max-height: 80vh; width: auto; height: auto; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.45); background: #fff; }
+.zoom-ov img.rev { transform: rotate(180deg); }
+.zoom-ov .zoom-cap { color: #F5EEE6; font-size: 16px; letter-spacing: 1px; text-align: center; }
+.zoom-ov .zoom-x { position: absolute; top: 14px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.12); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; font-family: inherit; }
+.slot-name { margin-top: 10px; min-height: 48px; font-size: 15px; color: #51423B; line-height: 1.5; }
+.pos { display: inline-block; margin-top: 3px; padding: 1px 10px; border-radius: 20px; font-size: 12px; background: #e9e1d7; color: #8d7d6d; }
+.pos.rev { background: #ead9d0; color: #94644d; }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+.spread.shuffling { animation: shake 0.4s 3; }
+
+/* 結果 */
+.summary { max-width: 700px; margin: 40px auto 0; padding: 26px 25px; background: rgba(255,253,249,0.95); border: 1px solid #E6DBD0; border-radius: 18px; }
+.summary h3 { margin: 0 0 8px; font-weight: 400; font-size: 20px; text-align: center; color: #51423B; }
+.summary ul { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.summary li { padding: 7px 0; border-bottom: 1px dashed #E6DBD0; display: flex; justify-content: space-between; gap: 12px; }
+.summary li:last-child { border-bottom: none; }
+.summary li.solo { justify-content: center; }
+.summary li.solo span:first-child { color: #51423B; }
+.summary li span:first-child { color: #7A6A62; }
+.summary .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+.summary .book { margin-top: 24px; padding-top: 18px; border-top: 1px solid #E6DBD0; }
+.summary .book-tip { text-align: center; font-size: 13px; color: #7A6A62; }
+
+/* 生命靈數 */
+.n-hint { text-align: center; font-size: 14px; color: #7A6A62; margin: 14px auto 0; max-width: 560px; }
+.n-form { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 18px 0 8px; font-size: 15px; color: #51423B; }
+.n-form input[type=date] {
+    padding: 10px 16px; border: 1px solid #E6DBD0; border-radius: 30px; background: rgba(255,253,249,0.9);
+    color: #5f5a55; font-size: 15px; font-family: inherit; outline: none;
+}
+.n-form input[type=date]:focus { border-color: #A58A94; }
+.n-msg { text-align: center; min-height: 24px; font-size: 14px; color: #94644d; }
+.n-result { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 36px; align-items: start; margin: 24px auto 0; max-width: 900px; }
+.nine { width: 100%; }
+.nine svg { display: block; width: 100%; height: auto; }
+.nlegend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 10px; font-size: 12.5px; color: #7A6A62; }
+.nlegend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2.5px solid; margin-right: 5px; vertical-align: -1px; }
+.nextra { margin: 12px 0 0; padding: 4px 18px; background: #fff; border: 1px solid #E6DBD0; border-radius: 14px; font-size: 14px; }
+.nextra div { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px dashed #E6DBD0; }
+.nextra div:last-child { border-bottom: none; }
+.nextra dt { flex: none; width: 64px; color: #7A5F6D; }
+.nextra dd { margin: 0; color: #77706a; word-break: break-all; }
+.ncell {
+    position: relative; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 22px 6px 6px;
+    background: #fff; border: 1px solid #E6DBD0; border-radius: 12px;
+}
+.ncell .dots { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 92%; }
+.dot { width: 17px; height: 17px; border-radius: 50%; border: 2px solid #A58A94; background: rgba(196,168,107,0.2); }
+.nfacts { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nfact { padding: 16px 18px; background: #fff; border: 1px solid #E6DBD0; border-radius: 16px; }
+.nfact dt { font-size: 13px; letter-spacing: 1px; color: #7A5F6D; }
+.nfact dd { margin: 2px 0 0; font-size: 26px; color: #51423B; line-height: 1.4; }
+.nfact dd small { display: block; font-size: 12.5px; color: #7A6A62; }
+.n-note { text-align: center; font-size: 13px; color: #7A6A62; margin: 14px 0 0; }
+@media (max-width: 800px) {
+    .n-result { grid-template-columns: 1fr; gap: 20px; }
+    .nine { max-width: 360px; margin: 0 auto; }
+    .nfact dd { font-size: 22px; }
+}
+
+/* 彈出視窗 */
+.modal { position: fixed; inset: 0; background: rgba(60,52,45,0.55); z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal-box { position: relative; background: #FFFFFF; border-radius: 18px; padding: 26px 20px 22px; max-width: 520px; width: 100%; max-height: 92vh; overflow: auto; text-align: center; }
+.modal-close { position: absolute; top: 8px; right: 12px; border: none; background: none; font-size: 22px; color: #7A6A62; cursor: pointer; }
+.modal-box img { max-width: 100%; border-radius: 10px; border: 1px solid #E6DBD0; }
+.modal-box textarea { width: 100%; height: 180px; padding: 12px; border: 1px solid #E6DBD0; border-radius: 10px; font-family: inherit; font-size: 14px; color: #5f5a55; background: #FFFFFF; }
+.modal-box .tip { font-size: 13px; color: #7A6A62; margin: 10px 0; }
+.modal-box .btns { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+@media (max-width: 800px) {
+    .select-area { padding: 10px 20px 26px; }
+    .deck-row { gap: 12px; padding: 22px 0; }
+    .deck-name { min-width: 100%; }
+    .draw-wrap { padding: 20px 14px 40px; }
+    .spread-row { gap: 6px; }
+    .spread-grid { column-gap: 16px; row-gap: 28px; }
+    .spread-guide { padding: 16px 16px; }
+    .slot-label { font-size: 12px; }
+    .slot-name { font-size: 12.5px; }
+    .spread-row.has-main .slot:not(.main) { margin-top: 30px; }
+    button.card-wrap.empty { font-size: 12px; }
+}
+
+/* ===== 全站統一版型（與首頁、關於我、服務項目相同的配色與元件） ===== */
+.pg-page { background: #FAF7F2; color: #51423B; }
+.pg-page h1, .pg-page h2, .pg-page h3 { color: #51423B; }
+.pg-page a:focus-visible, .pg-page button:focus-visible { outline: 3px solid #7A5F6D; outline-offset: 3px; }
+.select-area { padding-top: 22px; }
+/* ===== 全站統一字級（手機 → 桌機）：頁面大標 28→40、區塊標題 26→30、內文 15.5～16、卡片文字 14.5 ===== */
+.draw-title { font-size: 30px; letter-spacing: 2px; }
+@media (max-width: 800px) { .draw-title { font-size: 26px; } }
+
+/* ===== 生命靈數流年（ln- 前綴，獨立於其他功能） ===== */
+.ln-result { max-width: 760px; margin: 26px auto 0; }
+.ln-summary {
+    display: grid; gap: 14px; justify-items: center; text-align: center; padding: 30px 22px 28px;
+    background: #fff; border: 1px solid #E6DBD0; border-radius: 22px; box-shadow: 0 10px 30px rgba(81,66,59,0.08);
+}
+.ln-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 30px; font-size: 14.5px; color: #7A6A62; }
+.ln-facts b { font-weight: 500; color: #51423B; letter-spacing: 1px; margin-left: 4px; }
+.ln-num {
+    margin: 0; font-weight: 500; font-size: 75px; line-height: 1.05; color: #51423B;   /* 數字字高比中文小，所以字級放大 25%，視覺上與名稱同樣大 */
+}
+.ln-label { font-size: 13px; letter-spacing: 3px; color: #7A5F6D; }
+.ln-name { margin: 0; font-size: 60px; font-weight: 500; letter-spacing: 3px; line-height: 1.3; color: #51423B; }   /* 與 .ln-num 同字級 */
+.ln-todo { display: inline-block; padding: 0 12px; border-radius: 999px; font-size: 13px; line-height: 1.9; background: #F3E3E6; color: #94505A; letter-spacing: 1px; }
+.ln-reading {
+    margin-top: 16px; padding: 26px 24px; background: #fffdf9; border: 1px solid #E6DBD0; border-radius: 18px;
+    font-size: 15.5px; line-height: 2.05; color: #5e4f47;
+}
+.ln-reading h4 { margin: 0 0 10px; font-size: 14px; font-weight: 500; letter-spacing: 3px; color: #7A5F6D; }
+.ln-reading p { margin: 0 0 12px; }
+.ln-reading p:last-child { margin-bottom: 0; }
+.ln-notes { margin-top: 16px; background: #fff; border: 1px solid #E6DBD0; border-radius: 16px; overflow: hidden; }
+.ln-notes summary { list-style: none; cursor: pointer; padding: 16px 52px 16px 20px; position: relative; font-size: 16px; letter-spacing: 1px; color: #51423B; }
+.ln-notes summary::-webkit-details-marker { display: none; }
+.ln-notes summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 22px; color: #7A5F6D; }
+.ln-notes[open] summary::after { content: "−"; }
+.ln-notes summary:focus-visible { outline: 3px solid #7A5F6D; outline-offset: -3px; }
+.ln-notes-body { padding: 0 20px 20px; display: grid; gap: 16px; }
+.ln-note h4 { margin: 0 0 4px; font-size: 14px; font-weight: 500; letter-spacing: 2px; color: #7A5F6D; }
+.ln-note p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.95; color: #7A6A62; }
+.ln-note p:last-child { margin-bottom: 0; }
+.ln-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+@media (max-width: 800px) {
+    .ln-num { font-size: 60px; }
+    .ln-name { font-size: 48px; letter-spacing: 2px; }
+    .ln-summary { padding: 26px 16px 24px; }
+    .ln-reading { padding: 22px 18px; }
+}
+
+/* ===== 全站統一：頁面標題區（與首頁、關於我相同）=====
+   小標 13px／字距 3px／#7A5F6D　大標 手機 28px → 桌機 40px／#51423B　副標 15.5px／#7A6A62 */
+/* ===== 全站統一：頁面標題區（高度、位置、字級一致，以服務項目為基準）===== */
+/* ===== 頁尾：三欄均分極簡版（class 前綴 ft-，不沿用舊的 .brand/.social/.copyright）===== */
+footer.site-footer { background: #E5DDD3; border-top: 1px solid #D8CFC4; color: #5A5047; padding: 56px 0 28px; text-align: left; font-size: 14px; }
+.site-footer .ft-wrap { width: calc(100% - 50px); max-width: 1050px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.site-footer .ft-col { min-width: 0; }
+.site-footer .ft-brand img { display: block; height: 49px; width: auto; }
+.site-footer .ft-slogan { margin: 16px 0 6px; font-size: 14.5px; line-height: 1.8; color: #5A5047; }
+.site-footer .ft-note { margin: 0; font-size: 13px; line-height: 1.8; color: #7D7267; }
+.site-footer .ft-title { margin: 0 0 14px; font-size: 15px; font-weight: 500; letter-spacing: 2px; color: #4A4139; }
+.site-footer .ft-list { list-style: none; margin: 0; padding: 0; }
+.site-footer .ft-list li { height: 36px; display: flex; align-items: center; }
+.site-footer .ft-list a { display: inline-flex; align-items: center; gap: 10px; color: #5A5047; font-size: 14px; line-height: 1.8; transition: color .3s; }
+.site-footer .ft-list a:hover { color: #4A4139; text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .ft-list a:focus-visible { outline: 2px solid #7A5F6D; outline-offset: 3px; border-radius: 6px; }
+.site-footer .ft-social svg { width: 22px; height: 22px; flex: none; display: block; border-radius: 6px; }
+.site-footer .ft-bottom { width: calc(100% - 50px); max-width: 1050px; margin: 44px auto 0; padding-top: 20px; border-top: 1px solid rgba(90, 80, 71, 0.15); text-align: center; font-size: 12px; line-height: 1.8; color: #7D7267; }
+@media (max-width: 768px) {
+    footer.site-footer { padding: 44px 0 24px; }
+    .site-footer .ft-wrap, .site-footer .ft-bottom { width: calc(100% - 40px); }
+    .site-footer .ft-wrap { grid-template-columns: 1fr; gap: 36px; }
+    .site-footer .ft-bottom { margin-top: 36px; }
+}
+
+/* ===== 精簡版：沒有標題區，直接從「抽牌小提醒」開始（樣式比照水晶與購買須知）===== */
+.tc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tc-notice { padding: 44px 0 8px; }
+.tc-wrap { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+@media (min-width: 801px) { .tc-wrap { padding: 0 25px; } }
+.pg-page .tc-notice h2 { margin: 0; font-size: 22px; font-weight: 500; letter-spacing: 2px; line-height: 1.5; color: #51423B; }
+.tc-notice h2 span { font-size: 13px; letter-spacing: 3px; color: #7A5F6D; }
+.tc-notice-list { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid #E6DBD0; }
+.tc-notice-list li { padding: 14px 0; border-bottom: 1px solid #E6DBD0; font-size: 14.5px; line-height: 1.9; color: #7A6A62; }
+@media (min-width: 900px) {
+    .tc-notice { padding: 56px 0 16px; }
+    .pg-page .tc-notice h2 { font-size: 26px; }
+    .tc-notice-list li { padding: 16px 0; }
+}
+
+/* ===== 生命靈數合盤（he- 前綴，獨立於其他功能） ===== */
+.he-form { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: center; align-items: flex-end; margin: 18px 0 8px; font-size: 15px; color: #51423B; }
+.he-form .he-field { display: grid; gap: 6px; justify-items: center; }
+.he-form input[type=date] { padding: 10px 16px; border: 1px solid #E6DBD0; border-radius: 30px; background: rgba(255,253,249,0.9); color: #5f5a55; font-size: 15px; font-family: inherit; outline: none; }
+.he-form input[type=date]:focus { border-color: #A58A94; }
+.he-result { max-width: 900px; margin: 26px auto 0; }
+.he-boards { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.he-who { text-align: center; margin: 0 0 12px; font-size: 18px; font-weight: 500; letter-spacing: 3px; color: #51423B; }
+.he-who small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; letter-spacing: 1px; color: #7A6A62; }
+.he-board .nine { max-width: 380px; margin: 0 auto; }
+.he-facts { margin: 14px auto 0; max-width: 380px; padding: 0; font-size: 14px; color: #7A6A62; text-align: center; line-height: 1.9; }
+.he-facts b { font-weight: 500; color: #51423B; letter-spacing: 1px; margin-left: 4px; }
+.he-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+@media (max-width: 800px) { .he-boards { grid-template-columns: 1fr; gap: 34px; } }
+</style>
+</head>
+
+<body>
+
+<a class="skip-link" href="#main">跳到主要內容</a>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo" aria-label="靖靖塔羅 JingJing Tarot"><img class="logo-full" src="images/logo-full.svg" alt="靖靖塔羅 JingJing Tarot" width="134" height="46"><img class="logo-mark" src="images/logo-mark.svg" alt="" width="56" height="46"></a>
+        <nav aria-label="主選單">
+            <a href="index.html">首頁</a>
+            <a href="about.html">關於我</a>
+            <a href="service.html">服務項目</a>
+            <a href="class.html">課程訊息</a>
+            <a href="tarotcard.html" aria-current="page">線上抽牌</a>
+            <a href="crystal.html">身心靈產品</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main" class="pg-page">
+
+    <!-- ① 選擇牌種與牌陣：左（線上抽牌）右（抽牌小提醒） -->
+    <div id="viewSelect">
+        <h1 class="tc-sr">線上抽牌</h1>
+        <section class="tc-notice" aria-labelledby="tc-notice-title">
+            <div class="tc-wrap">
+                <h2 id="tc-notice-title">抽牌小提醒<span>｜NOTICE</span></h2>
+                <ul class="tc-notice-list">
+                    <li>占卜三不占原則：不占生死健康、不占具體機率、不短時間重複占問同一件事（一事不二占）。</li>
+                    <li>請閉上雙眼、調整呼吸。在心中想好問題後，點擊下方開始抽牌。</li>
+                    <li>提問小技巧：請包含對象（人）、時間範圍與具體事件（狀況）。例如：「我在未來三個月內，轉職的發展如何？」</li>
+                    <li>占卜結果僅供指引與參考，無法取代醫療、法律或財務投資等專業領域之諮詢。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="select-area" id="selectArea" aria-label="選擇牌種與牌陣"></section>
+    </div>
+
+    <!-- ② 抽牌 -->
+    <div id="viewDraw" class="draw-wrap" hidden>
+        <div class="crumb" id="crumb"></div>
+        <h2 class="draw-title" id="drawTitle"></h2>
+        <div class="top-controls">
+            <button class="btn ghost" id="drawBack">返回線上抽牌</button>
+            <button class="btn ghost" id="redrawBtn">重新抽牌</button>
+        </div>
+        <div class="spread-guide" id="spreadGuide" hidden></div>
+        <div class="progress" id="progress"></div>
+
+        <div class="spread" id="spread"></div>
+
+        <div class="summary" id="summary" hidden>
+            <h3>本次抽牌結果</h3>
+            <ul id="summaryList"></ul>
+            <div class="btns">
+                <button class="btn ghost" id="copyBtn">複製文字</button>
+                <button class="btn ghost" id="lineShareBtn">傳送到 LINE</button>
+                <button class="btn ghost" id="imgBtn">儲存／分享圖片</button>
+            </div>
+            <div class="book">
+                <div class="book-tip">想更深入了解牌義？歡迎預約解讀，並把結果文字或圖片一併傳給靖靖。</div>
+                <div class="btns" id="bookBtns"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ③ 生命靈數 -->
+    <div id="viewNumer" class="draw-wrap" hidden>
+        <div class="crumb">生命靈數</div>
+        <h2 class="draw-title">希臘生命靈數</h2>
+        <div class="top-controls">
+            <button class="btn ghost" id="nBack">返回線上抽牌</button>
+        </div>
+        <p class="n-hint">輸入出生年月日（西元），就能看到你的九宮格與四個重點數字。資料只會在你的瀏覽器裡計算，不會上傳。</p>
+
+        <div class="n-form">
+            <label for="nDate">出生日期</label>
+            <input type="date" id="nDate" min="1900-01-01">
+            <button class="btn" id="nCalc">開始計算</button>
+        </div>
+        <div class="n-msg" id="nMsg" aria-live="polite"></div>
+
+        <div id="nResult" hidden>
+            <div class="n-result">
+                <div><div class="nine" id="nine"></div><div class="nlegend" id="nLegend"></div></div>
+                <div>
+                    <dl class="nfacts" id="nFacts"></dl>
+                    <dl class="nextra" id="nExtra"></dl>
+                </div>
+            </div>
+            <p class="n-note">數字外面的圈數，就是這個數字出現的次數；空缺的數字沒有圈。虛線是數字之間的連線。</p>
+
+            <div class="summary">
+                <h3>下載結果，傳給靖靖說明</h3>
+                <div class="btns">
+                    <button class="btn ghost" id="nImgBtn">儲存／分享圖片</button>
+                    <button class="btn ghost" id="nCopyBtn">複製文字</button>
+                    <button class="btn ghost" id="nLineBtn">傳送到 LINE</button>
+                </div>
+                <div class="book">
+                    <div class="book-tip">想了解數字代表的意思？歡迎預約解說，並把圖片一併傳給靖靖。</div>
+                    <div class="btns" id="nBookBtns"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ④ 生命靈數流年（獨立功能） -->
+    <div id="viewYear" class="draw-wrap" hidden>
+        <div class="crumb">生命靈數</div>
+        <h2 class="draw-title">生命靈數流年</h2>
+        <div class="top-controls">
+            <button class="btn ghost" id="lnBack">返回線上抽牌</button>
+        </div>
+        <p class="n-hint">請輸入出生年月日（西元）。資料只會在你的瀏覽器裡計算，不會上傳。</p>
+
+        <div class="n-form">
+            <label for="lnDate">出生年月日</label>
+            <input type="date" id="lnDate" min="1900-01-01">
+            <button class="btn" id="lnCalc">開始計算</button>
+        </div>
+        <div class="n-msg" id="lnMsg" aria-live="polite"></div>
+
+        <div id="lnResult" class="ln-result" hidden>
+            <div class="ln-summary">
+                <div class="ln-facts">
+                    <span>出生日期<b id="lnBirth"></b></span>
+                    <span>流年計算年份<b id="lnYear"></b></span>
+                </div>
+                <div class="ln-label">個人流年數字</div>
+                <div class="ln-num" id="lnNum" aria-label="個人流年數字"></div>
+                <h3 class="ln-name" id="lnName"></h3>
+            </div>
+            <div class="ln-reading" id="lnReading"></div>
+
+            <div class="ln-actions">
+                <button class="btn ghost" id="lnAgain">重新計算</button>
+                <button class="btn ghost" id="lnCopy">複製文字</button>
+                <button class="btn ghost" id="lnLine">傳送到 LINE</button>
+                <button class="btn ghost" id="lnImg">儲存／分享圖片</button>
+            </div>
+
+            <details class="ln-notes" id="lnNotes" hidden>
+                <summary>流年計算邏輯與說明</summary>
+                <div class="ln-notes-body" id="lnNotesBody"></div>
+            </details>
+        </div>
+    </div>
+
+
+    <!-- ⑤ 生命靈數合盤（獨立功能） -->
+    <div id="viewHe" class="draw-wrap" hidden>
+        <div class="crumb">生命靈數</div>
+        <h2 class="draw-title">生命靈數合盤</h2>
+        <div class="top-controls">
+            <button class="btn ghost" id="heBack">返回線上抽牌</button>
+        </div>
+        <p class="n-hint">輸入你和對方的出生年月日（西元），就能並排看到兩個人的九宮格。資料只會在你的瀏覽器裡計算，不會上傳。</p>
+
+        <div class="he-form">
+            <div class="he-field"><label for="heMe">我的出生日期</label><input type="date" id="heMe" min="1900-01-01"></div>
+            <div class="he-field"><label for="heOther">對方的出生日期</label><input type="date" id="heOther" min="1900-01-01"></div>
+            <button class="btn" id="heCalc">開始合盤</button>
+        </div>
+        <div class="n-msg" id="heMsg" aria-live="polite"></div>
+
+        <div id="heResult" class="he-result" hidden>
+            <div class="he-boards">
+                <div class="he-board"><h3 class="he-who">我<small id="heMeDate"></small></h3><div class="nine" id="heMeNine"></div><p class="he-facts" id="heMeFacts"></p></div>
+                <div class="he-board"><h3 class="he-who">對方<small id="heOtherDate"></small></h3><div class="nine" id="heOtherNine"></div><p class="he-facts" id="heOtherFacts"></p></div>
+            </div>
+            <div class="nlegend" id="heLegend"></div>
+            <p class="n-note">數字外面的圈數，就是這個數字出現的次數；空缺的數字沒有圈。虛線是數字之間的連線。</p>
+            <div class="he-actions"><button class="btn ghost" id="heAgain">重新計算</button></div>
+        </div>
+    </div>
+
+</main>
+
+<div class="modal" id="modal" hidden>
+    <div class="modal-box">
+        <button class="modal-close" id="modalClose" aria-label="關閉">✕</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="ft-wrap">
+        <div class="ft-col ft-brand">
+            <img src="images/logo-full.svg" alt="靖靖塔羅 JingJing Tarot" width="143" height="49">
+            <p class="ft-slogan">牌卡不是替你決定，而是陪你看見</p>
+            <p class="ft-note">預約制 ｜ 線上語音・文字占卜</p>
+        </div>
+        <div class="ft-col" role="navigation" aria-label="關於靖靖">
+            <h2 class="ft-title">關於靖靖</h2>
+            <ul class="ft-list">
+                <li><a href="service.html#svc-rules-title">預約須知</a></li>
+                <li><a href="service.html">服務項目</a></li>
+                <li><a href="index.html#faq-title">常見問題</a></li>
+                <li><a href="https://cal.com/jing9562939/15min?user=jing9562939" target="_blank" rel="noopener noreferrer">線上預約</a></li>
+                <li><a href="mailto:jing9562939@gmail.com">聯絡靖靖</a></li>
+            </ul>
+        </div>
+        <div class="ft-col">
+            <h2 class="ft-title">歡迎追蹤</h2>
+            <ul class="ft-list ft-social">
+                <li><a href="https://www.facebook.com/share/1HxJ6FV5P7/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#1877F2"/><path d="M13.4 20v-6.6h2.2l.4-2.6h-2.6V9.2c0-.8.3-1.3 1.4-1.3H16V5.6c-.3 0-1.1-.1-2.1-.1-2.1 0-3.5 1.3-3.5 3.6v1.7H8.1v2.6h2.3V20z" fill="#fff"/></svg><span>Facebook</span></a></li>
+                <li><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#06C755"/><ellipse cx="12" cy="10.8" rx="7.6" ry="6" fill="#fff"/><path d="M8.6 15.2 7.4 19l4.2-2.6z" fill="#fff"/><text x="12" y="12.2" text-anchor="middle" font-size="4.6" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#06C755">LINE</text></svg><span>Line</span></a></li>
+                <li><a href="https://www.instagram.com/jing9562939/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="ftIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset="0.3" stop-color="#FA7E1E"/><stop offset="0.55" stop-color="#D62976"/><stop offset="0.8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#ftIg)"/><rect x="5.3" y="5.3" width="13.4" height="13.4" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.1" cy="7.9" r="1" fill="#fff"/></svg><span>Instagram</span></a></li>
+                <li><a href="https://www.threads.com/@jing9562939?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#101010"/><text x="12" y="16.6" text-anchor="middle" font-size="13" font-weight="700" font-family="Arial, Helvetica, sans-serif" fill="#fff">@</text></svg><span>Threads</span></a></li>
+                <li><a href="https://youtube.com/@jingjingtarot?si=p8ys6sukOTIKkVoQ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" rx="6" fill="#FF0000"/><rect x="4.6" y="7.2" width="14.8" height="9.6" rx="3" fill="#fff"/><path d="M10.4 9.8v4.4l3.9-2.2z" fill="#FF0000"/></svg><span>YouTube</span></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="ft-bottom">© 2026 JingJing Tarot. All Rights Reserved.</div>
+</footer>
+
+
+<script src="liunian-data.js"></script>
+<script>
+/* =====================================================
+   一、可自行修改的設定
+===================================================== */
+
+/* --- 抽牌小提醒（想增減直接改這裡，每行一句，結尾加逗號） --- */
+const NOTICES = [
+    "占卜三不占原則：不占生死健康、不占具體機率、不短時間重複占問同一件事 (一事不二占)。",
+    "請閉上雙眼、調整呼吸。在心中想好問題後，點擊下方開始抽牌。",
+    "提問小技巧：請包含對象 (人)、時間範圍與具體事件 (狀況)。例如：「我在未來三個月內，轉職的發展如何？」",
+    "占卜結果僅供指引與參考，無法取代醫療、法律或財務投資等專業領域之諮詢。"
+];
+
+/* --- 聯絡與預約連結（留空則不顯示該按鈕） --- */
+const LINE_URL = "https://liff.line.me/1645278921-kWRPP32q/?accountId=531eukcu";
+const IG_URL   = "https://www.instagram.com/jing9562939/";
+
+/* --- 牌陣定義 ---
+   labels：每個牌位名稱（也決定張數）　main：標示為「主要牌」的牌位編號
+   perRow：每列幾張（預設 4）　layout：自訂每列的牌位編號 */
+const SP = {
+    universal: { name: "萬用牌陣", labels: ["主要牌","次要牌","次要牌","次要牌","心態牌"], perRow: 4, main: [0] },
+    time:      { name: "時間之流", labels: ["心態牌","過去","現在","未來"], perRow: 4, main: [0] },   // 抽牌順序：心態牌 → 過去 → 現在 → 未來（心態牌比照萬用牌陣的主要牌樣式）
+    choose2:   { name: "二擇一牌陣",
+                 labels: ["現況/心態","選擇 A 的狀況","選擇 A 的結果","選擇 B 的狀況","選擇 B 的結果"],
+                 /* grid：每張牌的位置（col＝第幾欄、row＝第幾列，row 用 "1 / span 2" 代表跨兩列並垂直置中）
+                    左邊 現況/心態　右上 A 的狀況、A 的結果　右下 B 的狀況、B 的結果 */
+                 grid: [ { col: 1, row: "1 / span 2", center: true }, { col: 2, row: 1 }, { col: 3, row: 1 }, { col: 2, row: 2 }, { col: 3, row: 2 } ],
+                 guide: { title: "在兩個選項中，尋找最有利的方向",
+                          intro: "請在心中默想兩個明確的選項，並依照下方牌陣順序，抽取 5 張牌",
+                          steps: [ ["第1張｜現況/心態", "你當下的處境與心態。"],
+                                   ["第2張｜選擇 A 的狀況", "選擇 A 後的近期狀況。"],
+                                   ["第3張｜選擇 A 的結果", "選擇 A 可能帶來的結果。"],
+                                   ["第4張｜選擇 B 的狀況", "選擇 B 後的近期狀況。"],
+                                   ["第5張｜選擇 B 的結果", "選擇 B 可能帶來的結果。"] ] } },
+    daily:     { name: "每日塔羅", labels: ["今日指引"], main: [0], noLabel: true },   // noLabel：單張牌不顯示「今日指引」文字，節省版面       // 偉特塔羅的單張牌，每天抽一張
+    single:    { name: "單張牌", labels: ["本次指引"], main: [0], noLabel: true },
+    three:     { name: "三張牌陣", labels: ["現況","建議","結果"] },
+    free3:     { name: "無牌陣", labels: ["第 1 張","第 2 張","第 3 張"], perRow: 3,   // 無固定牌位：3 張牌各自是一則指引，一列排完
+                 guide: { title: "無牌陣",
+                          intro: "請在心中想好問題或此刻的心情，依序抽取 3 張牌。每一張牌都是一則獨立的指引，沒有固定的牌位含義，請依直覺閱讀。",
+                          steps: [] } }
+};
+
+/* --- 牌名 --- */
+const TAROT_NAMES = (() => {
+    const major = ["愚者","魔術師","女祭司","皇后","皇帝","教皇","戀人","戰車","力量","隱者","命運之輪","正義","吊人","死神","節制","惡魔","高塔","星星","月亮","太陽","審判","世界"];
+    const ranks = ["王牌","二","三","四","五","六","七","八","九","十","侍者","騎士","皇后","國王"];
+    const all = [...major];
+    ["權杖","聖杯","寶劍","錢幣"].forEach(s => ranks.forEach(r => all.push(s + r)));
+    all.push("空白牌", "空白牌");   // 編號 78、79：空白牌，不需要圖片
+    return all;
+})();
+const LENORMAND_NAMES = ["騎士","幸運草","船","房子","樹","烏雲","蛇","棺材","花束","鐮刀","鞭子","鳥","小孩","狐狸","熊","星星","鸛鳥","狗","塔","花園","山","岔路","老鼠","心","戒指","書","信","男人","女人","百合","太陽","月亮","鑰匙","魚","錨","十字架"];
+/* 大天使神諭卡牌名：依圖片編號順序填入，第 1 個名字對應 01.jpg、第 2 個對應 02.jpg……
+   範例：const ARCHANGEL_NAMES = ["大天使麥可", "大天使拉斐爾", "大天使加百列"];
+   沒填到的牌，會顯示「大天使 4、大天使 5…」 */
+const ARCHANGEL_NAMES = ["一切安好", "天使療法", "鍾愛的人", "呼吸", "極佳的點子", "轉換職業", "淨化脈輪", "超聽覺力", "超覺知力", "超感應力", "靈視力", "淨化你的空間", "安慰", "慈悲","諮商師", "勇氣", "創意書寫", "水晶般清楚的意念", "神聖的秩序", "溫柔", "來自神的禮物", "健康的生活方式", "來自天堂的問候", "靛藍色小孩與水晶小孩", "領導力", "生命的回顧", "月亮週期", "滋養", "走出戶外", "克服困難", "熱情", "耐心", "寧靜", "優先順序", "富足", "關係和諧", "記得你是誰", "敏感度", "靈性的了解", "展開你的翅膀", "拿回你的力量", "教與學", "勝利", "你是安全的", "你知道該怎麼做"];
+
+/* --- 偉特塔羅「要抽哪些牌」 ---
+   null = 抽整副牌：22 張大牌（00–21）＋56 張小牌（22–77）＋2 張空白牌（78、79），共 80 張，正逆位隨機。
+   如果之後有些牌卡圖片還沒上傳、想暫時只抽一部分，可以改成範圍，例如：
+     [[0, 21], [78, 79]]  = 只抽大牌＋空白牌
+     [[0, 35], [78, 79]]  = 大牌＋權杖＋空白牌 */
+const TAROT_DRAW_RANGES = null;
+
+/* --- 牌組定義 ---
+   folder：圖片資料夾　start：第一張圖的編號（塔羅從 00，其餘從 01）　ext：圖片副檔名
+   reversible：是否有正逆位 */
+const SECTIONS = [
+    { title: "偉特塔羅牌", decks: [{
+        id: "tarot", label: "", en: "Waite Tarot", folder: "images/tarot/", ext: ".jpg", start: 0, pad: 2,
+        count: 80, blankFrom: 78, ranges: TAROT_DRAW_RANGES, names: TAROT_NAMES, reversible: true,
+        spreads: [SP.daily, SP.universal, SP.time, SP.choose2] }] },
+    { title: "雷諾曼", decks: [{
+        id: "lenormand", label: "", en: "Lenormand", beta: true, folder: "images/lenormand/", ext: ".jpg", start: 1, pad: 2,
+        count: 36, names: LENORMAND_NAMES, reversible: false,
+        spreads: [SP.single, SP.three, SP.universal] }] },
+    { title: "天使神諭卡", decks: [{
+        id: "archangel", label: "大天使神諭卡", en: "Archangel Oracle Cards", folder: "images/archangel/", ext: ".jpg", start: 1, pad: 2,
+        count: 45, names: ARCHANGEL_NAMES, fallbackName: "大天使", reversible: false,
+        spreads: [SP.single, SP.free3] }] }
+];
+
+
+/* =====================================================
+   二、工具
+===================================================== */
+const $ = id => document.getElementById(id);
+const views = { select: $("viewSelect"), draw: $("viewDraw"), numer: $("viewNumer") };
+
+function show(name) {
+    Object.entries(views).forEach(([k, el]) => el.hidden = (k !== name));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function rand(max) {
+    const buf = new Uint32Array(1);
+    const limit = Math.floor(0xFFFFFFFF / max) * max;
+    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return buf[0] % max;
+}
+function shuffled(n) {
+    const a = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+}
+// 依設定的範圍組出可抽的牌，再洗牌（沒設定 ranges 就抽整副牌）
+function shuffledDeck(deck) {
+    let pool = [];
+    if (deck.ranges) deck.ranges.forEach(([a, b]) => { for (let i = a; i <= b && i < deck.count; i++) pool.push(i); });
+    else pool = Array.from({ length: deck.count }, (_, i) => i);
+    for (let i = pool.length - 1; i > 0; i--) { const j = rand(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    return pool;
+}
+function cardName(deck, i) {
+    return (deck.names && deck.names[i]) || (deck.fallbackName ? deck.fallbackName + " " + (i + 1) : "第 " + (i + 1) + " 號");
+}
+function imgPath(deck, i) { return deck.folder + String(deck.start + i).padStart(deck.pad, "0") + deck.ext; }
+/* 圖片檔名容錯：先試設定的副檔名，找不到再依序試 .jpeg、.png、.webp、大寫副檔名，以及不補 0 的檔名（1.jpg）。
+   這樣上傳時副檔名或編號格式略有不同，也能自動找到圖片。 */
+function imgCandidates(deck, i) {
+    const n = deck.start + i, exts = [deck.ext, ".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"];
+    const out = [];
+    [String(n).padStart(deck.pad, "0"), String(n)].forEach(num => exts.forEach(e => {
+        const u = deck.folder + num + e;
+        if (!out.includes(u)) out.push(u);
+    }));
+    return out;
+}
+const slotCount = sp => sp.labels.length;
+const isMain = (sp, i) => !!(sp.main && sp.main.includes(i));
+
+
+/* =====================================================
+   三、第一頁：提醒＋選擇牌種與牌陣
+===================================================== */
+function buildSelect() {
+    const box = $("selectArea");
+    box.innerHTML = "";
+
+    // 生命靈數（放在所有牌卡上方）
+    const nrow = document.createElement("div");
+    nrow.className = "deck-row";
+    nrow.innerHTML = '<div class="deck-name">生命靈數<small>Numerology</small></div>';
+    const nbtns = document.createElement("div");
+    nbtns.className = "spread-btns";
+    const nb = document.createElement("button");
+    nb.className = "spread-btn";
+    nb.innerHTML = "希臘生命靈數<small>輸入生日</small>";
+    nb.onclick = () => { $("nMsg").textContent = ""; $("nResult").hidden = true; show("numer"); };
+    nbtns.appendChild(nb);
+    nrow.appendChild(nbtns);
+    box.appendChild(nrow);
+    SECTIONS.forEach(sec => sec.decks.forEach(deck => {
+        const row = document.createElement("div");
+        row.className = "deck-row";
+        row.innerHTML = '<div class="deck-name">' + sec.title + (deck.beta ? '<span class="beta-tag">測試中</span>' : "") + (deck.en ? "<small>" + deck.en + "</small>" : "") + "</div>";
+        const btns = document.createElement("div");
+        btns.className = "spread-btns";
+        deck.spreads.forEach(sp => {
+            const b = document.createElement("button");
+            b.className = "spread-btn";
+            b.innerHTML = sp.name + "<small>" + slotCount(sp) + " 張</small>";
+            b.onclick = () => beginSpread(sec, deck, sp);
+            btns.appendChild(b);
+        });
+        row.appendChild(btns);
+        box.appendChild(row);
+    }));
+}
+
+
+/* =====================================================
+   四、第二頁：點選牌框抽牌
+===================================================== */
+let cur = null;
+
+function beginSpread(sec, deck, sp) {
+    cur = { sec, deck, sp, order: [], picks: [], drawn: 0, finished: false, busy: false };
+    startDraw();
+}
+
+function startDraw() {
+    const { deck, sp, sec } = cur;
+    cur.order = shuffledDeck(deck);                 // 先洗牌，之後每點一次牌框就依序翻出一張
+    cur.picks = new Array(slotCount(sp)).fill(null);  // 依牌位存放
+    cur.drawn = 0; cur.finished = false; cur.busy = true;
+
+    $("crumb").textContent = sec.title + (deck.label ? "・" + deck.label : "") + (deck.beta ? "（測試中）" : "");
+    $("drawTitle").textContent = sp.name;
+    $("summary").hidden = true;
+    const gd = $("spreadGuide");
+    if (sp.guide) {
+        gd.innerHTML = "<h3>" + sp.guide.title + '</h3><p class="guide-intro">' + sp.guide.intro + "</p><ol>" +
+            sp.guide.steps.map(st => "<li><b>" + st[0] + "：</b>" + st[1] + "</li>").join("") + "</ol>";
+        gd.hidden = false;
+    } else { gd.innerHTML = ""; gd.hidden = true; }
+
+    // 牌背圖（有放 back 圖檔就使用，沒有則用預設花紋）
+    const root = views.draw;
+    root.style.removeProperty("--back-img");
+    const t = new Image(), url = deck.folder + "back" + deck.ext;
+    t.onload = () => root.style.setProperty("--back-img", 'url("' + url + '")');
+    t.src = url;
+
+    renderSlots(-1);
+    show("draw");
+
+    $("progress").textContent = "洗牌中⋯⋯請專注在你的問題上。";
+    $("spread").classList.add("shuffling");
+    setTimeout(() => { $("spread").classList.remove("shuffling"); cur.busy = false; updateProgress(); }, 1300);
+}
+
+function layoutRows() {
+    const { sp } = cur;
+    if (sp.layout) return sp.layout;
+    const n = slotCount(sp), per = sp.perRow || 4, idx = Array.from({ length: n }, (_, i) => i), rows = [];
+    for (let i = 0; i < n; i += per) rows.push(idx.slice(i, i + per));
+    return rows;
+}
+
+function buildFront(deck, card) {
+    const front = document.createElement("div");
+    if (card.blank) { front.className = "face front blank"; return front; }   // 空白牌：純白牌面
+    front.className = "face front" + (card.reversed ? " reversed" : "");
+    const img = new Image();
+    const cands = imgCandidates(deck, card.index); let ci = 0;
+    img.alt = card.name;
+    img.onerror = () => {
+        ci++;
+        if (ci < cands.length) img.src = cands[ci];
+        else front.innerHTML = '<div class="fallback">' + card.name + "</div>";
+    };
+    img.src = cands[0];
+    front.appendChild(img);
+    return front;
+}
+
+function nameHtml(deck, card) {
+    let h = card.name;
+    if (deck.reversible && !card.blank) h += '<br><span class="pos ' + (card.reversed ? "rev" : "") + '">' + (card.reversed ? "逆位" : "正位") + "</span>";
+    return h;
+}
+
+const isBlankCard = (deck, i) => deck.blankFrom != null && i >= deck.blankFrom;
+function nextEmpty() { return cur.picks.findIndex(p => !p); }
+
+function renderSlots(animateIdx) {
+    const { deck, sp, picks } = cur;
+    const spread = $("spread");
+    spread.innerHTML = "";
+    spread.classList.toggle("one", slotCount(sp) === 1);
+    spread.dataset.deck = deck.id;
+    const next = nextEmpty();
+
+    // 建立單一牌位（牌框＋標籤＋牌名）
+    const buildSlot = i => {
+        const slot = document.createElement("div");
+        slot.className = "slot" + (isMain(sp, i) ? " main" : "");
+        slot.innerHTML = (sp.noLabel ? "" : '<div class="slot-label">' + sp.labels[i] + "</div>") + "<div class='slot-name'></div>";
+        const nameEl = slot.querySelector(".slot-name");
+
+        if (picks[i]) {
+            const wrap = document.createElement("div");
+            wrap.className = "card-wrap";
+            const card = document.createElement("div");
+            card.className = "card" + (i === animateIdx ? "" : " flipped");
+            card.appendChild(buildFront(deck, picks[i]));
+            const back = document.createElement("div");
+            back.className = "face back";
+            card.appendChild(back);
+            wrap.appendChild(card);
+            slot.insertBefore(wrap, nameEl);
+            nameEl.innerHTML = nameHtml(deck, picks[i]);
+            if (i === animateIdx) requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add("flipped")));
+            if (!picks[i].blank) {          // 點牌放大看（翻牌動畫結束後才可點）
+                const ready = () => {
+                    card.classList.add("zoomable"); card.tabIndex = 0; card.setAttribute("role", "button");
+                    card.setAttribute("aria-label", "放大查看：" + picks[i].name);
+                    card.onclick = () => zoomCard(picks[i]);
+                    card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); zoomCard(picks[i]); } };
+                };
+                if (i === animateIdx) setTimeout(ready, 850); else ready();
+            }
+        } else {
+            // 空的牌框：點一下就抽牌
+            const btn = document.createElement("button");
+            btn.className = "card-wrap empty" + (i === next ? " next" : " locked");
+            btn.textContent = i === next ? "點此抽牌" : "依序抽牌";
+            btn.setAttribute("aria-label", (sp.noLabel ? "抽牌" : (i === next ? "抽牌：" : "請先依序抽牌，目前無法抽：") + sp.labels[i]));
+            if (i !== next) btn.setAttribute("aria-disabled", "true");
+            btn.onclick = () => drawSlot(i);
+            slot.insertBefore(btn, nameEl);
+        }
+        return slot;
+    };
+
+    if (sp.grid) {                      // 格狀牌陣（二擇一）：依 sp.grid 的欄／列擺放
+        const g = document.createElement("div");
+        g.className = "spread-grid";
+        sp.grid.forEach((cell, i) => {
+            const slot = buildSlot(i);
+            slot.style.gridColumn = String(cell.col);
+            slot.style.gridRow = String(cell.row);
+            if (cell.center) slot.style.alignSelf = "center";
+            g.appendChild(slot);
+        });
+        spread.appendChild(g);
+        return;
+    }
+
+    layoutRows().forEach(row => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "spread-row" + (row.some(i => isMain(sp, i)) && row.length > 1 ? " has-main" : "");
+        row.forEach(i => rowEl.appendChild(buildSlot(i)));
+        spread.appendChild(rowEl);
+    });
+}
+
+/* 點牌放大 */
+function zoomCard(card) {
+    const src = (cur && cur.deck) ? imgCandidates(cur.deck, card.index) : [];
+    let ov = $("zoomOv");
+    if (!ov) {
+        ov = document.createElement("div"); ov.id = "zoomOv"; ov.className = "zoom-ov";
+        ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true");
+        ov.innerHTML = '<button type="button" class="zoom-x" aria-label="關閉">×</button><img alt=""><div class="zoom-cap"></div>';
+        ov.onclick = () => ov.classList.remove("on");
+        document.body.appendChild(ov);
+        document.addEventListener("keydown", e => { if (e.key === "Escape") ov.classList.remove("on"); });
+    }
+    const big = ov.querySelector("img"); let k = 0;
+    big.className = card.reversed ? "rev" : "";
+    big.alt = card.name;
+    big.onerror = () => { k++; if (k < src.length) big.src = src[k]; };
+    big.src = src[0] || "";
+    ov.querySelector(".zoom-cap").textContent = card.name + (cur.deck.reversible ? "（" + (card.reversed ? "逆位" : "正位") + "）" : "");
+    ov.classList.add("on");
+}
+
+function updateProgress() {
+    if (cur.finished) { $("progress").textContent = ""; return; }
+    const n = slotCount(cur.sp), next = nextEmpty();
+    $("progress").innerHTML = "點選牌框抽牌　（<b>" + cur.drawn + " / " + n + "</b>）" + (cur.sp.noLabel ? "" : "　下一張：<b>" + cur.sp.labels[next] + "</b>");
+}
+
+let hintTimer = null;
+function orderHint() {
+    const next = nextEmpty();
+    $("progress").innerHTML = "請依序抽牌，先抽出「<b>" + cur.sp.labels[next] + "</b>」";
+    const el = document.querySelector(".card-wrap.empty.next");
+    if (el) { el.classList.remove("nudge"); void el.offsetWidth; el.classList.add("nudge"); }
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(updateProgress, 2200);
+}
+
+function drawSlot(i) {
+    if (cur.busy || cur.finished || cur.picks[i]) return;
+    if (i !== nextEmpty()) { orderHint(); return; }      // 不能跳著抽：必須從左到右一張一張來
+    const { deck, sp } = cur;
+    const index = cur.order[cur.drawn++];             // 從洗好的牌依序取一張
+    const blank = isBlankCard(deck, index);
+    cur.picks[i] = { index, name: cardName(deck, index), blank, reversed: deck.reversible && !blank ? rand(2) === 1 : false };
+    renderSlots(i);
+    if (cur.drawn >= slotCount(sp)) finish(); else updateProgress();
+}
+
+function finish() {
+    cur.finished = true;
+    $("progress").textContent = "";
+    const { deck, sp, picks } = cur;
+    $("summaryList").innerHTML = picks.map((c, i) =>
+        "<li" + (sp.noLabel ? ' class="solo"' : "") + ">" + (sp.noLabel ? "" : "<span>" + sp.labels[i] + "</span>") + "<span>" + c.name + (deck.reversible && !c.blank ? "（" + (c.reversed ? "逆位" : "正位") + "）" : "") + "</span></li>"
+    ).join("");
+    $("summary").hidden = false;
+    setTimeout(() => $("summary").scrollIntoView({ behavior: "smooth", block: "center" }), 900);
+}
+
+$("drawBack").onclick = () => show("select");
+$("redrawBtn").onclick = () => startDraw();
+
+
+/* =====================================================
+   五、分享：複製文字 / 傳到 LINE / 結果圖片 / 預約按鈕
+===================================================== */
+function resultText() {
+    const { deck, sp, picks, sec } = cur;
+    return [
+        "【靖靖塔羅 線上抽牌】",
+        sec.title + (deck.label ? "・" + deck.label : "") + "／" + sp.name,
+        "",
+        ...picks.map((c, i) => (sp.noLabel ? "" : sp.labels[i] + "：") + c.name + (deck.reversible && !c.blank ? "（" + (c.reversed ? "逆位" : "正位") + "）" : ""))
+    ].join("\n");
+}
+
+function openModal(html) { $("modalBody").innerHTML = html; $("modal").hidden = false; }
+$("modalClose").onclick = () => $("modal").hidden = true;
+$("modal").onclick = e => { if (e.target === $("modal")) $("modal").hidden = true; };
+
+async function copyText(text) {
+    try {
+        if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+    } catch (e) {}
+    // 備用方式（LINE / IG 內建瀏覽器常常不支援上面的方法）
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, 99999);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+    return ok;
+}
+
+$("copyBtn").onclick = async () => {
+    const text = resultText();
+    if (await copyText(text)) {
+        $("copyBtn").textContent = "已複製 ✓";
+        setTimeout(() => $("copyBtn").textContent = "複製文字", 1800);
+    } else {
+        openModal('<div class="tip">此瀏覽器無法自動複製，請長按下方文字，選「全選」後再複製。</div><textarea id="manualText" readonly></textarea>');
+        const ta = $("manualText"); ta.value = text; ta.focus(); ta.select();
+    }
+};
+$("lineShareBtn").onclick = () => window.open("https://line.me/R/msg/text/?" + encodeURIComponent(resultText()), "_blank");
+
+/* ---- 產生結果圖片 ---- */
+async function loadImgAny(list) { for (const u of list) { const im = await loadImg(u); if (im) return im; } return null; }
+function loadImg(src) { return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
+function roundPath(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
+async function buildResultCanvas() {
+    const { deck, sp, picks, sec } = cur;
+    const W = 1080, PAD = 60, GAP0 = 30, FONT = '"Noto Sans TC","Microsoft JhengHei",sans-serif';
+    const rows = layoutRows();
+    const GAP = GAP0;
+    const imgs = await Promise.all(picks.map(c => c.blank ? null : loadImgAny(imgCandidates(deck, c.index))));
+
+    const GGAP = 90, GROW = 50;      // 格狀牌陣（二擇一）的牌距：左右 90、上下 50
+    const maxLen = sp.grid ? 3 : Math.max(...rows.map(r => r.length));
+    const UNIT = Math.min(220, (W - 2 * PAD - (maxLen - 1) * (sp.grid ? GGAP : GAP)) / maxLen);   // 每張牌同大小
+    const plan = rows.map(row => {
+        const unit = UNIT;
+        return { row, unit, h: unit * 12 / 7, off: row.some(i => isMain(sp, i)) && row.length > 1 ? 50 : 0 };
+    });
+    const HEAD = 230, LABEL = sp.noLabel ? 0 : 46, NAME = 100, ROWGAP = 20, FOOT = 110;
+    const H = HEAD + (sp.grid ? 2 * (LABEL + UNIT * 12 / 7 + NAME + GROW) : plan.reduce((a, p) => a + LABEL + p.h + NAME + ROWGAP + p.off, 0)) + FOOT;
+
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#FAF7F2"; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#51423B"; ctx.font = "500 50px " + FONT; ctx.fillText("靖靖塔羅", W / 2, 95);
+    ctx.fillStyle = "#7A5F6D"; ctx.font = "24px " + FONT; ctx.fillText("JingJing Tarot", W / 2, 135);
+    ctx.fillStyle = "#51423B"; ctx.font = "30px " + FONT;
+    ctx.fillText(sec.title + (deck.label ? "・" + deck.label : "") + "｜" + sp.name, W / 2, 190);
+
+    // 繪製單一牌位：top＝牌位頂端（標籤上緣）
+    const drawOne = (i, x, top, w, h) => {
+        const c = picks[i], im = imgs[i];
+        ctx.fillStyle = isMain(sp, i) ? "#7A5F6D" : "#857c73";
+        ctx.font = (isMain(sp, i) ? "500 30px " : "26px ") + FONT;
+        if (!sp.noLabel) ctx.fillText(sp.labels[i], x + w / 2, top + 30);
+
+        const cy = top + LABEL;
+        ctx.save();
+        roundPath(ctx, x, cy, w, h, 14); ctx.clip();
+        if (c.blank) {
+            ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x, cy, w, h);
+        } else if (im) {
+            ctx.translate(x + w / 2, cy + h / 2);
+            if (c.reversed) ctx.rotate(Math.PI);
+            const ir = im.width / im.height, br = w / h;
+            let dw = w, dh = h;
+            if (ir > br) dw = h * ir; else dh = w / ir;
+            ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+        } else {
+            ctx.fillStyle = "#FFFFFF"; ctx.fillRect(x, cy, w, h);
+            ctx.fillStyle = "#51423B"; ctx.font = "26px " + FONT; ctx.fillText(c.name, x + w / 2, cy + h / 2);
+        }
+        ctx.restore();
+        ctx.strokeStyle = isMain(sp, i) ? "#A58A94" : "#E6DBD0";
+        ctx.lineWidth = isMain(sp, i) ? 4 : 2;
+        roundPath(ctx, x, cy, w, h, 14); ctx.stroke();
+
+        ctx.fillStyle = "#51423B"; ctx.font = "28px " + FONT; ctx.fillText(c.name, x + w / 2, cy + h + 42);
+        if (deck.reversible && !c.blank) {
+            ctx.fillStyle = c.reversed ? "#94644d" : "#8d7d6d"; ctx.font = "24px " + FONT;
+            ctx.fillText(c.reversed ? "逆位" : "正位", x + w / 2, cy + h + 80);
+        }
+    };
+
+    if (sp.grid) {                      // 格狀牌陣：依 sp.grid 的欄／列擺放，左邊牌位垂直置中
+        const w = UNIT, h = UNIT * 12 / 7, rowH = LABEL + h + NAME + GROW;
+        const x0 = (W - (w * 3 + GGAP * 2)) / 2;
+        sp.grid.forEach((cell, i) => {
+            const x = x0 + (cell.col - 1) * (w + GGAP);
+            const top = HEAD + (cell.center ? rowH / 2 : (parseInt(cell.row, 10) - 1) * rowH);
+            drawOne(i, x, top, w, h);
+        });
+    } else {
+        let y = HEAD;
+        plan.forEach(p => {
+            const w = p.unit, h = p.h;
+            const total = w * p.row.length + GAP * (p.row.length - 1);
+            let x = (W - total) / 2;
+            p.row.forEach(i => {
+                drawOne(i, x, y + (isMain(sp, i) ? 0 : p.off), w, h);
+                x += w + GAP;
+            });
+            y += LABEL + p.h + NAME + ROWGAP + p.off;
+        });
+    }
+
+    ctx.fillStyle = "#9c948b"; ctx.font = "22px " + FONT;
+    ctx.fillText(new Date().toLocaleDateString("zh-TW") + "　｜　牌卡不是替你決定，而是陪你看見。", W / 2, H - 50);
+    return cv;
+}
+
+/* ---- 共用：顯示結果圖片視窗（可分享／下載） ---- */
+async function showCanvasModal(cv, filename, shareTitle) {
+    const dataUrl = cv.toDataURL("image/png");
+    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    const file = new File([blob], filename, { type: "image/png" });
+    const canShare = navigator.canShare && navigator.canShare({ files: [file] });
+    openModal(
+        '<img src="' + dataUrl + '" alt="結果圖片">' +
+        '<div class="tip">手機請長按圖片儲存，再到 LINE 或 IG 傳送。</div>' +
+        '<div class="btns">' + (canShare ? '<button class="btn" id="shareImgBtn">分享圖片</button>' : "") +
+        '<a class="btn ghost" href="' + dataUrl + '" download="' + filename + '">下載圖片</a></div>'
+    );
+    if (canShare) $("shareImgBtn").onclick = () => navigator.share({ files: [file], title: shareTitle }).catch(() => {});
+}
+
+$("imgBtn").onclick = async () => {
+    const btn = $("imgBtn");
+    btn.disabled = true; btn.textContent = "圖片產生中⋯";
+    try { await showCanvasModal(await buildResultCanvas(), "jingjing-tarot.png", "靖靖塔羅 抽牌結果"); }
+    catch (e) { alert("圖片產生失敗，請改用「複製文字」。"); }
+    btn.disabled = false; btn.textContent = "儲存／分享圖片";
+};
+
+
+/* =====================================================
+   六、生命靈數（希臘／畢達哥拉斯九宮格）
+   做法與 ifreesite 相同：數字在格子正中間，外面套同心圈，圈數＝出現次數
+   ・先天數（藍圈）：出生年月日的每個數字，0 不計入
+   ・天賦數（綠圈）：年月日全部相加的總和，兩位數時拆開（例如 31 → 3、1）
+   ・命數＝生命靈數（橘圈）：總和繼續相加到 1–9
+   ・星座數（紅圈）：牡羊／摩羯 1，金牛／水瓶 2，雙子／雙魚 3，巨蟹 4，獅子 5，處女 6，天秤 7，天蠍 8，射手 9
+   ・生日數：「日」的數字相加到單一數字（不畫在九宮格裡）
+   ・空缺數：九宮格裡一個圈都沒有的數字
+   ・連線：整條線（橫、直、斜）的三個數字都有，或 2-4、4-8、8-6、6-2 兩端都有，就用虛線連起來
+===================================================== */
+const GRID_ROWS = [[1, 4, 7], [2, 5, 8], [3, 6, 9]];                       // 九宮格排列（由上到下）
+const RING = { inborn: "#2b7bba", talent: "#2fa84f", life: "#f08c2e", zodiac: "#d93a3a" };   // 圈的顏色
+const LINE_TRIPLES = [[1,2,3],[4,5,6],[7,8,9],[1,4,7],[2,5,8],[3,6,9],[1,5,9],[3,5,7]];
+const LINE_PAIRS = [[2,4],[4,8],[8,6],[6,2]];
+
+function reduceDigit(n) { while (n > 9) n = String(n).split("").reduce((a, c) => a + Number(c), 0); return n; }
+
+function zodiacOf(m, d) {
+    const v = m * 100 + d;
+    if (v >= 321 && v <= 419) return ["牡羊座", 1];
+    if (v >= 420 && v <= 520) return ["金牛座", 2];
+    if (v >= 521 && v <= 621) return ["雙子座", 3];
+    if (v >= 622 && v <= 722) return ["巨蟹座", 4];
+    if (v >= 723 && v <= 822) return ["獅子座", 5];
+    if (v >= 823 && v <= 922) return ["處女座", 6];
+    if (v >= 923 && v <= 1022) return ["天秤座", 7];
+    if (v >= 1023 && v <= 1121) return ["天蠍座", 8];
+    if (v >= 1122 && v <= 1221) return ["射手座", 9];
+    if (v >= 1222 || v <= 119) return ["摩羯座", 1];
+    if (v >= 120 && v <= 218) return ["水瓶座", 2];
+    return ["雙魚座", 3];
+}
+
+function calcNumerology(y, m, d) {
+    const digits = (String(y) + String(m).padStart(2, "0") + String(d).padStart(2, "0")).split("").map(Number);
+    const inborn = digits.filter(x => x > 0);                        // 先天數
+    const total = digits.reduce((a, b) => a + b, 0);
+    const life = reduceDigit(total);                                  // 命數
+    const talentDigits = total > 9 ? String(total).split("").map(Number) : [];   // 天賦數（拆開）
+    const [zName, zNum] = zodiacOf(m, d);
+
+    // 每個數字的圈：由內而外依序是 先天（藍）→ 天賦（綠）→ 命數（橘）→ 星座（紅）
+    const rings = Array.from({ length: 10 }, () => []);
+    inborn.forEach(x => rings[x].push(RING.inborn));
+    talentDigits.forEach(x => { if (x > 0) rings[x].push(RING.talent); });
+    rings[life].push(RING.life);
+    rings[zNum].push(RING.zodiac);
+    // 顏色順序固定（避免因為抽取順序而亂掉）
+    const order = [RING.inborn, RING.talent, RING.life, RING.zodiac];
+    rings.forEach(r => r.sort((a, b) => order.indexOf(a) - order.indexOf(b)));
+    const counts = rings.map(r => r.length);
+
+    // 空缺數、連線
+    const has = k => counts[k] > 0;
+    const missing = [1,2,3,4,5,6,7,8,9].filter(k => !has(k));
+    const edges = [], names = [];
+    LINE_TRIPLES.forEach(t => { if (t.every(has)) { edges.push([t[0], t[1]], [t[1], t[2]]); names.push(t.join("-")); } });
+    LINE_PAIRS.forEach(pr => { if (pr.every(has)) { edges.push(pr); names.push(pr.join("-")); } });
+
+    return { y, m, d, total, life, talent: total > 9 ? total : null, talentDigits, birth: reduceDigit(d),
+             zName, zNum, inborn, rings, counts, missing, edges, lineNames: names };
+}
+
+let nState = null;
+const fmtBirth = n => n.y + " / " + String(n.m).padStart(2, "0") + " / " + String(n.d).padStart(2, "0");
+const talentText = n => n.talent === null ? "無" : n.talentDigits.join("、");
+
+function nFactsList(n) {
+    return [
+        ["生命靈數", String(n.life), "命數"],
+        ["生日數", String(n.birth), "出生日 " + n.d + " 號"],
+        ["天賦數", talentText(n), n.talent === null ? "年月日總和 " + n.total + "，只有一位數" : "年月日總和 " + n.total],
+        ["星座數", String(n.zNum), n.zName]
+    ];
+}
+function nExtraList(n) {
+    return [
+        ["先天數", n.inborn.join("、")],
+        ["空缺數", n.missing.length ? n.missing.join("、") : "無"],
+        ["連線", n.lineNames.length ? n.lineNames.join("、") : "無"]
+    ];
+}
+
+/* 九宮格的幾何位置（單位：整張圖 300×300，每格 100×100） */
+function ringGeometry(count) {
+    const base = 15, max = 45;
+    const step = count > 1 ? Math.min(7, (max - base) / (count - 1)) : 0;
+    return Array.from({ length: count }, (_, i) => base + i * step);
+}
+const cellCenter = num => {
+    for (let r = 0; r < 3; r++) { const c = GRID_ROWS[r].indexOf(num); if (c >= 0) return [c * 100 + 50, r * 100 + 50]; }
+};
+
+function nineSvg(n) {
+    let g = '<rect x="1" y="1" width="298" height="298" rx="10" fill="#FFFFFF" stroke="#E6DBD0" stroke-width="2"/>' +
+            '<path d="M100 1V299M200 1V299M1 100H299M1 200H299" stroke="#E6DBD0" stroke-width="1.5"/>';
+    n.edges.forEach(([a, b]) => {
+        const [x1, y1] = cellCenter(a), [x2, y2] = cellCenter(b);
+        g += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#8d8d8d" stroke-width="2" stroke-dasharray="6 5"/>';
+    });
+    for (let num = 1; num <= 9; num++) {
+        const [cx, cy] = cellCenter(num), radii = ringGeometry(n.counts[num]);
+        radii.forEach((r, i) => { g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="none" stroke="' + n.rings[num][i] + '" stroke-width="2.6"/>'; });
+        g += '<text x="' + cx + '" y="' + (cy + 11) + '" text-anchor="middle" font-size="31" font-family="Georgia, \'Times New Roman\', serif" fill="#a8655a">' + num + "</text>";
+    }
+    return '<svg viewBox="0 0 300 300" role="img" aria-label="生命靈數九宮格">' + g + "</svg>";
+}
+
+function renderNumerology(n) {
+    $("nine").innerHTML = nineSvg(n);
+    $("nLegend").innerHTML =
+        '<span><i style="color:' + RING.inborn + '"></i>先天數</span><span><i style="color:' + RING.talent + '"></i>天賦數</span>' +
+        '<span><i style="color:' + RING.life + '"></i>命數</span><span><i style="color:' + RING.zodiac + '"></i>星座數</span>';
+    $("nFacts").innerHTML = nFactsList(n).map(f =>
+        '<div class="nfact"><dt>' + f[0] + "</dt><dd>" + f[1] + (f[2] ? "<small>" + f[2] + "</small>" : "") + "</dd></div>").join("");
+    $("nExtra").innerHTML = nExtraList(n).map(f => "<div><dt>" + f[0] + "</dt><dd>" + f[1] + "</dd></div>").join("");
+    $("nResult").hidden = false;
+}
+
+$("nCalc").onclick = () => {
+    const v = $("nDate").value;
+    const msg = $("nMsg");
+    if (!v) { msg.textContent = "請先選擇出生日期。"; $("nResult").hidden = true; return; }
+    const [y, m, d] = v.split("-").map(Number);
+    const test = new Date(y, m - 1, d);
+    if (y < 1900 || test > new Date() || test.getMonth() !== m - 1 || test.getDate() !== d) {
+        msg.textContent = "日期看起來不太對，請再確認一次。"; $("nResult").hidden = true; return;
+    }
+    msg.textContent = "";
+    nState = calcNumerology(y, m, d);
+    renderNumerology(nState);
+    setTimeout(() => $("nine").scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+};
+$("nDate").addEventListener("keydown", e => { if (e.key === "Enter") $("nCalc").click(); });
+$("nBack").onclick = () => show("select");
+
+function numerologyText(n) {
+    return [
+        "【靖靖塔羅 希臘生命靈數】",
+        "出生日期：" + fmtBirth(n),
+        "先天數：" + n.inborn.join("、"),
+        "生命靈數（命數）：" + n.life,
+        "生日數：" + n.birth,
+        "天賦數：" + talentText(n),
+        "星座數：" + n.zNum + "（" + n.zName + "）",
+        "空缺數：" + (n.missing.length ? n.missing.join("、") : "無"),
+        "連線：" + (n.lineNames.length ? n.lineNames.join("、") : "無")
+    ].join("\n");
+}
+
+$("nCopyBtn").onclick = async () => {
+    const text = numerologyText(nState);
+    if (await copyText(text)) {
+        $("nCopyBtn").textContent = "已複製 ✓";
+        setTimeout(() => $("nCopyBtn").textContent = "複製文字", 1800);
+    } else {
+        openModal('<div class="tip">此瀏覽器無法自動複製，請長按下方文字，選「全選」後再複製。</div><textarea id="manualText" readonly></textarea>');
+        const ta = $("manualText"); ta.value = text; ta.focus(); ta.select();
+    }
+};
+$("nLineBtn").onclick = () => window.open("https://line.me/R/msg/text/?" + encodeURIComponent(numerologyText(nState)), "_blank");
+
+/* ---- 結果圖片（與畫面同一個樣式） ---- */
+function wrapCenter(ctx, text, cx, y, maxW, lh) {
+    const chars = [...text]; let line = "", yy = y;
+    chars.forEach(ch => {
+        if (ctx.measureText(line + ch).width > maxW && line) { ctx.fillText(line, cx, yy); line = ch; yy += lh; } else line += ch;
+    });
+    ctx.fillText(line, cx, yy);
+    return yy;
+}
+
+function numerologyCanvas(n) {
+    const W = 1080, FONT = '"Noto Sans TC","Microsoft JhengHei",sans-serif', SERIF = 'Georgia,"Times New Roman",serif';
+    const GS = 720, GX = (W - GS) / 2, GY = 270, K = GS / 300;
+    const LY = GY + GS + 44;                         // 圖例
+    const FY = LY + 40, BW = 430, BH = 120;           // 四個重點
+    const EY = FY + BH * 2 + 18 + 56;                  // 先天數／空缺數／連線
+    const H = EY + 3 * 78 + 150;
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#FAF7F2"; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#51423B"; ctx.font = "500 50px " + FONT; ctx.fillText("靖靖塔羅", W / 2, 95);
+    ctx.fillStyle = "#7A5F6D"; ctx.font = "24px " + FONT; ctx.fillText("JingJing Tarot", W / 2, 135);
+    ctx.fillStyle = "#51423B"; ctx.font = "32px " + FONT; ctx.fillText("希臘生命靈數", W / 2, 195);
+    ctx.fillStyle = "#7A6A62"; ctx.font = "26px " + FONT; ctx.fillText("出生日期　" + fmtBirth(n), W / 2, 238);
+
+    // 九宮格
+    ctx.fillStyle = "#FFFFFF"; roundPath(ctx, GX, GY, GS, GS, 24); ctx.fill();
+    ctx.strokeStyle = "#E6DBD0"; ctx.lineWidth = 3;
+    [1, 2].forEach(k => { ctx.beginPath(); ctx.moveTo(GX + k * GS / 3, GY); ctx.lineTo(GX + k * GS / 3, GY + GS); ctx.stroke();
+                           ctx.beginPath(); ctx.moveTo(GX, GY + k * GS / 3); ctx.lineTo(GX + GS, GY + k * GS / 3); ctx.stroke(); });
+    ctx.strokeStyle = "#E6DBD0"; ctx.lineWidth = 4; roundPath(ctx, GX, GY, GS, GS, 24); ctx.stroke();
+    ctx.setLineDash([14, 11]); ctx.strokeStyle = "#8d8d8d"; ctx.lineWidth = 4;
+    n.edges.forEach(([a, b]) => {
+        const [x1, y1] = cellCenter(a), [x2, y2] = cellCenter(b);
+        ctx.beginPath(); ctx.moveTo(GX + x1 * K, GY + y1 * K); ctx.lineTo(GX + x2 * K, GY + y2 * K); ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    for (let num = 1; num <= 9; num++) {
+        const [cx, cy] = cellCenter(num);
+        ringGeometry(n.counts[num]).forEach((r, i) => {
+            ctx.beginPath(); ctx.arc(GX + cx * K, GY + cy * K, r * K, 0, Math.PI * 2);
+            ctx.strokeStyle = n.rings[num][i]; ctx.lineWidth = 6; ctx.stroke();
+        });
+        ctx.fillStyle = "#a8655a"; ctx.font = "74px " + SERIF; ctx.textBaseline = "middle";
+        ctx.fillText(String(num), GX + cx * K, GY + cy * K + 4); ctx.textBaseline = "alphabetic";
+    }
+
+    // 圖例
+    const legend = [["先天數", RING.inborn], ["天賦數", RING.talent], ["命數", RING.life], ["星座數", RING.zodiac]];
+    ctx.font = "24px " + FONT;
+    const lw = legend.map(l => 30 + ctx.measureText(l[0]).width), lgap = 36, lt = lw.reduce((a, b) => a + b, 0) + lgap * 3;
+    let lx = (W - lt) / 2;
+    ctx.textAlign = "left";
+    legend.forEach((l, i) => {
+        ctx.beginPath(); ctx.arc(lx + 10, LY + 4, 10, 0, Math.PI * 2); ctx.strokeStyle = l[1]; ctx.lineWidth = 5; ctx.stroke();
+        ctx.fillStyle = "#7A6A62"; ctx.fillText(l[0], lx + 28, LY + 12); lx += lw[i] + lgap;
+    });
+    ctx.textAlign = "center";
+
+    // 四個重點
+    const bx = (W - (BW * 2 + 18)) / 2;
+    nFactsList(n).forEach((f, i) => {
+        const x = bx + (i % 2) * (BW + 18), y = FY + Math.floor(i / 2) * (BH + 18);
+        ctx.fillStyle = "#FFFFFF"; roundPath(ctx, x, y, BW, BH, 18); ctx.fill();
+        ctx.strokeStyle = "#E6DBD0"; ctx.lineWidth = 2; roundPath(ctx, x, y, BW, BH, 18); ctx.stroke();
+        ctx.fillStyle = "#7A5F6D"; ctx.font = "24px " + FONT; ctx.fillText(f[0], x + BW / 2, y + 38);
+        ctx.fillStyle = "#51423B"; ctx.font = "500 46px " + FONT; ctx.fillText(f[1], x + BW / 2, y + (i === 3 ? 82 : 92));
+        if (f[2] && i === 3) { ctx.fillStyle = "#7A6A62"; ctx.font = "22px " + FONT; ctx.fillText(f[2], x + BW / 2, y + 110); }
+    });
+
+    // 先天數／空缺數／連線
+    let ey = EY;
+    nExtraList(n).forEach(e => {
+        ctx.fillStyle = "#7A5F6D"; ctx.font = "24px " + FONT; ctx.fillText(e[0], W / 2, ey);
+        ctx.fillStyle = "#51423B"; ctx.font = "28px " + FONT;
+        const last = wrapCenter(ctx, e[1], W / 2, ey + 36, W - 200, 34);
+        ey = last + 52;
+    });
+
+    ctx.fillStyle = "#9c948b"; ctx.font = "22px " + FONT;
+    ctx.fillText(new Date().toLocaleDateString("zh-TW") + "　｜　數字是陪你認識自己的另一個角度。", W / 2, H - 50);
+    return cv;
+}
+
+$("nImgBtn").onclick = async () => {
+    const btn = $("nImgBtn");
+    btn.disabled = true; btn.textContent = "圖片產生中⋯";
+    try { await showCanvasModal(numerologyCanvas(nState), "jingjing-numerology.png", "靖靖塔羅 希臘生命靈數"); }
+    catch (e) { alert("圖片產生失敗，請改用「複製文字」。"); }
+    btn.disabled = false; btn.textContent = "儲存／分享圖片";
+};
+
+/* ---- 預約按鈕（LINE / IG） ---- */
+(function () {
+    ["bookBtns", "nBookBtns"].forEach(id => {
+        const box = $(id);
+        if (LINE_URL) box.insertAdjacentHTML("beforeend", '<a class="btn" href="' + LINE_URL + '" target="_blank" rel="noopener noreferrer">LINE 預約解讀</a>');
+        if (IG_URL)   box.insertAdjacentHTML("beforeend", '<a class="btn" href="' + IG_URL + '" target="_blank" rel="noopener noreferrer">IG 私訊預約</a>');
+    });
+})();
+
+buildSelect();
+show("select");
+</script>
+
+
+<script>
+/* =====================================================
+   生命靈數流年（獨立功能，包在自己的函式裡，不會和抽牌／希臘生命靈數衝突）
+   規則：生日切換制。今年生日還沒到 → 用前一年；生日當天（含）之後 → 用當年。
+   計算：計算年份、出生月份、出生日期的所有數字相加，持續加總到 1～9。
+   資料與說明文字在 liunian-data.js。
+===================================================== */
+(function () {
+    var g = function (id) { return document.getElementById(id); };
+    var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); };
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    var dataOk = typeof LN_DATA !== "undefined" && typeof LN_NOTES !== "undefined";
+    var SET = (typeof LN_SETTINGS !== "undefined") ? LN_SETTINGS : { leapBirthday: "0301", showEmptyNotesBlock: false };
+
+    /* ---------- 計算 ---------- */
+    function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+    // 某一年的「生日」那一天（2/29 出生的人在平年，依設定算在 2/28 或 3/1）
+    function birthdayIn(year, m, d) {
+        if (m === 2 && d === 29 && !isLeap(year)) return SET.leapBirthday === "0228" ? new Date(year, 1, 28) : new Date(year, 2, 1);
+        return new Date(year, m - 1, d);
+    }
+    function digitSum(n) { return String(n).split("").reduce(function (a, c) { return a + Number(c); }, 0); }
+    function reduce19(n) { while (n > 9) n = digitSum(n); return n; }
+
+    function calcLiunian(y, m, d, today) {
+        var t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        var calcYear = t >= birthdayIn(t.getFullYear(), m, d) ? t.getFullYear() : t.getFullYear() - 1;
+        var total = digitSum(calcYear) + digitSum(m) + digitSum(d);        // 計算年份＋月＋日的所有數字相加
+        return { birthY: y, birthM: m, birthD: d, calcYear: calcYear, total: total, num: reduce19(total) };
+    }
+    window.LiuNian = { calc: calcLiunian };      // 只開放計算函式，方便檢查正確性
+
+    /* ---------- 文字資料 ---------- */
+    function info(n) {
+        var row = (dataOk && LN_DATA[n]) || {};
+        var ph = (typeof LN_PLACEHOLDER !== "undefined") ? LN_PLACEHOLDER : {};
+        return { name: row.name || "", reading: row.reading || "",
+                 phName: ph.name || "名稱待填寫", phReading: ph.reading || "解讀內容待填寫" };
+    }
+    function paragraphs(text) { return String(text).split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean); }
+
+    /* ---------- 入口：在「希臘生命靈數」旁新增按鈕 ---------- */
+    var st = null;     // 目前的計算結果
+    function addEntry() {
+        var rows = document.querySelectorAll(".deck-row");
+        for (var i = 0; i < rows.length; i++) {
+            var nm = rows[i].querySelector(".deck-name");
+            if (nm && nm.textContent.indexOf("生命靈數") === 0) {
+                var box = rows[i].querySelector(".spread-btns");
+                var b = document.createElement("button");
+                b.className = "spread-btn";
+                b.innerHTML = '<span>生命靈數流年</span><small>輸入生日</small>';
+                b.onclick = openYear;
+                box.appendChild(b);
+                return;
+            }
+        }
+    }
+    function openYear() {
+        views.year = g("viewYear");
+        g("lnMsg").textContent = dataOk ? "" : "找不到 liunian-data.js，請確認它已和網頁放在同一個資料夾並上傳。";
+        g("lnResult").hidden = true;
+        g("lnDate").max = new Date().getFullYear() + "-" + pad(new Date().getMonth() + 1) + "-" + pad(new Date().getDate());
+        show("year");
+    }
+
+    /* ---------- 計算並顯示 ---------- */
+    function onCalc() {
+        var msg = g("lnMsg"), v = g("lnDate").value;
+        if (!dataOk) { msg.textContent = "找不到 liunian-data.js，請確認它已和網頁放在同一個資料夾並上傳。"; return; }
+        if (!v) { msg.textContent = "請先輸入出生年月日（西元）。"; g("lnResult").hidden = true; return; }
+        var a = v.split("-").map(Number), y = a[0], m = a[1], d = a[2];
+        var chk = new Date(y, m - 1, d), now = new Date();
+        if (y < 1900 || chk > now || chk.getMonth() !== m - 1 || chk.getDate() !== d) {
+            msg.textContent = "日期看起來不太對，請再確認一次。"; g("lnResult").hidden = true; return;
+        }
+        msg.textContent = "";
+        st = calcLiunian(y, m, d, now);
+        render(st);
+        setTimeout(function () { g("lnNum").scrollIntoView({ behavior: "smooth", block: "center" }); }, 100);
+    }
+
+    function render(r) {
+        var i = info(r.num);
+        g("lnBirth").textContent = r.birthY + " / " + pad(r.birthM) + " / " + pad(r.birthD);
+        g("lnYear").textContent = r.calcYear + " 年";
+        g("lnNum").textContent = r.num;
+        g("lnName").innerHTML = i.name ? esc(i.name) : '<span class="ln-todo">' + esc(i.phName) + "</span>";
+        var ps = paragraphs(i.reading);
+        g("lnReading").innerHTML = "<h4>流年解讀</h4>" + (ps.length ? ps.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") : '<p><span class="ln-todo">' + esc(i.phReading) + "</span></p>");
+        renderNotes();
+        g("lnResult").hidden = false;
+    }
+
+    /* ---------- 流年計算邏輯與說明（內容全部來自 LN_NOTES，沒填的項目自動隱藏） ---------- */
+    function renderNotes() {
+        var items = LN_NOTES.filter(function (n) { return n && String(n.content || "").trim(); });
+        var box = g("lnNotes");
+        if (!items.length && !SET.showEmptyNotesBlock) { box.hidden = true; return; }
+        g("lnNotesBody").innerHTML = items.length ? items.map(function (n) {
+            return '<section class="ln-note"><h4>' + esc(n.title) + "</h4>" + paragraphs(n.content).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "</section>";
+        }).join("") : '<p class="ln-note"><span class="ln-todo">說明內容待填寫</span></p>';
+        box.hidden = false;
+    }
+
+    /* ---------- 重新計算、複製、LINE、圖片 ---------- */
+    function onAgain() {
+        g("lnDate").value = ""; g("lnResult").hidden = true; g("lnMsg").textContent = ""; st = null;
+        window.scrollTo({ top: 0, behavior: "smooth" }); g("lnDate").focus();
+    }
+    function resultText(r) {
+        var i = info(r.num), lines = [
+            "【靖靖塔羅 生命靈數流年】",
+            "出生日期：" + r.birthY + " / " + pad(r.birthM) + " / " + pad(r.birthD),
+            "流年計算年份：" + r.calcYear + " 年",
+            "個人流年數字：" + r.num
+        ];
+        if (i.name) lines.push("流年名稱：" + i.name);
+        if (i.reading.trim()) lines.push("", "流年解讀：", paragraphs(i.reading).join("\n"));
+        return lines.join("\n");
+    }
+    function wrapLines(ctx, text, maxW) {
+        var out = [];
+        paragraphs(text).forEach(function (p) {
+            var line = "";
+            p.split("").forEach(function (ch) {
+                if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch;
+            });
+            out.push(line); out.push("");
+        });
+        if (out.length) out.pop();
+        return out;
+    }
+    function buildCanvas(r) {
+        var W = 1080, PAD = 90, FONT = '"Noto Sans TC","Microsoft JhengHei",sans-serif', SERIF = 'Georgia,"Times New Roman",serif';
+        var i = info(r.num), measure = document.createElement("canvas").getContext("2d");
+        measure.font = "28px " + FONT;
+        var lines = i.reading.trim() ? wrapLines(measure, i.reading, W - PAD * 2 - 80) : [];
+        var LH = 48, readH = lines.length ? lines.length * LH + 110 : 0;
+        var H = 650 + readH + 130;
+        var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        var ctx = cv.getContext("2d");
+        ctx.fillStyle = "#FAF7F2"; ctx.fillRect(0, 0, W, H);
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#51423B"; ctx.font = "500 50px " + FONT; ctx.fillText("靖靖塔羅", W / 2, 95);
+        ctx.fillStyle = "#7A5F6D"; ctx.font = "24px " + FONT; ctx.fillText("JingJing Tarot", W / 2, 135);
+        ctx.fillStyle = "#51423B"; ctx.font = "32px " + FONT; ctx.fillText("生命靈數流年", W / 2, 195);
+        ctx.fillStyle = "#7A6A62"; ctx.font = "26px " + FONT;
+        ctx.fillText("出生日期　" + r.birthY + " / " + pad(r.birthM) + " / " + pad(r.birthD), W / 2, 245);
+        ctx.fillText("流年計算年份　" + r.calcYear + " 年", W / 2, 285);
+        // 個人流年數字（不加圈圈，只留數字）
+        var cx = W / 2, cy = 460;
+        ctx.fillStyle = "#7A5F6D"; ctx.font = "26px " + FONT; ctx.fillText("個人流年數字", cx, 352);
+        ctx.fillStyle = "#51423B"; ctx.font = "500 138px " + FONT; ctx.textBaseline = "middle"; ctx.fillText(String(r.num), cx, cy); ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#51423B"; ctx.font = "500 110px " + FONT; ctx.fillText(i.name || i.phName, cx, 650);
+        var y = 710;
+        if (lines.length) {
+            ctx.fillStyle = "#fffdf9"; roundPath(ctx, PAD - 20, y, W - (PAD - 20) * 2, readH - 30, 24); ctx.fill();
+            ctx.strokeStyle = "#E6DBD0"; ctx.lineWidth = 2; roundPath(ctx, PAD - 20, y, W - (PAD - 20) * 2, readH - 30, 24); ctx.stroke();
+            ctx.textAlign = "left"; ctx.fillStyle = "#5e4f47"; ctx.font = "28px " + FONT;
+            lines.forEach(function (ln, k) { ctx.fillText(ln, PAD + 20, y + 62 + k * LH); });
+            ctx.textAlign = "center"; y += readH;
+        }
+        ctx.fillStyle = "#7A6A62"; ctx.font = "22px " + FONT;
+        ctx.fillText(new Date().toLocaleDateString("zh-TW") + "　｜　數字是陪你認識自己的另一個角度。", W / 2, H - 50);
+        return cv;
+    }
+
+    function bind() {
+        g("lnBack").onclick = function () { show("select"); };
+        g("lnCalc").onclick = onCalc;
+        g("lnDate").addEventListener("keydown", function (e) { if (e.key === "Enter") onCalc(); });
+        g("lnAgain").onclick = onAgain;
+        g("lnCopy").onclick = function () {
+            var text = resultText(st);
+            copyText(text).then(function (ok) {
+                if (ok) { g("lnCopy").textContent = "已複製 ✓"; setTimeout(function () { g("lnCopy").textContent = "複製文字"; }, 1800); }
+                else { openModal('<div class="tip">此瀏覽器無法自動複製，請長按下方文字，選「全選」後再複製。</div><textarea id="manualText" readonly></textarea>'); var ta = g("manualText"); ta.value = text; ta.focus(); ta.select(); }
+            });
+        };
+        g("lnLine").onclick = function () { window.open("https://line.me/R/msg/text/?" + encodeURIComponent(resultText(st)), "_blank"); };
+        g("lnImg").onclick = function () {
+            var btn = g("lnImg"); btn.disabled = true; btn.textContent = "圖片產生中⋯";
+            Promise.resolve().then(function () { return showCanvasModal(buildCanvas(st), "jingjing-liunian.png", "靖靖塔羅 生命靈數流年"); })
+                .catch(function () { alert("圖片產生失敗，請改用「複製文字」。"); })
+                .then(function () { btn.disabled = false; btn.textContent = "儲存／分享圖片"; });
+        };
+    }
+    addEntry(); bind();
+})();
+
+/* =====================================================
+   生命靈數合盤（獨立功能）：沿用「希臘生命靈數」的計算與九宮格圖，並排顯示兩個人
+===================================================== */
+(function () {
+    var g = function (id) { return document.getElementById(id); };
+    function addEntry() {
+        var rows = document.querySelectorAll(".deck-row");
+        for (var i = 0; i < rows.length; i++) {
+            var nm = rows[i].querySelector(".deck-name");
+            if (nm && nm.textContent.indexOf("生命靈數") === 0) {
+                var b = document.createElement("button");
+                b.className = "spread-btn";
+                b.innerHTML = "<span>生命靈數合盤</span><small>輸入雙方生日</small>";
+                b.onclick = function () { views.he = g("viewHe"); g("heMsg").textContent = ""; g("heResult").hidden = true; show("he"); };
+                rows[i].querySelector(".spread-btns").appendChild(b);
+                return;
+            }
+        }
+    }
+    function parse(v) {
+        if (!v) return null;
+        var a = v.split("-").map(Number), y = a[0], m = a[1], d = a[2], t = new Date(y, m - 1, d);
+        if (y < 1900 || t > new Date() || t.getMonth() !== m - 1 || t.getDate() !== d) return false;
+        return [y, m, d];
+    }
+    function facts(n) {
+        return "生命靈數<b>" + n.life + "</b>　星座數<b>" + n.zNum + "</b>（" + n.zName + "）<br>先天數<b>" + n.inborn.join("、") + "</b>";
+    }
+    function fill(prefix, n) {
+        g(prefix + "Date").textContent = fmtBirth(n);
+        g(prefix + "Nine").innerHTML = nineSvg(n);
+        g(prefix + "Facts").innerHTML = facts(n);
+    }
+    function onCalc() {
+        var msg = g("heMsg"), a = parse(g("heMe").value), b = parse(g("heOther").value);
+        if (a === null || b === null) { msg.textContent = "請先選擇雙方的出生日期。"; g("heResult").hidden = true; return; }
+        if (a === false || b === false) { msg.textContent = "日期看起來不太對，請再確認一次。"; g("heResult").hidden = true; return; }
+        msg.textContent = "";
+        fill("heMe", calcNumerology(a[0], a[1], a[2]));
+        fill("heOther", calcNumerology(b[0], b[1], b[2]));
+        g("heLegend").innerHTML = g("nLegend").innerHTML || (
+            '<span><i style="color:' + RING.inborn + '"></i>先天數</span><span><i style="color:' + RING.talent + '"></i>天賦數</span>' +
+            '<span><i style="color:' + RING.life + '"></i>命數</span><span><i style="color:' + RING.zodiac + '"></i>星座數</span>');
+        g("heResult").hidden = false;
+        setTimeout(function () { g("heResult").scrollIntoView({ behavior: "smooth", block: "start" }); }, 100);
+    }
+    g("heCalc").onclick = onCalc;
+    ["heMe", "heOther"].forEach(function (id) { g(id).addEventListener("keydown", function (e) { if (e.key === "Enter") onCalc(); }); });
+    g("heBack").onclick = function () { show("select"); };
+    g("heAgain").onclick = function () { g("heResult").hidden = true; g("heMe").value = ""; g("heOther").value = ""; window.scrollTo({ top: 0, behavior: "smooth" }); };
+    addEntry();
+})();
+</script>
+
+</body>
+</html>
