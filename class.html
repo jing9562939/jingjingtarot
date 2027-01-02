@@ -501,6 +501,13 @@ if (typeof EVENTS === "undefined") {
         const now = new Date();
         viewY = now.getFullYear(); viewM = now.getMonth();
         if (typeof START_MONTH === "string" && START_MONTH) { const p = START_MONTH.split("-").map(Number); viewY = p[0]; viewM = p[1] - 1; }
+        else {
+            // 自動：顯示本月；本月沒有任何行程時，跳到下一筆行程所在的月份
+            const ms = viewY + "-" + String(viewM + 1).padStart(2, "0");
+            const inMonth = EVENTS.some(ev => ev.start.slice(0, 7) <= ms && (ev.end || ev.start).slice(0, 7) >= ms);
+            const nx = upcomingEvents(1)[0];
+            if (!inMonth && nx) { const q = nx.start.split("-").map(Number); if (nx.start >= todayKey) { viewY = q[0]; viewM = q[1] - 1; } }
+        }
         // 從首頁點進來時，網址會帶日期，例如 class.html#2026-12-19
         const h = location.hash.slice(1);
         if (/^\d{4}-\d{2}-\d{2}$/.test(h)) { hashKey = h; const d = parseDate(h); viewY = d.getFullYear(); viewM = d.getMonth(); }
